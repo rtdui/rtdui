@@ -60,7 +60,7 @@ function getDecrementedValue({
 
 export interface NumberInputProps extends Omit<
   TextInputProps,
-  "size" | "type" | "color" | "onChange"
+  "type" | "color" | "onChange"
 > {
   /** Controlled component value */
   value?: number | string;

@@ -19,10 +19,10 @@ const defaultElement = "input";
 export function InputBase<E extends React.ElementType = typeof defaultElement>(
   props: InputBaseProps<E>,
 ) {
-  const { ref, wrapperProps, inputProps, ...others } = useInputProps(props);
+  const { wrapperProps, inputProps, ...others } = useInputProps(props);
   return (
     <Input.Wrapper {...wrapperProps}>
-      <Input {...inputProps} {...others} ref={ref} />
+      <Input {...inputProps} {...others} />
     </Input.Wrapper>
   );
 }

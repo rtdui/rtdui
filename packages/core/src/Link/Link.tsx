@@ -34,12 +34,11 @@ const defaultElement = "a";
 export function Link<E extends React.ElementType = typeof defaultElement>(
   props: LinkProps<E>,
 ) {
-  const { ref, color, size, className, children, ...other } = props;
+  const { color, size, className, ...other } = props;
   const boxProps = other as BoxProps<E>;
   return (
     <Box
       as={defaultElement}
-      ref={ref}
       className={clsx(
         "btn btn-link normal-case",
         {
@@ -60,8 +59,6 @@ export function Link<E extends React.ElementType = typeof defaultElement>(
         className,
       )}
       {...boxProps}
-    >
-      {children}
-    </Box>
+    />
   );
 }
