@@ -11,8 +11,8 @@ import {
   type BoxProps,
   type PolymorphicComponentProps,
 } from "../Polymorphic";
-import type { ThemeColor, ThemeRadius, ThemeSize } from "../theme.types";
-import { getRadius, getSize } from "../utils";
+import type { ThemeColor, ThemeSize } from "../theme.types";
+import { getSize } from "../utils";
 
 export interface InputOwnProps {
   /** Content section rendered on the left side of the input */
@@ -38,15 +38,10 @@ export interface InputOwnProps {
   rightSectionPointerEvents?: React.CSSProperties["pointerEvents"];
 
   /** Props passed down to the root element of the `Input` component */
-  wrapperProps?: Record<string, any>;
+  containerProps?: Record<string, any>;
 
   /** Sets `required` attribute on the `input` element */
   required?: boolean;
-
-  /** Key of `theme.radius` or any valid CSS value to set `border-radius`, numbers are converted to rem
-   * @default "md"
-   */
-  radius?: ThemeRadius;
 
   /** Sets `disabled` attribute on the `input` element */
   disabled?: boolean;
@@ -80,9 +75,9 @@ export interface InputOwnProps {
   withAria?: boolean;
 
   /** input variant
-   * @default "outline"
+   * @default "default"
    */
-  variant?: "outline" | "default" | "ghost";
+  variant?: "default" | "ghost";
 
   color?: ThemeColor;
 
@@ -112,7 +107,7 @@ export function Input<E extends React.ElementType = typeof defaultElement>(
     required,
     size = "sm",
     radius = "md",
-    wrapperProps,
+    containerProps,
     error,
     disabled,
     leftSection,
@@ -148,7 +143,7 @@ export function Input<E extends React.ElementType = typeof defaultElement>(
 
   return (
     <div
-      {...wrapperProps}
+      {...containerProps}
       className={clsx("input-container", "relative", className)}
       data-error={!!error && withErrorStyles}
       data-disabled={disabled}
@@ -174,7 +169,6 @@ export function Input<E extends React.ElementType = typeof defaultElement>(
           : rightSection
             ? "var(--input-height)"
             : "12px",
-        "--input-radius": getRadius(radius),
       }}
     >
       {leftSection && (
@@ -214,15 +208,15 @@ export function Input<E extends React.ElementType = typeof defaultElement>(
         data-disabled={disabled}
         data-error={!!error && withErrorStyles}
         className={clsx(
-          "input-input",
-          "input w-full leading-[normal] focus:outline-offset-0 focus:outline-1 focus-within:outline-offset-0 focus-within:outline-1",
+          "input",
+          "w-full leading-[normal]",
           "text-(length:--input-font)",
-          "w-full h-(--input-size) py-1.5",
+          "w-full h-(--input-size)",
           "[&]:pl-(--input-padding-left)",
           "[&]:pr-(--input-padding-right)",
-          "[&]:rounded-(--input-radius)",
           "min-h-(--input-height)",
           {
+            "input-neutral": color === "neutral",
             "input-primary": color === "primary",
             "input-secondary": color === "secondary",
             "input-accent": color === "accent",
@@ -230,7 +224,15 @@ export function Input<E extends React.ElementType = typeof defaultElement>(
             "input-success": color === "success",
             "input-warning": color === "warning",
             "input-error": color === "error" || !!error,
+
             "input-ghost": variant === "ghost",
+
+            "input-xs": size === "xs",
+            "input-sm": size === "sm",
+            "input-md": size === "md",
+            "input-lg": size === "lg",
+            "input-xl": size === "xl",
+
             "cursor-pointer": pointer,
             "text-error": !!error,
             "placeholder:text-error": !!error,

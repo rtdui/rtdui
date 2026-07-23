@@ -8,7 +8,6 @@ export function useInputProps(props: any) {
     errorProps,
     labelProps,
     descriptionProps,
-    wrapperProps: _wrapperProps,
     id,
     size,
     style,
@@ -27,18 +26,17 @@ export function useInputProps(props: any) {
     errorProps,
     labelProps,
     descriptionProps,
+    id,
     size,
     style,
     inputContainer,
     inputWrapperOrder,
     withAsterisk,
-    id,
-    ..._wrapperProps,
   };
 
   return {
     ...others,
-    wrapperProps: { ...wrapperProps } as typeof wrapperProps,
+    wrapperProps,
     inputProps: {
       required,
       size,

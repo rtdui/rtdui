@@ -127,7 +127,6 @@ export function TagsInput(props: TagsInputProps) {
     onFocus,
     onBlur,
     onPaste,
-    radius,
     rightSection,
     rightSectionWidth,
     rightSectionPointerEvents,
@@ -141,7 +140,6 @@ export function TagsInput(props: TagsInputProps) {
     labelProps,
     descriptionProps,
     errorProps,
-    wrapperProps,
     description,
     label,
     error,
@@ -315,7 +313,6 @@ export function TagsInput(props: TagsInputProps) {
             style={style}
             variant={variant}
             disabled={disabled}
-            radius={radius}
             rightSection={rightSection || clearButton}
             rightSectionWidth={rightSectionWidth}
             rightSectionPointerEvents={
@@ -331,7 +328,6 @@ export function TagsInput(props: TagsInputProps) {
             labelProps={labelProps}
             descriptionProps={descriptionProps}
             errorProps={errorProps}
-            wrapperProps={wrapperProps}
             description={description}
             label={label}
             error={error}

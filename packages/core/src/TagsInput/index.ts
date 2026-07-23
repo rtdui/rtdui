@@ -1,1 +1,1 @@
-export * from "./Tagsinput";
+export * from "./TagsInput";
