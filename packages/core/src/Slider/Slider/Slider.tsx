@@ -9,6 +9,7 @@ import { getFloatingValue } from "../utils/get-floating-value";
 import { getPrecision } from "../utils/get-precision";
 import { getColor, getRadius, getSize } from "../../utils";
 import type { TransitionProps } from "../../Transition";
+import { ThemeSemanticColor } from "../../theme.types";
 
 export interface SliderProps extends Omit<
   React.ComponentProps<"div">,
@@ -17,16 +18,7 @@ export interface SliderProps extends Omit<
   /** Key of Preset or any valid CSS color, controls color of track and thumb
    * @default 'primary'
    */
-  color?:
-    | "neutral"
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | React.CSSProperties["color"];
+  color?: ThemeSemanticColor | React.CSSProperties["color"];
 
   /** Key of Preset or any valid CSS value to set border-radius
    * @default 'xl'

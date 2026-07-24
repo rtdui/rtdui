@@ -6,6 +6,7 @@ import { TabsContext } from "./context";
 import { TabList } from "./TabList";
 import { TabPanel } from "./TabPanel";
 import { Tab } from "./Tab";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface TabsProps extends Omit<
   React.ComponentProps<"div">,
@@ -55,16 +56,7 @@ export interface TabsProps extends Omit<
   /** Changes colors of `Tabs.Tab` components when variant is `pills` or `default`, does nothing for other variants
    * @default "primary"
    */
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral"
-    | string;
+  color?: ThemeSemanticColor | React.CSSProperties["color"];
 
   /** "xs","sm","md","lg" or any valid CSS value to set `border-radius`
    * @default 'md'

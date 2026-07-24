@@ -1,6 +1,7 @@
 import { useImperativeHandle } from "react";
 import { useUncontrolled } from "@rtdui/hooks";
 import clsx from "clsx";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface Step {
   icon?: React.ReactNode;
@@ -11,14 +12,7 @@ export interface StepsProps extends Omit<
   React.ComponentProps<"ul">,
   "onChange"
 > {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   /** 步骤列表 */
   steps: Step[];
   /**

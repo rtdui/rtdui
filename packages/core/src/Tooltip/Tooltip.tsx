@@ -5,18 +5,11 @@ import type {
   TransitionType,
 } from "../Transition/transitions";
 import { useDisclosure } from "@rtdui/hooks";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface TooltipProps {
   tip?: string;
-  color?:
-    | "neutral"
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   /** 气泡提示的显示位置 */
   position?: "top" | "bottom" | "left" | "right";
   className?: string;

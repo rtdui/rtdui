@@ -4,6 +4,7 @@ import { useId, useMergedRef, useUncontrolled } from "@rtdui/hooks";
 import { FloatingIndicator } from "../FloatingIndicator";
 
 import { getColor, getRadius, getSize } from "../utils";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface FloatingSelectItem {
   value: string;
@@ -37,16 +38,7 @@ export interface FloatingSelectProps extends Omit<
   fullWidth?: boolean;
 
   /** Key of `theme.colors` or any valid CSS color, changes color of indicator, by default color is based on current color scheme */
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral"
-    | string;
+  color?: ThemeSemanticColor | React.CSSProperties["color"];
 
   /** Controls `font-size`, `padding` and `height` properties
    * @default "sm"

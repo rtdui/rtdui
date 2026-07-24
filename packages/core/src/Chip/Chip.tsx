@@ -1,17 +1,10 @@
 import clsx from "clsx";
 import { ChipGroup } from "./ChipGroup";
 import { CloseButton } from "../CloseButton";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface ChipProps extends Omit<React.ComponentProps<"div">, "size"> {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
   /** 尺寸
    * @default "normal"
    */

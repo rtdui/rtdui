@@ -1,18 +1,11 @@
 import clsx from "clsx";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface CheckboxProps extends Omit<
   React.ComponentProps<"input">,
   "onChange" | "size"
 > {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   size?: ThemeBaseSize;
   label?: string;
   helperText?: string;

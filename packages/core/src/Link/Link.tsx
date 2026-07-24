@@ -4,19 +4,11 @@ import {
   type BoxProps,
   type PolymorphicComponentProps,
 } from "../Polymorphic";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 // Component-specific props should be specified separately
 export type LinkOwnProps = {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
   /** 尺寸大小 */
   size?: ThemeBaseSize;
 };

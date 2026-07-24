@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { useRadioGroupContext } from "../RadioGroup/context";
 import { createChainedFunction } from "../utils";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 function areEqualValues(a: any, b: any) {
   if (typeof b === "object" && b !== null) {
@@ -16,14 +16,7 @@ export interface RadioProps extends Omit<
   React.ComponentProps<"input">,
   "size"
 > {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   size?: ThemeBaseSize;
   label?: string;
   helperText?: string;

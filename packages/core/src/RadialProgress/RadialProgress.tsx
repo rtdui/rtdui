@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface RadialProgressProps extends React.ComponentProps<"div"> {
   /**
@@ -9,14 +10,7 @@ export interface RadialProgressProps extends React.ComponentProps<"div"> {
    * 任意合法的CSS长度单位
    */
   thickness?: string;
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   /**
    * 0-100内的任意值
    */

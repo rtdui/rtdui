@@ -1,20 +1,13 @@
 import clsx from "clsx";
 import { useUncontrolled } from "@rtdui/hooks";
 import { RadioGroupContext } from "./context";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface RadioGroupProps extends Omit<
   React.ComponentProps<"input">,
   "value" | "defaultValue" | "onChange" | "size"
 > {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   size?: ThemeBaseSize;
   label?: string;
   helperText?: string;

@@ -10,6 +10,7 @@ import { getPrecision } from "../utils/get-precision";
 import { getFloatingValue } from "../utils/get-floating-value";
 import { getClientPosition } from "../utils/get-client-position";
 import type { TransitionProps } from "../../Transition";
+import { ThemeSemanticColor } from "../../theme.types";
 
 export type RangeSliderValue = [number, number];
 
@@ -20,16 +21,7 @@ export interface RangeSliderProps extends Omit<
   /** Key of Preset or any valid CSS color, controls color of track and thumb
    * @default 'primary'
    */
-  color?:
-    | "neutral"
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | React.CSSProperties["color"];
+  color?: ThemeSemanticColor | React.CSSProperties["color"];
 
   /** Key of Preset or any valid CSS value to set border-radius
    * @default 'xl'

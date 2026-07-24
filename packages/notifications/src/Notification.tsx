@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { CloseButton } from "@rtdui/core";
+import { CloseButton, ThemeSemanticColor } from "@rtdui/core";
 
 export interface NotificationProps extends Omit<
   React.ComponentProps<"div">,
@@ -9,15 +9,7 @@ export interface NotificationProps extends Omit<
   onClose?: () => void;
 
   /** Notification color */
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "transparent";
+  color?: ThemeSemanticColor | "transparent";
 
   /** Notification icon, replaces color line */
   icon?: React.ReactNode;

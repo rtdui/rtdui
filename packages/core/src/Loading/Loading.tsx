@@ -1,16 +1,8 @@
 import clsx from "clsx";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface LoadingProps extends React.ComponentProps<"span"> {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
   size?: ThemeBaseSize;
   /** loading variant
    * @default spinner

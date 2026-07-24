@@ -1,19 +1,12 @@
 import clsx from "clsx";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface DividerProps extends React.ComponentProps<"div"> {
   /** divider direction
    * @default "vertical"
    */
   direction?: "horizontal" | "vertical";
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
   label?: React.ReactNode;
   /** label position
    * @default center

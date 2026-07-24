@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { useTabsContext } from "./context";
 import { getColor } from "../utils";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface TabProps extends React.ComponentProps<"button"> {
   /** Value of associated panel */
@@ -16,15 +17,7 @@ export interface TabProps extends React.ComponentProps<"button"> {
   leftSection?: React.ReactNode;
 
   /** controls control color based on `variant` */
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
 }
 
 export function Tab(props: TabProps) {

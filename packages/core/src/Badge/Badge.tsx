@@ -5,20 +5,12 @@ import {
   type BoxProps,
   type PolymorphicComponentProps,
 } from "../Polymorphic";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 // Component-specific props should be specified separately
 export type BadgeOwnProps = {
   /** theme color */
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
   /** 尺寸大小
    *  @default "md"
    */

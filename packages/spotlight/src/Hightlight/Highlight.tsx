@@ -1,3 +1,4 @@
+import { ThemeSemanticColor } from "@rtdui/core";
 import { highlighter } from "./highlighter";
 
 export interface HighlightProps extends Omit<
@@ -7,15 +8,7 @@ export interface HighlightProps extends Omit<
   /** Substring or an array of substrings to highlight in `children` */
   highlight: string | string[];
 
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
 
   /** String parts of which must be highlighted */
   children: string;

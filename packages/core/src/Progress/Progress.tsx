@@ -1,19 +1,12 @@
 import clsx from "clsx";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface ProgressProps extends React.ComponentProps<"progress"> {
   /**
    * @default xs
    */
   size?: ThemeBaseSize;
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   /**
    * @default 100
    */

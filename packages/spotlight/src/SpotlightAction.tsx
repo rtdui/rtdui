@@ -1,4 +1,4 @@
-import { getDataProps } from "@rtdui/core";
+import { getDataProps, ThemeSemanticColor } from "@rtdui/core";
 import { useSpotlightContext } from "./Spotlight.context";
 import { spotlightActions } from "./spotlight.store";
 import { Highlight } from "./Hightlight";
@@ -26,15 +26,7 @@ export interface SpotlightActionProps extends React.ComponentProps<"a"> {
   highlightQuery?: boolean;
 
   /** Key of `theme.colors` of any valid CSS color that will be used to highlight search query, `'yellow'` by default */
-  highlightColor?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  highlightColor?: ThemeSemanticColor;
 
   /** Determines whether the spotlight should be closed when action is triggered, overrides `closeOnActionTrigger` prop set on `Spotlight` */
   closeSpotlightOnTrigger?: boolean;
@@ -42,15 +34,7 @@ export interface SpotlightActionProps extends React.ComponentProps<"a"> {
   /** Keywords that are used for default filtering, not displayed anywhere, can be a string: "react,router,javascript" or an array: ['react', 'router', 'javascript'] */
   keywords?: string | string[];
 
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
 }
 
 export function SpotlightAction(props: SpotlightActionProps) {

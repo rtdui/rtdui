@@ -1,19 +1,11 @@
 import clsx from "clsx";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface ButtonProps extends Omit<
   React.ComponentProps<"button">,
   "size"
 > {
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error"
-    | "neutral";
+  color?: ThemeSemanticColor;
   /** 尺寸大小 */
   size?: ThemeBaseSize;
   /**

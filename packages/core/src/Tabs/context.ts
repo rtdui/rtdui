@@ -1,3 +1,4 @@
+import type { ThemeSemanticColor } from "../theme.types";
 import { createSafeContext } from "../utils";
 
 export interface TabsContextValue {
@@ -11,7 +12,7 @@ export interface TabsContextValue {
   getTabId: (value: string) => string;
   getPanelId: (value: string) => string;
   variant?: string;
-  color?: string;
+  color?: ThemeSemanticColor | React.CSSProperties["color"];
   radius?: string;
   inverted?: boolean;
   keepMounted?: boolean;

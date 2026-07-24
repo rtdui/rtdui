@@ -1,5 +1,5 @@
 import { createOptionalContext } from "../utils";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface RadioGroupContextValue {
   name: string | undefined;
@@ -10,14 +10,7 @@ export interface RadioGroupContextValue {
    * @default sm
    */
   size?: ThemeBaseSize;
-  color?:
-    | "primary"
-    | "secondary"
-    | "accent"
-    | "info"
-    | "success"
-    | "warning"
-    | "error";
+  color?: ThemeSemanticColor;
   disabled?: boolean;
 }
 
