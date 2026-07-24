@@ -1,5 +1,5 @@
-export type ThemeBaseSize = "xs" | "sm" | "md" | "lg" | "xl"; // button, badge, kbd, table, dock, menu, tabs, loading, radio, checkbox, toggle, input, textarea, select, fileinput, range, rating
-export type ThemeSize = ThemeBaseSize | (string & {}); // (string & {}) 语法防止 TypeScript 把字面量联合类型扩展为 string, 从而保留下字面量提示。
+export type ThemeBaseSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type ThemeSize = ThemeBaseSize | (string & {}); // (string & {}) 语法防止TypeScript把字面量联合类型扩展为string类型, 从而同时拥有"预设值智能提示"与"自定义字符串输入"的双重能力
 export type ThemeRadius = ThemeBaseSize | "circle" | (string & {});
 export type ThemeShadow = ThemeBaseSize | "2xl";
 export type ThemeSemanticColor =
