@@ -4,13 +4,16 @@ import {
   type BoxProps,
   type PolymorphicComponentProps,
 } from "../Polymorphic";
-import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
+import type { ThemeSemanticColor } from "../theme.types";
 
 // Component-specific props should be specified separately
 export type LinkOwnProps = {
   color?: ThemeSemanticColor;
-  /** 尺寸大小 */
-  size?: ThemeBaseSize;
+  /**
+   * Only shows underline on hover
+   * @default false
+   */
+  hover?: boolean;
 };
 
 // Merge own props with others inherited from the underlying element type
@@ -26,27 +29,32 @@ const defaultElement = "a";
 export function Link<E extends React.ElementType = typeof defaultElement>(
   props: LinkProps<E>,
 ) {
-  const { color, size, className, ...other } = props;
+  const {
+    as = defaultElement,
+    color,
+    hover = false,
+    className,
+    ...other
+  } = props;
+
   const boxProps = other as BoxProps<E>;
+
   return (
     <Box
-      as={defaultElement}
+      as={as}
       className={clsx(
-        "btn btn-link normal-case",
+        "link",
         {
-          "btn-primary": color === "primary",
-          "btn-secondary": color === "secondary",
-          "btn-accent": color === "accent",
-          "btn-info": color === "info",
-          "btn-success": color === "success",
-          "btn-warning": color === "warning",
-          "btn-error": color === "error",
-          "btn-neutral": color === "neutral",
-          "btn-xs": size === "xs",
-          "btn-sm": size === "sm",
-          "btn-md": size === "md",
-          "btn-lg": size === "lg",
-          "btn-xl": size === "xl",
+          "link-primary": color === "primary",
+          "link-secondary": color === "secondary",
+          "link-accent": color === "accent",
+          "link-info": color === "info",
+          "link-success": color === "success",
+          "link-warning": color === "warning",
+          "link-error": color === "error",
+          "link-neutral": color === "neutral",
+
+          "link-hover": hover,
         },
         className,
       )}
