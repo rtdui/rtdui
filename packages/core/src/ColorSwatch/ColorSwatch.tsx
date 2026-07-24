@@ -5,10 +5,11 @@ import {
   type BoxProps,
   type PolymorphicComponentProps,
 } from "../Polymorphic";
+import { ThemeSemanticColor } from "../theme.types";
 
 export interface ColorSwatchOwnProps {
   /** Color to display, Key of theme colors or any valid CSS color values */
-  color?: string;
+  color?: ThemeSemanticColor | React.CSSProperties["color"];
 
   /** Controls `width` and `height` of the swatch, any valid CSS value */
   size?: React.CSSProperties["width"];
