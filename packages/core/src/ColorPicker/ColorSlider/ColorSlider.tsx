@@ -8,6 +8,7 @@ import {
   type UseMovePosition,
 } from "@rtdui/hooks";
 import { Thumb } from "../Thumb/Thumb";
+import { ThemeSize } from "../../theme.types";
 
 export interface ColorSliderProps extends Omit<
   React.ComponentProps<"div">,
@@ -18,7 +19,7 @@ export interface ColorSliderProps extends Omit<
   onChangeEnd?: (value: number) => void;
   onScrubStart?: () => void;
   onScrubEnd?: () => void;
-  size?: "xs" | "sm" | "md" | "lg" | string;
+  size?: ThemeSize;
   focusable?: boolean;
 
   maxValue: number;

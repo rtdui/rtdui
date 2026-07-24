@@ -15,6 +15,7 @@ import {
   type HsvaColor,
   convertTo,
 } from "../utils";
+import { ThemeSize } from "../theme.types";
 
 export type ColorPickerStylesNames =
   | "wrapper"
@@ -78,7 +79,7 @@ export interface ColorPickerProps extends Omit<
   /** Controls size of hue, alpha and saturation sliders
    * @default "md"
    */
-  size?: "xs" | "sm" | "md" | "lg" | string;
+  size?: ThemeSize;
 
   /** Determines whether the component should take 100% width of its container
    * @default false

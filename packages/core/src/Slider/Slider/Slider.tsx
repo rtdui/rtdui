@@ -9,7 +9,7 @@ import { getFloatingValue } from "../utils/get-floating-value";
 import { getPrecision } from "../utils/get-precision";
 import { getColor, getRadius, getSize } from "../../utils";
 import type { TransitionProps } from "../../Transition";
-import { ThemeSemanticColor } from "../../theme.types";
+import { ThemeSemanticColor, ThemeSize } from "../../theme.types";
 
 export interface SliderProps extends Omit<
   React.ComponentProps<"div">,
@@ -23,12 +23,12 @@ export interface SliderProps extends Omit<
   /** Key of Preset or any valid CSS value to set border-radius
    * @default 'xl'
    */
-  radius?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+  radius?: ThemeSize | "2xl";
 
   /** Controls size of the track
    * @default 'md'
    */
-  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | string | number;
+  size?: ThemeSize | "2xl" | (number & {});
 
   /** Minimal possible value
    * @default 0

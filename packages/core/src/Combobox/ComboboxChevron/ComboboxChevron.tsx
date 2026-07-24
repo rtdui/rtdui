@@ -20,7 +20,7 @@ function getIconSize(size: ThemeSize | number) {
 }
 export interface ComboboxChevronProps extends IconProps {
   error?: React.ReactNode;
-  size?: ThemeSize | number;
+  size?: ThemeSize | (number & {});
   ref?: React.Ref<SVGSVGElement>;
 }
 

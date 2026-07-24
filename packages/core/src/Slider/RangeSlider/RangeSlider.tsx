@@ -10,7 +10,7 @@ import { getPrecision } from "../utils/get-precision";
 import { getFloatingValue } from "../utils/get-floating-value";
 import { getClientPosition } from "../utils/get-client-position";
 import type { TransitionProps } from "../../Transition";
-import { ThemeSemanticColor } from "../../theme.types";
+import { ThemeBaseSize, ThemeSemanticColor } from "../../theme.types";
 
 export type RangeSliderValue = [number, number];
 
@@ -26,12 +26,12 @@ export interface RangeSliderProps extends Omit<
   /** Key of Preset or any valid CSS value to set border-radius
    * @default 'xl'
    */
-  radius?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+  radius?: ThemeBaseSize | "2xl";
 
   /** Controls size of the track
    * @default 'md'
    */
-  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | string | number;
+  size?: ThemeBaseSize | "2xl" | (string & {}) | (number & {});
 
   /** Minimal possible value
    * @default 0

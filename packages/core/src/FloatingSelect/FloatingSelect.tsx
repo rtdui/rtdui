@@ -4,7 +4,7 @@ import { useId, useMergedRef, useUncontrolled } from "@rtdui/hooks";
 import { FloatingIndicator } from "../FloatingIndicator";
 
 import { getColor, getRadius, getSize } from "../utils";
-import { ThemeSemanticColor } from "../theme.types";
+import { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface FloatingSelectItem {
   value: string;
@@ -43,7 +43,7 @@ export interface FloatingSelectProps extends Omit<
   /** Controls `font-size`, `padding` and `height` properties
    * @default "sm"
    */
-  size?: "xs" | "sm" | "md" | "lg" | "xl";
+  size?: ThemeBaseSize;
 
   /** Key of `theme.radius` or any valid CSS value to set `border-radius`, numbers are converted to rem
    * @default "sm"
