@@ -11,10 +11,12 @@ export interface ButtonCheckboxProps
       | "size"
       | "shape"
       | "ghost"
-      | "link"
+      | "wide"
       | "glass"
       | "fullWidth"
       | "outline"
+      | "dash"
+      | "soft"
     > {
   label?: string;
   onChange?: (checked: boolean) => void;
@@ -29,10 +31,13 @@ export function ButtonCheckbox(props: ButtonCheckboxProps) {
     size,
     shape,
     ghost,
-    link,
+    wide,
     glass,
     fullWidth,
     outline,
+    dash,
+    soft,
+    disabled,
     className,
     children,
     onChange,
@@ -59,20 +64,34 @@ export function ButtonCheckbox(props: ButtonCheckboxProps) {
           "btn-warning": color === "warning",
           "btn-error": color === "error",
           "btn-neutral": color === "neutral",
+
           "btn-xs": size === "xs",
           "btn-sm": size === "sm",
           "btn-md": size === "md",
           "btn-lg": size === "lg",
+          "btn-xl": size === "xl",
+
+          /****** Modifiers ******/
           "btn-square": shape === "square",
           "btn-circle": shape === "circle",
-          "btn-ghost": ghost === true,
-          "btn-link normal-case": link === true,
-          glass: glass === true,
-          "btn-block": fullWidth === true,
+          "btn-wide": wide,
+          "btn-block": fullWidth,
+
+          /****** Styles ******/
           "btn-outline": outline,
+          "btn-dash": dash,
+          "btn-soft": soft,
+          "btn-ghost": ghost,
+
+          /****** Behaviors ******/
+          "btn-disabled": disabled,
+
+          /****** Miscs ******/
+          glass: glass,
         },
         className,
       )}
+      disabled={disabled}
       onChange={handleCheckedChange}
     />
   );

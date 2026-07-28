@@ -68,6 +68,7 @@ export function Button(props: ButtonProps) {
     endIcon,
     loading,
     loadingPosition = "left",
+    disabled,
     className,
     children,
     ...other
@@ -90,24 +91,35 @@ export function Button(props: ButtonProps) {
           "btn-warning": color === "warning",
           "btn-error": color === "error",
           "btn-neutral": color === "neutral",
+
           "btn-xs": size === "xs",
           "btn-sm": size === "sm",
           "btn-md": size === "md",
           "btn-lg": size === "lg",
           "btn-xl": size === "xl",
+
+          /****** Modifiers ******/
           "btn-square": shapeProp === "square",
           "btn-circle": shapeProp === "circle",
-          glass: glass && !link,
-          "btn-link normal-case": link,
-          "btn-ghost": ghost && !link,
-          "btn-wide": wide && !fullWidth,
+          "btn-wide": wide,
           "btn-block": fullWidth,
-          "btn-soft": soft && !ghost && !link,
-          "btn-dash": dash && !ghost && !link,
-          "btn-outline": outline && !ghost && !link,
+
+          /****** Styles ******/
+          "btn-outline": outline,
+          "btn-dash": dash,
+          "btn-soft": soft,
+          "btn-ghost": ghost,
+          "btn-link": link,
+
+          /****** Behaviors ******/
+          "btn-disabled": disabled,
+
+          /****** Miscs ******/
+          glass: glass && !link,
         },
         className,
       )}
+      disabled={disabled}
       {...other}
     >
       {startIcon ??
