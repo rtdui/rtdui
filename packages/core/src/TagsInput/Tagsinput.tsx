@@ -23,7 +23,7 @@ export interface TagsInputProps
     Omit<ComboboxLikeProps, "data">,
     Omit<
       React.ComponentProps<"input">,
-      "size" | "value" | "defaultValue" | "onChange"
+      "size" | "color" | "value" | "defaultValue" | "onChange"
     > {
   /** Data displayed in the dropdown */
   data?: ComboboxStringData;

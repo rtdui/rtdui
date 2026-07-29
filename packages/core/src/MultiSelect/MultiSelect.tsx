@@ -22,7 +22,7 @@ export interface MultiSelectProps
     Omit<InputBaseOwnProps, "value" | "defaultValue" | "onChange">,
     Omit<
       React.ComponentProps<"input">,
-      "size" | "value" | "defaultValue" | "onChange"
+      "size" | "color" | "value" | "defaultValue" | "onChange"
     > {
   /** Controlled component value */
   value?: string[];

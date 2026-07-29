@@ -34,7 +34,7 @@ export interface DateInputProps
     MonthLevelSettings,
     Omit<
       React.ComponentProps<"input">,
-      "size" | "value" | "defaultValue" | "onChange"
+      "size" | "color" | "value" | "defaultValue" | "onChange"
     > {
   /** Parses user input to convert it to Date object */
   dateParser?: (value: string) => Date | null;

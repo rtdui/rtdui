@@ -21,7 +21,7 @@ export interface DateInputSharedProps
     Omit<InputBaseOwnProps, "size">,
     Omit<
       React.ComponentProps<"button">,
-      "defaultValue" | "value" | "onChange" | "type"
+      "color" | "defaultValue" | "value" | "onChange" | "type"
     > {
   /** Determines whether dropdown should be closed when date is selected, not applicable when type="multiple"
    * @default true

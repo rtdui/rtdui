@@ -17,11 +17,11 @@ export function NativeSelectOption(props: NativeSelectOptionProps) {
     return <optgroup label={data.group}>{items}</optgroup>;
   }
 
-  const { value, label, ...others } = data;
+  const { value, label, disabled, ...others } = data;
 
   return (
-    <option key={data.value} value={data.value} {...others}>
-      {data.label}
+    <option key={value} value={value} disabled={disabled}>
+      {label}
     </option>
   );
 }

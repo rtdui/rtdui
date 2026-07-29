@@ -3,7 +3,7 @@ import TextareaAutosize from "react-textarea-autosize";
 import { InputBase, type InputBaseOwnProps } from "../InputBase";
 
 export interface TextAreaProps
-  extends InputBaseOwnProps, React.ComponentProps<"textarea"> {
+  extends InputBaseOwnProps, Omit<React.ComponentProps<"textarea">, "color"> {
   /** Determines whether the textarea height should grow with its content
    * @default faslse
    */
