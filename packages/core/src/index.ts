@@ -77,4 +77,6 @@ export * from "./TagsInput";
 export * from "./OtpInput";
 export * from "./Aura";
 
+export * from "./Filter";
+
 export * from "./theme.types";

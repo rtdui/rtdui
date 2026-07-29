@@ -308,3 +308,44 @@ export function longtap(
   listener.timeout = 0;
   return listener;
 }
+
+//#region FormData
+/**
+ * 将FormData转换为json对象
+ * 同键名多个值会合并为单个键值对, 其值为数组
+ */
+export function formDataToJson(formData: FormData) {
+  const jsonData = {} as any;
+  formData.forEach((value, key) => {
+    if (!jsonData[key]) {
+      jsonData[key] =
+        formData.getAll(key).length > 1
+          ? formData.getAll(key)
+          : formData.get(key);
+    }
+  });
+  return jsonData as Record<string, any>;
+}
+/**
+ * 将FormData转换为url查询参数形式
+ * 该方法返回的是HTML标准的表单形式, 同键名多个值分别列出: b=1&b=2&b=3&c=1
+ */
+export function formDataToUrl(formData: FormData) {
+  return new URLSearchParams(formData as any).toString();
+}
+/**
+ * 将FormData转换为url查询参数形式
+ * 该方法返回的是HTML标准的扩展形式, 同键名多个值会合并为单个键值对, 多个值以逗号分隔
+ * 比如, 默认的同键名的多个值是: b=1&b=2&b=3&c=1, 这里改造成了: b=1,2,3&c=1
+ */
+export function formDataToUrlEx(formData: FormData) {
+  // 先转为json对象合并同名项
+  const jsonData = formDataToJson(formData);
+  const urlData = [] as string[];
+
+  Object.entries(jsonData).forEach(([key, value]) => {
+    urlData.push(`${key}=${Array.isArray(value) ? value.join(",") : value}`);
+  });
+  return urlData.join("&");
+}
+//#endregion FormData
