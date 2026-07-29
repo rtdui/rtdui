@@ -38,23 +38,20 @@ html body[data-scroll-locked] {
 }
 
 h5 {
-  @apply text-base font-bold my-2;
+  font-size: var(--text-base) /* 1rem = 16px */;
+  line-height: var(
+    --tw-leading,
+    var(--text-base--line-height) /* calc(1.5 / 1) ≈ 1.5 */
+  );
+  font-weight: var(--font-weight-bold) /* 700 */;
+  margin-block: calc(var(--spacing) * 2) /* 0.5rem = 8px */;
 }
 h6 {
-  @apply text-sm font-bold my-2;
-}
-
-.input[type="number"].input[type="number"]::-webkit-inner-spin-button,
-.input[type="number"].input-md[type="number"]::-webkit-inner-spin-button {
-  margin-block: -2px;
-  margin-inline-end: calc(var(--input-padding-right, 8px) * -1);
-}
-
-.join {
-  .btn.join-item:is(input[type="checkbox"], input[type="radio"]) {
-    &:checked {
-      outline-width: 1px !important;
-      outline-offset: 0 !important;
-    }
-  }
+  font-size: var(--text-sm) /* 0.875rem = 14px */;
+  line-height: var(
+    --tw-leading,
+    var(--text-sm--line-height) /* calc(1.25 / 0.875) ≈ 1.428571 */
+  );
+  font-weight: var(--font-weight-bold) /* 700 */;
+  margin-block: calc(var(--spacing) * 2) /* 0.5rem = 8px */;
 }

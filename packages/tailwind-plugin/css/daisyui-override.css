@@ -1,0 +1,31 @@
+.input[type="number"]::-webkit-inner-spin-button {
+  margin-block: -2px;
+  margin-inline-end: calc(var(--input-padding-right, 8px) * -1);
+}
+
+.join {
+  .btn.join-item:is(input[type="checkbox"], input[type="radio"]) {
+    &:checked {
+      outline-width: 1px !important;
+      outline-offset: 0 !important;
+    }
+  }
+}
+
+.input,
+.select,
+.textarea {
+  &:focus,
+  &:focus-within,
+  &:open {
+    outline-width: 1px;
+    outline-offset: 0;
+  }
+}
+
+.otp {
+  &:after {
+    outline-width: 1px;
+    outline-offset: 0;
+  }
+}

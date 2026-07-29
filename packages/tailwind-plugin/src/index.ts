@@ -36,4 +36,10 @@ export default createPlugin((args: PluginAPI) => {
     "utf-8",
   );
   addComponents(postcssJs.objectify(parse(sliderCSS) as any));
+
+  const daisyuiOverrideCSS = fs.readFileSync(
+    path.resolve(__dirname, "../css/daisyui-override.css"),
+    "utf-8",
+  );
+  addComponents(postcssJs.objectify(parse(daisyuiOverrideCSS) as any));
 });
