@@ -2,16 +2,18 @@ import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useIsomorphicEffect, assignRef } from "@rtdui/hooks";
 
-function createPortalNode(props: Omit<PortalProps, "children">) {
+function createPortalNode(props: Partial<PortalProps>) {
+  const { id, type, className, style } = props;
+
   const node = document.createElement("div");
   node.setAttribute("data-portal", "true");
-  if (props.type) {
-    node.setAttribute("data-type", props.type);
+  if (type) {
+    node.setAttribute("data-type", type);
   }
-  typeof props.className === "string" &&
-    node.classList.add(...props.className.split(" ").filter(Boolean));
-  typeof props.style === "object" && Object.assign(node.style, props.style);
-  typeof props.id === "string" && node.setAttribute("id", props.id);
+  typeof className === "string" &&
+    node.classList.add(...className.split(" ").filter(Boolean));
+  typeof style === "object" && Object.assign(node.style, style);
+  typeof id === "string" && node.setAttribute("id", id);
   return node;
 }
 
