@@ -1,5 +1,4 @@
-import { cloneElement, isValidElement } from "react";
-import { useFocusTrap, useMergedRef } from "@rtdui/hooks";
+import { useFocusTrap } from "@rtdui/hooks";
 import { VisuallyHidden } from "../VisuallyHidden";
 
 export interface FocusTrapProps {
@@ -8,9 +7,6 @@ export interface FocusTrapProps {
 
   /** Determines whether focus should be trapped within child element */
   active?: boolean;
-
-  /** Prop that should be used to access component ref */
-  refProp?: string;
 }
 
 /**
@@ -24,7 +20,7 @@ export interface FocusTrapProps {
  * - 当FocusTrap孩子元素之外的元素被聚焦时,焦点围栏停止工作
  */
 export function FocusTrap(props: FocusTrapProps): React.ReactElement {
-  const { children, active = true, refProp = "ref" } = props;
+  const { children, active = true } = props;
 
   // 当激活时,第一个具有data-autofocus特性的孩子会得到焦点, 否则第一个可焦点孩子获得焦点.
   const focusTrapRef = useFocusTrap(active);
