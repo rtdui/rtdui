@@ -34,9 +34,9 @@
   },
   "dependencies": {
     "clsx": "catalog:",
-    "postcss": "^8.5.16",
+    "postcss": "^8.5.25",
     "postcss-js": "^5.1.0",
-    "fs-extra": "^11.3.6",
+    "fs-extra": "^11.4.0",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {

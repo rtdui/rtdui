@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "clsx": "catalog:",
-    "signature_pad": "^5.0.0"
+    "signature_pad": "^5.1.4"
   },
   "peerDependencies": {
     "@rtdui/core": "workspace:*",
