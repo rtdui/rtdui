@@ -32,29 +32,16 @@ declare module "@tanstack/table-core" {
   //merge our new feature's instance APIs with the existing table instance APIs
   interface Table<TData extends RowData> extends RowActiveInstance<TData> {}
   // if you need to add row instance APIs...
-  interface Row<TData extends RowData> extends RowActiveRow {
-    /**
-     行的id值, 它是`options.getRowId`选项的解析结果, 与getRowId的扩展后的返回类型保持一致
-     */
-    id: string | number;
-  }
+  interface Row<TData extends RowData> extends RowActiveRow {}
 
   interface TableOptions<TData extends RowData> {
-    /**
-     * 定义获取行id的函数
-     * 原生的getRowId的返回类型为string但实现中却可以返回任意值类型, 这导致一些困惑
-     * 扩展它的返回类型允许为string或number, 因为后台返回的数据行的id类型通常为string或number
-     * @default (row)=>row.id
-     */
+    /** 为getRowId定义一个函数重载 */
     getRowId?: (
       originalRow: TData,
       index?: number, // 重新定义index为可选的
       parent?: Row<TData>,
-    ) => string | number;
-    /**
-     * 定义获取行的孩子行集的函数
-     * 一旦定义,则会以树形显示
-     */
+    ) => string;
+    /** 为getSubRows定义一个函数重载 */
     getSubRows?: (
       originalRow: TData,
       index?: number, // 重新定义index为可选的

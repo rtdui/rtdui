@@ -195,7 +195,7 @@ export function DataTable(props: DataTableProps) {
     ref,
     columns: columnsProp,
     data: dataProp,
-    getRowId = (row) => row.id as string | number,
+    getRowId = (row) => String(row.id),
     initialState,
     state,
     onColumnFiltersChange,
