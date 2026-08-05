@@ -1,16 +1,13 @@
 import clsx from "clsx";
 import { Children, cloneElement, isValidElement } from "react";
 
-export interface JoinGroupProps extends React.ComponentProps<"div"> {
-  className?: string;
-  /** ReactElements */
-  children?: React.ReactNode;
-}
+export interface JoinGroupProps extends React.ComponentProps<"div"> {}
+
 export function JoinGroup(props: JoinGroupProps) {
-  const { ref, className, children } = props;
+  const { className, children, ...other } = props;
 
   return (
-    <div className={clsx("join", className)} ref={ref}>
+    <div {...other} className={clsx("join", className)}>
       {Children.map(children, (d) =>
         isValidElement(d)
           ? cloneElement<any>(d, {
