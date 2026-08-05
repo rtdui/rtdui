@@ -12,7 +12,7 @@ export interface AvatarGroupProps extends React.ComponentProps<"div"> {
 }
 export function AvatarGroup(props: AvatarGroupProps) {
   const { ref, max = 4, size = "md", className, children } = props;
-  const leftCount = Children.count(children) - max;
+  const restCount = Children.count(children) - max;
 
   const contextValue = {
     size,
@@ -35,11 +35,11 @@ export function AvatarGroup(props: AvatarGroupProps) {
     >
       <AvatarGroupContext value={contextValue}>
         {Children.toArray(children).slice(0, max)}
-        {leftCount > 0 &&
+        {restCount > 0 &&
           cloneElement(
             Children.toArray(children)[0] as React.ReactElement,
             {
-              placeholder: `+${leftCount}`,
+              placeholder: `+${restCount}`,
               src: undefined,
             } as any,
           )}
