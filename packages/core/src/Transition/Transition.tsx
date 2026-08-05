@@ -4,8 +4,7 @@ import { getTransitionStyles } from "./get-transition-styles";
 import type { TransitionType } from "./transitions";
 
 export type TransitionDuration =
-  | number
-  | { appear?: number; enter?: number; exit?: number };
+  number | { appear?: number; enter?: number; exit?: number };
 export interface TransitionProps {
   /** 进入过渡 */
   in?: boolean;
