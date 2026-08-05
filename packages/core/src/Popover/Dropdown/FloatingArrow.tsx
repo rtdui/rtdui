@@ -1,5 +1,5 @@
-import type { ArrowPosition, FloatingPosition } from "../../types";
-import { getArrowPositionStyles } from "./get-arrow-position-styles";
+import type { ArrowPosition, FloatingPosition } from "../types";
+import { getArrowPositionStyles } from "../utils";
 import { useDirection } from "@rtdui/hooks";
 import clsx from "clsx";
 

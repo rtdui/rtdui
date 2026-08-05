@@ -3,15 +3,15 @@ import {
   flip,
   inline,
   limitShift,
-  type Middleware,
   offset,
   shift,
   size,
   useFloating,
+  type Middleware,
   type UseFloatingReturn,
 } from "@floating-ui/react";
 import { useDidUpdate, useUncontrolled } from "@rtdui/hooks";
-import { useFloatingAutoUpdate } from "./Floating";
+import { useFloatingAutoUpdate } from "./utils";
 import type {
   PopoverMiddlewares,
   PopoverWidth,

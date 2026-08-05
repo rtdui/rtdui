@@ -6,13 +6,13 @@ import type {
   FloatingPosition,
   FloatingStrategy,
 } from "./types";
-import { getFloatingPosition } from "./Floating/get-floating-position/get-floating-position";
+import { getFloatingPosition } from "./utils/get-floating-position";
 import type { PortalProps } from "../Portal";
 import type { TransitionProps } from "../Transition";
 import { PopoverContextProvider } from "./context";
 import type { PopoverMiddlewares, PopoverWidth } from "./types";
-import { PopoverDropdown } from "./PopoverDropdown/PopoverDropdown";
-import { PopoverTarget } from "./PopoverTarget/PopoverTarget";
+import { Dropdown } from "./Dropdown";
+import { Target } from "./Target";
 import { usePopover } from "./use-popover";
 import type { ThemeColor, ThemeRadius, ThemeShadow } from "../theme.types";
 
@@ -153,7 +153,7 @@ export interface PopoverProps {
   /** Controlled dropdown opened state */
   opened?: boolean;
 
-  /** Initial opened state for uncontrolled component */
+  /** Initial opened state for uncontrolled mode */
   defaultOpened?: boolean;
 
   /** Called with current state when dropdown opens or closes */
@@ -211,7 +211,7 @@ export function Popover(props: PopoverProps) {
   const [dropdownNode, setDropdownNode] = useState<HTMLElement | null>(null);
   const dir = useDirection();
 
-  const uid = useId(id);
+  const _id = useId(id);
   const popover = usePopover({
     middlewares,
     width,
@@ -238,11 +238,12 @@ export function Popover(props: PopoverProps) {
     [targetNode, dropdownNode],
   );
 
+  // 目标引用
   const reference = (node: HTMLElement) => {
     setTargetNode(node);
     popover.floating.refs.setReference(node);
   };
-
+  // 下拉引用
   const floating = (node: HTMLElement) => {
     setDropdownNode(node);
     popover.floating.refs.setFloating(node);
@@ -252,21 +253,23 @@ export function Popover(props: PopoverProps) {
     <PopoverContextProvider
       value={{
         disabled,
+        //#region usePopover result
         opened: popover.opened,
+        controlled: popover.controlled,
+        close: popover.close,
+        toggle: popover.toggle,
+        //#endregion
         trapFocus,
         withinPortal,
         portalProps,
         returnFocus,
-        controlled: popover.controlled,
         transitionProps,
         zIndex,
         radius,
         shadow,
         closeOnEscape,
-        close: popover.close,
-        toggle: popover.toggle,
-        getTargetId: () => `${uid}-target`,
-        getDropdownId: () => `${uid}-dropdown`,
+        getTargetId: () => `${_id}-target`,
+        getDropdownId: () => `${_id}-dropdown`,
         withRoles,
         targetProps: others,
         keepMounted,
@@ -278,6 +281,7 @@ export function Popover(props: PopoverProps) {
         x: popover.floating.x!,
         y: popover.floating.y!,
         width,
+
         withArrow,
         arrowX: popover.floating?.middlewareData?.arrow?.x,
         arrowY: popover.floating?.middlewareData?.arrow?.y,
@@ -293,7 +297,7 @@ export function Popover(props: PopoverProps) {
   );
 }
 
-Popover.Target = PopoverTarget;
+Popover.Target = Target;
 /** @deprecated use `Popover.Target` instand */
-Popover.Trigger = PopoverTarget;
-Popover.Dropdown = PopoverDropdown;
+Popover.Trigger = Target;
+Popover.Dropdown = Dropdown;

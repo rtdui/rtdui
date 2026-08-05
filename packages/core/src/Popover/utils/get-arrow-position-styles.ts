@@ -1,10 +1,10 @@
-import { rem } from "../../../utils";
+import { rem } from "../../utils";
 import type {
   ArrowPosition,
   FloatingPlacement,
   FloatingPosition,
   FloatingSide,
-} from "../../types";
+} from "../types";
 
 function horizontalSide(
   placement: FloatingPlacement | "center",

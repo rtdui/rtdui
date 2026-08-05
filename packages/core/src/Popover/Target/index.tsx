@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { useMergedRef } from "@rtdui/hooks";
 import { usePopoverContext } from "../context";
 
-export interface PopoverTargetProps extends React.ComponentProps<"div"> {
+export interface TargetProps extends React.ComponentProps<"div"> {
   /** Target element */
   children: React.ReactNode;
 
@@ -18,7 +18,7 @@ export interface PopoverTargetProps extends React.ComponentProps<"div"> {
   [key: string]: any;
 }
 
-export function PopoverTarget(props: PopoverTargetProps) {
+export function Target(props: TargetProps) {
   const {
     ref,
     children,

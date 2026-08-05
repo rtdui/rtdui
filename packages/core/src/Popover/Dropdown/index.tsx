@@ -1,7 +1,7 @@
 import { cloneElement, isValidElement } from "react";
 import clsx from "clsx";
 import { mergeRefs, useFocusReturn, useMergedRef } from "@rtdui/hooks";
-import { FloatingArrow } from "../Floating";
+import { FloatingArrow } from "./FloatingArrow";
 import { FocusTrap } from "../../FocusTrap";
 import { OptionalPortal } from "../../Portal";
 import { Transition } from "../../Transition";
@@ -30,9 +30,9 @@ export function closeOnEscape(
   };
 }
 
-export interface PopoverDropdownProps extends React.ComponentProps<"div"> {}
+export interface DropdownProps extends React.ComponentProps<"div"> {}
 
-export function PopoverDropdown(props: PopoverDropdownProps) {
+export function Dropdown(props: DropdownProps) {
   const { ref, className, style, children, onKeyDownCapture, ...others } =
     props;
 

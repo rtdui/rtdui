@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import { Popover, type PopoverDropdownProps } from "../../Popover";
+import { Popover } from "../../Popover";
 import { useComboboxContext } from "../context";
 import { getSize } from "../../utils";
 
-export interface ComboboxDropdownProps extends PopoverDropdownProps {
+export interface ComboboxDropdownProps extends React.ComponentProps<"div"> {
   /** Determines whether the dropdown should be hidden, for example, when there are no options to display */
   hidden?: boolean;
 }
