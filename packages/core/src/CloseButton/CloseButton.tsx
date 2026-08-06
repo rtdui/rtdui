@@ -37,6 +37,8 @@ export function CloseButton(props: CloseButtonProps) {
         return 24;
       case "lg":
         return 30;
+      case "xl":
+        return 34;
       default:
         return size ?? 24;
     }
@@ -54,13 +56,14 @@ export function CloseButton(props: CloseButtonProps) {
           "btn-sm": size === "sm",
           "btn-md": size === "md",
           "btn-lg": size === "lg",
+          "btn-xl": size === "xl",
           "btn-square": shape === "square",
           "btn-circle": shape === "circle",
         },
         className,
       )}
     >
-      <IconX {...iconProps} size={getIconSize(iconProps.size)} />
+      <IconX size={getIconSize(size)} {...iconProps} />
     </button>
   );
 }
