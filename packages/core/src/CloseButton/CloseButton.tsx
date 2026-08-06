@@ -1,14 +1,14 @@
 import clsx from "clsx";
 import { IconX, type IconProps } from "@tabler/icons-react";
-import type { ThemeBaseSize } from "../theme.types";
+import type { ThemeSize } from "../theme.types";
 
 export interface CloseButtonProps extends React.ComponentProps<"button"> {
   /**
-   * @default "sm"
+   * @default "xs"
    */
-  size?: ThemeBaseSize;
+  size?: ThemeSize;
   /**
-   * @default{size:"sm"}
+   * Icon props
    */
   iconProps?: IconProps;
   /**
@@ -20,17 +20,18 @@ export interface CloseButtonProps extends React.ComponentProps<"button"> {
 export function CloseButton(props: CloseButtonProps) {
   const {
     ref,
-    size = "sm",
-    iconProps = { size: props.size },
+    type = "button",
+    size = "xs",
+    iconProps,
     shape = "circle",
     className,
     style,
-    ...others
+    ...other
   } = props;
-  const getIconSize = (size?: string | number) => {
+  const getIconSize = (size?: ThemeSize) => {
     switch (size) {
       case "xs":
-        return 16;
+        return 18;
       case "sm":
         return 20;
       case "md":
@@ -46,10 +47,9 @@ export function CloseButton(props: CloseButtonProps) {
   return (
     <button
       ref={ref}
-      type="button"
-      {...others}
+      type={type}
+      {...other}
       className={clsx(
-        "close-btn",
         "btn btn-ghost",
         {
           "btn-xs": size === "xs",
