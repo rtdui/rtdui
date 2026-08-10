@@ -10,6 +10,7 @@ declare module "*.woff";
 declare module "*.woff2";
 declare module "*.md";
 declare module "*.css";
+declare module "*.css?url";
 
 // 支持在tsx中导入.mdx
 declare module "*.mdx" {
