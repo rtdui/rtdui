@@ -9,3 +9,4 @@ export * from "./useHeadRoom2";
 export * from "./useDirection";
 
 export { useId } from "./useId";
+export { useModernLayoutEffect } from "./useModernLayoutEffect";
