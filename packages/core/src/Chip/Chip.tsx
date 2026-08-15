@@ -74,10 +74,7 @@ export function Chip(props: ChipProps) {
                 }
               : undefined
           }
-          iconProps={{
-            size: size === "normal" ? 16 : 12,
-            stroke: size === "normal" ? 2 : 2.5,
-          }}
+          size="xs"
           className={clsx({
             "w-4.5 h-4.5 min-h-4.5": size === "normal",
             "w-4 h-4 min-h-4": size === "small",

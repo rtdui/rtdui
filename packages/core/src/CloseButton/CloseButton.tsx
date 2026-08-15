@@ -1,58 +1,32 @@
-import clsx from "clsx";
-import type { ThemeSize } from "../theme.types";
+import { IconX } from "@tabler/icons-react";
+import { Button, type ButtonProps } from "../Button";
+import type { ThemeBaseSize } from "../theme.types";
 
-export interface CloseButtonProps extends React.ComponentProps<"button"> {
-  /**
-   * @default "xs"
-   */
-  size?: ThemeSize;
-  /**
-   * @default "circle"
-   */
-  shape?: "square" | "circle";
-}
+export interface CloseButtonProps extends ButtonProps {}
+
+const getIconSize = (size?: ThemeBaseSize) => {
+  switch (size) {
+    case "xs":
+      return 16;
+    case "sm":
+      return 20;
+    case "md":
+      return 24;
+    case "lg":
+      return 30;
+    case "xl":
+      return 34;
+    default:
+      return size ?? 24;
+  }
+};
 
 export function CloseButton(props: CloseButtonProps) {
-  const {
-    ref,
-    type = "button",
-    size = "sm",
-    shape = "circle",
-    className,
-    style,
-    ...other
-  } = props;
+  const { size = "sm", shape = "circle", ghost = true, ...other } = props;
 
   return (
-    <button
-      ref={ref}
-      type={type}
-      {...other}
-      className={clsx(
-        "btn btn-ghost",
-        {
-          "btn-xs": size === "xs",
-          "btn-sm": size === "sm",
-          "btn-md": size === "md",
-          "btn-lg": size === "lg",
-          "btn-xl": size === "xl",
-          "btn-square": shape === "square",
-          "btn-circle": shape === "circle",
-        },
-        className,
-      )}
-    >
-      <span
-        className={clsx({
-          "text-xs": size === "xs",
-          "text-sm": size === "sm",
-          "text-base": size === "md",
-          "text-xl": size === "lg",
-          "text-2xl": size === "xl",
-        })}
-      >
-        ✕
-      </span>
-    </button>
+    <Button size={size} shape={shape} ghost={ghost} {...other}>
+      <IconX size={getIconSize(size)} />
+    </Button>
   );
 }
