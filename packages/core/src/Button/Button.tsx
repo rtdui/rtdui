@@ -8,11 +8,6 @@ export interface ButtonProps extends Omit<
   color?: ThemeSemanticColor;
   /** 尺寸大小 */
   size?: ThemeBaseSize;
-  /**
-   * 矩形或圆形, 用于单字符或图标
-   * @deprecated 使用shape替代
-   */
-  sharp?: "square" | "circle";
   /** 矩形或圆形, 用于单字符或图标 */
   shape?: "square" | "circle";
   /** 加宽 */
@@ -51,10 +46,9 @@ export interface ButtonProps extends Omit<
 /** ref属性会转发至button元素 */
 export function Button(props: ButtonProps) {
   const {
-    ref,
+    type = "button",
     color = "default",
     size,
-    sharp,
     shape,
     ghost,
     link,
@@ -74,12 +68,10 @@ export function Button(props: ButtonProps) {
     ...other
   } = props;
 
-  const shapeProp = shape ?? sharp;
-
   return (
     <button
-      ref={ref}
-      type="button"
+      type={type}
+      {...other}
       className={clsx(
         "btn",
         {
@@ -99,8 +91,8 @@ export function Button(props: ButtonProps) {
           "btn-xl": size === "xl",
 
           /****** Modifiers ******/
-          "btn-square": shapeProp === "square",
-          "btn-circle": shapeProp === "circle",
+          "btn-square": shape === "square",
+          "btn-circle": shape === "circle",
           "btn-wide": wide,
           "btn-block": fullWidth,
 
@@ -120,7 +112,6 @@ export function Button(props: ButtonProps) {
         className,
       )}
       disabled={disabled}
-      {...other}
     >
       {startIcon ??
         (loading && loadingPosition === "left" && (
