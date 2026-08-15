@@ -1,7 +1,7 @@
-import { cloneElement, isValidElement } from "react";
 import { useMergedRef } from "@rtdui/hooks";
 import { useComboboxContext } from "../context";
 import { useComboboxTargetProps } from "../ComboboxTarget/use-combobox-target-props";
+import { cloneReactElement, isReactElement } from "../../utils";
 
 export interface ComboboxEventsTargetProps extends React.ComponentProps<any> {
   /** Target element */
@@ -42,25 +42,23 @@ export function ComboboxEventsTarget(props: ComboboxEventsTargetProps) {
     ...others
   } = props;
 
-  if (!isValidElement(children)) {
-    throw new Error(
-      "Combobox.EventsTarget component children should be an element or a component that accepts ref. Fragments, strings, numbers and other primitive values are not supported",
-    );
-  }
-
   const ctx = useComboboxContext();
   const targetProps = useComboboxTargetProps({
     targetType,
     withAriaAttributes,
     withKeyboardNavigation,
     withExpandedAttribute,
-    onKeyDown: (children.props as any).onKeyDown,
+    onKeyDown: (children as any).props?.onKeyDown,
     autoComplete,
   });
 
-  return cloneElement(children, {
+  return cloneReactElement(children, {
     ...targetProps,
     ...others,
-    [refProp!]: useMergedRef(ref, ctx.store.targetRef, (children as any)?.ref),
+    [refProp]: useMergedRef(
+      ref,
+      ctx.store.targetRef,
+      (children as any)?.props?.ref,
+    ),
   });
 }

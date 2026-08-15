@@ -1,16 +1,11 @@
-import { cloneElement, isValidElement } from "react";
 import { useMergedRef } from "@rtdui/hooks";
 import { Popover } from "../../Popover";
 import { useComboboxContext } from "../context";
 import { useComboboxTargetProps } from "./use-combobox-target-props";
+import { type TargetProps } from "../../Popover/Target";
+import { cloneReactElement } from "../../utils";
 
-export interface ComboboxTargetProps extends React.ComponentProps<"div"> {
-  /** Target element */
-  children: React.ReactNode;
-
-  /** Key of the prop that should be used to access element ref */
-  refProp?: string;
-
+export interface ComboboxTargetProps extends TargetProps {
   /** Determines whether component should respond to keyboard events, `true` by default */
   withKeyboardNavigation?: boolean;
 
@@ -32,7 +27,6 @@ export interface ComboboxTargetProps extends React.ComponentProps<"div"> {
 
 export function ComboboxTarget(props: ComboboxTargetProps) {
   const {
-    ref,
     children,
     refProp = "ref",
     withKeyboardNavigation = true,
@@ -42,12 +36,6 @@ export function ComboboxTarget(props: ComboboxTargetProps) {
     autoComplete = "off",
     ...others
   } = props;
-
-  if (!isValidElement(children)) {
-    throw new Error(
-      "Combobox.Target component children should be an element or a component that accepts ref. Fragments, strings, numbers and other primitive values are not supported",
-    );
-  }
 
   const ctx = useComboboxContext();
 
@@ -60,14 +48,14 @@ export function ComboboxTarget(props: ComboboxTargetProps) {
     autoComplete,
   });
 
-  const clonedElement = cloneElement(children, {
+  const clonedElement = cloneReactElement(children, {
     ...targetProps,
     ...others,
+    [refProp]: useMergedRef(
+      (children as any)?.props?.[refProp],
+      ctx.store.targetRef,
+    ),
   });
 
-  return (
-    <Popover.Target ref={useMergedRef(ref, ctx.store.targetRef)}>
-      {clonedElement}
-    </Popover.Target>
-  );
+  return <Popover.Target>{clonedElement}</Popover.Target>;
 }

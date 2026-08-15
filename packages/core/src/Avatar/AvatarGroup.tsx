@@ -1,7 +1,8 @@
-import { Children, cloneElement } from "react";
+import { Children } from "react";
 import clsx from "clsx";
 import { AvatarGroupContext } from "./context";
 import type { ThemeBaseSize } from "../theme.types";
+import { cloneReactElement } from "../utils";
 
 export interface AvatarGroupProps extends React.ComponentProps<"div"> {
   max?: number;
@@ -36,7 +37,7 @@ export function AvatarGroup(props: AvatarGroupProps) {
       <AvatarGroupContext value={contextValue}>
         {Children.toArray(children).slice(0, max)}
         {restCount > 0 &&
-          cloneElement(
+          cloneReactElement(
             Children.toArray(children)[0] as React.ReactElement,
             {
               placeholder: `+${restCount}`,

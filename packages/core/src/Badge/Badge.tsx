@@ -1,4 +1,4 @@
-import { isValidElement, cloneElement } from "react";
+import { cloneElement } from "react";
 import clsx from "clsx";
 import {
   Box,
@@ -6,6 +6,7 @@ import {
   type PolymorphicComponentProps,
 } from "../Polymorphic";
 import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
+import { isReactElement } from "../utils";
 
 // Component-specific props should be specified separately
 export type BadgeOwnProps = {
@@ -78,12 +79,27 @@ export function Badge<E extends React.ElementType = typeof defaultElement>(
       {...boxProps}
     >
       {icon &&
-        isValidElement(icon) &&
-        cloneElement<any>(icon, {
-          size:
-            size === "xs" ? 12 : size === "sm" ? 14 : size === "md" ? 16 : 18,
-        })}
+        (isReactElement(icon)
+          ? cloneElement<any>(icon, {
+              size: getIconSize(size),
+            })
+          : icon)}
       {children}
     </Box>
   );
+}
+
+function getIconSize(size: string) {
+  switch (size) {
+    case "xs":
+      return 12;
+    case "sm":
+      return 14;
+    case "md":
+      return 16;
+    case "lg":
+    case "xl":
+    default:
+      return 18;
+  }
 }

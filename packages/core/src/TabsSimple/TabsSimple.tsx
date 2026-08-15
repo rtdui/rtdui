@@ -1,7 +1,8 @@
-import { useState, useImperativeHandle, Children, cloneElement } from "react";
+import { useState, useImperativeHandle, Children } from "react";
 import clsx from "clsx";
 import { TabsSimplePanel, type TabsSimplePanelProps } from "./TabsSimplePanel";
 import type { ThemeBaseSize } from "../theme.types";
+import { cloneReactElement } from "../utils";
 
 export interface TabsSimpleProps extends React.ComponentProps<"div"> {
   /**
@@ -77,7 +78,7 @@ export function TabsSimple(props: TabsSimpleProps) {
       </div>
 
       {Children.map(children, (child, index) =>
-        cloneElement(child, { index, value: activeIndex, variant }),
+        cloneReactElement(child, { index, value: activeIndex, variant }),
       )}
     </div>
   );
