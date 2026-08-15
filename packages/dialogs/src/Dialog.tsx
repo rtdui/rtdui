@@ -1,6 +1,6 @@
-import { isValidElement, cloneElement } from "react";
+import { cloneElement } from "react";
 import clsx from "clsx";
-import { Button, CloseButton, TextInput } from "@rtdui/core";
+import { Button, CloseButton, isReactElement, TextInput } from "@rtdui/core";
 import { useInputState } from "@rtdui/hooks";
 
 export interface DialogProps extends Omit<
@@ -118,7 +118,7 @@ export function Dialog(props: DialogProps) {
               value={promptValue}
               onChange={setPromptValue}
             />
-          ) : isValidElement(children) ? (
+          ) : isReactElement(children) ? (
             cloneElement(children as React.ReactElement<any>, {
               onClose,
               dialogId,
