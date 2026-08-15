@@ -1,10 +1,10 @@
 import {
   type TransitionType,
-  transitions,
+  presetTransitions,
   type TransitionDuration,
 } from "./transitions";
 
-export const transitionStatuses = {
+export const transitionStatusMapping = {
   entering: "in",
   entered: "in",
   exiting: "out",
@@ -12,45 +12,32 @@ export const transitionStatuses = {
   unmounted: "out",
 } as const;
 
-export function getTransitionStyles({
-  transition,
-  status,
-  duration,
-  timingFunction,
-}: {
+export type TransitionStatus = keyof typeof transitionStatusMapping;
+
+type Options = {
   transition: TransitionType;
-  status: keyof typeof transitionStatuses;
+  status: TransitionStatus;
   duration: TransitionDuration;
   timingFunction: React.CSSProperties["transitionTimingFunction"];
-}): React.CSSProperties {
-  const getDuration = (
-    status: keyof typeof transitionStatuses,
-    duration: TransitionDuration,
-  ) => {
-    if (typeof duration === "number") {
-      return duration;
-    }
-    if (status === "entering") {
-      return duration.enter ?? 250;
-    }
-    return duration.exit ?? duration.enter ?? 250;
-  };
+};
 
+export function getTransitionStyles(options: Options): React.CSSProperties {
+  const { transition, status, duration, timingFunction } = options;
   const shared = {
     transitionDuration: `${getDuration(status, duration)}ms`,
     transitionTimingFunction: timingFunction,
   };
 
   if (typeof transition === "string") {
-    if (!(transition in transitions)) {
+    if (!(transition in presetTransitions)) {
       return {};
     }
 
     return {
-      transitionProperty: transitions[transition].transitionProperty,
+      transitionProperty: presetTransitions[transition].transitionProperty,
       ...shared,
-      ...transitions[transition].common,
-      ...transitions[transition][transitionStatuses[status]],
+      ...presetTransitions[transition].common,
+      ...presetTransitions[transition][transitionStatusMapping[status]],
     };
   }
 
@@ -58,6 +45,19 @@ export function getTransitionStyles({
     transitionProperty: transition.transitionProperty,
     ...shared,
     ...transition.common,
-    ...transition[transitionStatuses[status]],
+    ...transition[transitionStatusMapping[status]],
   };
 }
+
+const getDuration = (
+  status: TransitionStatus,
+  duration: TransitionDuration,
+) => {
+  if (typeof duration === "number") {
+    return duration;
+  }
+  if (status === "entering") {
+    return duration.enter ?? 250;
+  }
+  return duration.exit ?? duration.enter ?? 250;
+};

@@ -6,7 +6,7 @@ export interface TransitionStyles {
   transitionProperty: React.CSSProperties["transitionProperty"];
 }
 
-export type TransitionName =
+export type PresetTransitionName =
   | "fade"
   | "skew-up"
   | "skew-down"
@@ -28,7 +28,7 @@ export type TransitionName =
   | "pop-bottom-left"
   | "pop-bottom-right";
 
-export type TransitionType = TransitionName | TransitionStyles;
+export type TransitionType = PresetTransitionName | TransitionStyles;
 
 const popIn = (from: "top" | "bottom") => ({
   in: { opacity: 1, transform: "scale(1)" },
@@ -40,135 +40,136 @@ const popIn = (from: "top" | "bottom") => ({
 });
 
 /** 所有预置的过渡效果 */
-export const transitions: Record<TransitionName, TransitionStyles> = {
-  fade: {
-    in: { opacity: 1 },
-    out: { opacity: 0 },
-    transitionProperty: "opacity",
-  },
-
-  scale: {
-    in: { opacity: 1, transform: "scale(1)" },
-    out: { opacity: 0, transform: "scale(0)" },
-    transitionProperty: "transform, opacity",
-  },
-
-  "scale-y": {
-    in: { opacity: 1, transform: "scaleY(1)" },
-    out: { opacity: 0, transform: "scaleY(0)" },
-    common: { transformOrigin: "top" },
-    transitionProperty: "transform, opacity",
-  },
-
-  "scale-x": {
-    in: { opacity: 1, transform: "scaleX(1)" },
-    out: { opacity: 0, transform: "scaleX(0)" },
-    common: { transformOrigin: "left" },
-    transitionProperty: "transform, opacity",
-  },
-
-  "skew-up": {
-    in: { opacity: 1, transform: "translateY(0) skew(0deg, 0deg)" },
-    out: {
-      opacity: 0,
-      transform: "translateY(-20px) skew(-10deg, -5deg)",
+export const presetTransitions: Record<PresetTransitionName, TransitionStyles> =
+  {
+    fade: {
+      in: { opacity: 1 },
+      out: { opacity: 0 },
+      transitionProperty: "opacity",
     },
-    common: { transformOrigin: "top" },
-    transitionProperty: "transform, opacity",
-  },
 
-  "skew-down": {
-    in: { opacity: 1, transform: "translateY(0) skew(0deg, 0deg)" },
-    out: {
-      opacity: 0,
-      transform: "translateY(20px) skew(-10deg, -5deg)",
+    scale: {
+      in: { opacity: 1, transform: "scale(1)" },
+      out: { opacity: 0, transform: "scale(0)" },
+      transitionProperty: "transform, opacity",
     },
-    common: { transformOrigin: "bottom" },
-    transitionProperty: "transform, opacity",
-  },
 
-  "rotate-left": {
-    in: { opacity: 1, transform: "translateY(0) rotate(0deg)" },
-    out: { opacity: 0, transform: "translateY(20px) rotate(-5deg)" },
-    common: { transformOrigin: "bottom" },
-    transitionProperty: "transform, opacity",
-  },
+    "scale-y": {
+      in: { opacity: 1, transform: "scaleY(1)" },
+      out: { opacity: 0, transform: "scaleY(0)" },
+      common: { transformOrigin: "top" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "rotate-right": {
-    in: { opacity: 1, transform: "translateY(0) rotate(0deg)" },
-    out: { opacity: 0, transform: "translateY(20px) rotate(5deg)" },
-    common: { transformOrigin: "top" },
-    transitionProperty: "transform, opacity",
-  },
+    "scale-x": {
+      in: { opacity: 1, transform: "scaleX(1)" },
+      out: { opacity: 0, transform: "scaleX(0)" },
+      common: { transformOrigin: "left" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "slide-down": {
-    in: { opacity: 1, transform: "translateY(0)" },
-    out: { opacity: 0, transform: "translateY(-100%)" },
-    common: { transformOrigin: "top" },
-    transitionProperty: "transform, opacity",
-  },
+    "skew-up": {
+      in: { opacity: 1, transform: "translateY(0) skew(0deg, 0deg)" },
+      out: {
+        opacity: 0,
+        transform: "translateY(-20px) skew(-10deg, -5deg)",
+      },
+      common: { transformOrigin: "top" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "slide-up": {
-    in: { opacity: 1, transform: "translateY(0)" },
-    out: { opacity: 0, transform: "translateY(100%)" },
-    common: { transformOrigin: "bottom" },
-    transitionProperty: "transform, opacity",
-  },
+    "skew-down": {
+      in: { opacity: 1, transform: "translateY(0) skew(0deg, 0deg)" },
+      out: {
+        opacity: 0,
+        transform: "translateY(20px) skew(-10deg, -5deg)",
+      },
+      common: { transformOrigin: "bottom" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "slide-left": {
-    in: { opacity: 1, transform: "translateX(0)" },
-    out: { opacity: 0, transform: "translateX(100%)" },
-    common: { transformOrigin: "left" },
-    transitionProperty: "transform, opacity",
-  },
+    "rotate-left": {
+      in: { opacity: 1, transform: "translateY(0) rotate(0deg)" },
+      out: { opacity: 0, transform: "translateY(20px) rotate(-5deg)" },
+      common: { transformOrigin: "bottom" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "slide-right": {
-    in: { opacity: 1, transform: "translateX(0)" },
-    out: { opacity: 0, transform: "translateX(-100%)" },
-    common: { transformOrigin: "right" },
-    transitionProperty: "transform, opacity",
-  },
+    "rotate-right": {
+      in: { opacity: 1, transform: "translateY(0) rotate(0deg)" },
+      out: { opacity: 0, transform: "translateY(20px) rotate(5deg)" },
+      common: { transformOrigin: "top" },
+      transitionProperty: "transform, opacity",
+    },
 
-  expand: {
-    in: { opacity: 1, clipPath: "inset(0 0)" },
-    out: { opacity: 0, clipPath: "inset(50% 50%)" },
-    transitionProperty: "clip-path, opacity",
-  },
+    "slide-down": {
+      in: { opacity: 1, transform: "translateY(0)" },
+      out: { opacity: 0, transform: "translateY(-100%)" },
+      common: { transformOrigin: "top" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "expand-x": {
-    in: { opacity: 1, clipPath: "inset(0 0)" },
-    out: { opacity: 0, clipPath: "inset(0 50%)" },
-    transitionProperty: "clip-path, opacity",
-  },
+    "slide-up": {
+      in: { opacity: 1, transform: "translateY(0)" },
+      out: { opacity: 0, transform: "translateY(100%)" },
+      common: { transformOrigin: "bottom" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "expand-y": {
-    in: { opacity: 1, clipPath: "inset(0 0)" },
-    out: { opacity: 0, clipPath: "inset(50% 0)" },
-    transitionProperty: "clip-path, opacity",
-  },
+    "slide-left": {
+      in: { opacity: 1, transform: "translateX(0)" },
+      out: { opacity: 0, transform: "translateX(100%)" },
+      common: { transformOrigin: "left" },
+      transitionProperty: "transform, opacity",
+    },
 
-  pop: {
-    ...popIn("bottom"),
-    common: { transformOrigin: "center center" },
-  },
+    "slide-right": {
+      in: { opacity: 1, transform: "translateX(0)" },
+      out: { opacity: 0, transform: "translateX(-100%)" },
+      common: { transformOrigin: "right" },
+      transitionProperty: "transform, opacity",
+    },
 
-  "pop-bottom-left": {
-    ...popIn("bottom"),
-    common: { transformOrigin: "bottom left" },
-  },
+    expand: {
+      in: { opacity: 1, clipPath: "inset(0 0)" },
+      out: { opacity: 0, clipPath: "inset(50% 50%)" },
+      transitionProperty: "clip-path, opacity",
+    },
 
-  "pop-bottom-right": {
-    ...popIn("bottom"),
-    common: { transformOrigin: "bottom right" },
-  },
+    "expand-x": {
+      in: { opacity: 1, clipPath: "inset(0 0)" },
+      out: { opacity: 0, clipPath: "inset(0 50%)" },
+      transitionProperty: "clip-path, opacity",
+    },
 
-  "pop-top-left": {
-    ...popIn("top"),
-    common: { transformOrigin: "top left" },
-  },
+    "expand-y": {
+      in: { opacity: 1, clipPath: "inset(0 0)" },
+      out: { opacity: 0, clipPath: "inset(50% 0)" },
+      transitionProperty: "clip-path, opacity",
+    },
 
-  "pop-top-right": {
-    ...popIn("top"),
-    common: { transformOrigin: "top right" },
-  },
-};
+    pop: {
+      ...popIn("bottom"),
+      common: { transformOrigin: "center center" },
+    },
+
+    "pop-bottom-left": {
+      ...popIn("bottom"),
+      common: { transformOrigin: "bottom left" },
+    },
+
+    "pop-bottom-right": {
+      ...popIn("bottom"),
+      common: { transformOrigin: "bottom right" },
+    },
+
+    "pop-top-left": {
+      ...popIn("top"),
+      common: { transformOrigin: "top left" },
+    },
+
+    "pop-top-right": {
+      ...popIn("top"),
+      common: { transformOrigin: "top right" },
+    },
+  } as const;
