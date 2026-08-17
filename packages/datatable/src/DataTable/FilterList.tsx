@@ -117,26 +117,24 @@ export function FilterList(props: FilterListProps) {
             </li>
           ))}
           <li className="list-row [&&&]:py-1 [&&&]:rounded-none sticky bottom-0 bg-base-100 border-t border-base-300">
-            <div>
-              <input
-                type="checkbox"
-                className="checkbox checkbox-xs"
-                checked={checkedTotal === sortedUniqueValues.length}
-                onChange={(ev) => {
-                  const checked = ev.target.checked;
+            <input
+              type="checkbox"
+              className="checkbox checkbox-xs"
+              checked={checkedTotal === sortedUniqueValues.length}
+              onChange={(ev) => {
+                const checked = ev.target.checked;
 
-                  column.setFilterValue((old: any[]) => {
-                    let newFilterValue: undefined | any[] = [];
-                    if (checked) {
-                      newFilterValue = [];
-                    } else {
-                      newFilterValue = [...sortedUniqueValues];
-                    }
-                    return newFilterValue;
-                  });
-                }}
-              />
-            </div>
+                column.setFilterValue((old: any[]) => {
+                  let newFilterValue: undefined | any[] = [];
+                  if (checked) {
+                    newFilterValue = [];
+                  } else {
+                    newFilterValue = [...sortedUniqueValues];
+                  }
+                  return newFilterValue;
+                });
+              }}
+            />
             <div className="text-xs text-primary">
               {`${checkedTotal} / ${sortedUniqueValues.length}`}
             </div>
