@@ -20,8 +20,8 @@ export const filterFn_arrHas: FilterFn<any> = (
 filterFn_arrHas.autoRemove = (val: any) => !val?.length;
 
 /**
- * 值包含在filterValue数组中行
- * 该过滤函数会内置在`@tanstack/react-table` v9版本中
+ * 单元格值不包含在filterValue数组中行
+ * 该函数用于过滤列表, 过滤列表逻辑与filterValue相反
  */
 export const filterFn_arrNot: FilterFn<any> = (
   row: Row<any>,
