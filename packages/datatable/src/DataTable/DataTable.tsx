@@ -6,12 +6,6 @@ import {
   useImperativeHandle,
   type CSSProperties,
 } from "react";
-import type {
-  AccessorKeyColumnDef,
-  CellContext,
-  Row,
-  TableOptions,
-} from "@tanstack/react-table";
 import {
   useReactTable,
   getCoreRowModel,
@@ -24,11 +18,13 @@ import {
   getFacetedUniqueValues,
   getFacetedMinMaxValues,
   flattenBy,
+  type AccessorKeyColumnDef,
+  type CellContext,
+  type Row,
+  type TableOptions,
 } from "@tanstack/react-table";
-import { HTML5Backend } from "react-dnd-html5-backend";
-import { TouchBackend } from "react-dnd-touch-backend";
-import { DndProvider } from "react-dnd";
-
+import { DragDropProvider } from "@dnd-kit/react";
+import { move } from "@dnd-kit/helpers";
 import {
   IconChevronDown,
   IconChevronRight,
@@ -818,13 +814,61 @@ export function DataTable(props: DataTableProps) {
   };
 
   return (
-    <DndProvider
-      backend={isMobileDevice ? TouchBackend : HTML5Backend}
-      // 防止同一页面放置多个报错问题
-      context={typeof document !== "undefined" ? window : undefined}
-      options={{
-        delayTouchStart: 200,
-        ignoreContextMenu: true,
+    <DragDropProvider
+      //默认带有PointerSensor和KeyboardSensor
+      // sensors={(defaults) => {
+      //   return [...defaults];
+      // }}
+      //默认没有任何修改器, 由useSortable中提供
+      // modifiers={(defaults) => {
+      //   return [...defaults];
+      // }}
+      // plugins={(defaults) => {
+      //   return [...defaults];
+      // }}
+
+      onDragStart={(event) => {
+        const { operation } = event;
+        // 此事件只可得source
+        const { source } = operation;
+        // 保存当前列序以便拖拉取消时恢复
+        // initialOrder.current = {
+        //   columnOrder,
+        //   data,
+        // };
+      }}
+      onDragOver={(event) => {
+        const { operation } = event;
+        // 此事件source和target均可得
+        const { source, target } = operation;
+        if (source?.type === "column" && target?.type === "column") {
+          // 列间拖动
+          table.setColumnOrder((order) => move(order, event));
+        } else if (source?.type === "row" && target?.type === "row") {
+          // 行间拖动
+          // setData((rows) => move(rows, event));
+        } else if (
+          source?.type === "column" &&
+          target?.id === "group-drop-area"
+        ) {
+          // 列被拖到到分组区域
+        }
+      }}
+      onDragEnd={(event) => {
+        const { canceled, operation, ...rest } = event;
+        if (canceled) {
+          // table.setColumnOrder(initialOrder.current.columnOrder);
+          // 行重排
+          // setData(initialOrder.current.data);
+        }
+        // 此事件source可得但target不确定
+        const { source, target } = operation;
+        // 列头被放置到分组区域
+        if (source && target && target.id === "group-drop-area") {
+          const column = source.data;
+          column.toggleGrouping();
+          column.pin("start");
+        }
       }}
     >
       <div
@@ -906,13 +950,15 @@ export function DataTable(props: DataTableProps) {
             >
               {table.getHeaderGroups().map((headerGroup) => (
                 <tr key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
+                  {headerGroup.headers.map((header, index) => (
                     <HeaderCell
                       key={header.id}
                       header={header}
                       table={table}
+                      index={index}
                       enableColumnReorder={enableColumnReorder}
                       enableColumnResizing={enableColumnResizing}
+                      enableGrouping={enableGrouping}
                       showHeader={showHeader}
                       debouncedWait={debouncedWait}
                       scrollingTrigger={scrollingTrigger}
@@ -1037,6 +1083,6 @@ export function DataTable(props: DataTableProps) {
         </div>
         {enablePagination && <TablePagination table={table} />}
       </div>
-    </DndProvider>
+    </DragDropProvider>
   );
 }

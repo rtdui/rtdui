@@ -1,7 +1,7 @@
 import clsx from "clsx";
-import type { Table, Column } from "@tanstack/react-table";
-import { useDrop } from "react-dnd";
+import type { Table } from "@tanstack/react-table";
 import { CloseButton } from "@rtdui/core";
+import { useDroppable } from "@dnd-kit/react";
 
 export interface GroupDropAreaProps {
   table: Table<any>;
@@ -12,15 +12,11 @@ export function GroupDropArea(props: GroupDropAreaProps) {
   const { table, enableGrouping, className } = props;
   const { getState } = table;
   const { grouping } = getState();
-  const [, dropRef] = useDrop({
+
+  const { isDropTarget, ref } = useDroppable({
+    id: "group-drop-area",
     accept: "column",
-    canDrop(item, monitor) {
-      return enableGrouping;
-    },
-    drop: (item: Column<any>) => {
-      item.toggleGrouping();
-      item.pin("left");
-    },
+    disabled: !enableGrouping,
   });
 
   const handleCloseClick = (columnId: string) => {
@@ -31,7 +27,7 @@ export function GroupDropArea(props: GroupDropAreaProps) {
 
   return enableGrouping ? (
     <div
-      ref={dropRef as any}
+      ref={ref}
       className={clsx("w-full h-full flex items-center gap-1", className)}
     >
       {grouping.map((columnId: any) => {
@@ -45,7 +41,13 @@ export function GroupDropArea(props: GroupDropAreaProps) {
           </div>
         );
       })}
-      <div className="flex-1 text-gray-400">拖拉列头到此进行分组</div>
+      <div
+        className={clsx("flex-1 opacity-40", {
+          "opacity-100": isDropTarget,
+        })}
+      >
+        拖拉列头到此进行分组
+      </div>
     </div>
   ) : null;
 }

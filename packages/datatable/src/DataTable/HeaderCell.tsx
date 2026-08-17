@@ -1,32 +1,31 @@
-import { useId } from "react";
 import clsx from "clsx";
 import {
   IconCaretUpFilled,
   IconCaretDownFilled,
-  IconFilter,
-  IconFilterFilled,
   IconPin,
   IconPinnedFilled,
 } from "@tabler/icons-react";
 import { flexRender } from "@tanstack/react-table";
-import type { Table, Header, Column } from "@tanstack/react-table";
-import { useDrop, useDrag } from "react-dnd";
+import type { Table, Header } from "@tanstack/react-table";
+import { useSortable } from "@dnd-kit/react/sortable";
+import { RestrictToHorizontalAxis } from "@dnd-kit/abstract/modifiers";
 import {
   shouldElevationLeft,
   shouldIgnoreSticky,
-  reorderColumn,
   shouldElevationRight,
 } from "./utils";
 // import { FilterEditor } from "./FilterEditor";
-import { UniqueValueFilterPopover } from "./UniqueValueFilterPopover";
+import { FilterList } from "./FilterList";
 
 export interface HeaderCellProps {
   enableColumnReorder: boolean;
   enableColumnResizing: boolean;
+  enableGrouping: boolean;
   showHeader: boolean;
   debouncedWait: number;
   header: Header<any, any>;
   table: Table<any>;
+  index: number;
   scrollingTrigger: boolean;
   /**
    * 初始的pin列的二元元组
@@ -38,47 +37,37 @@ export function HeaderCell(props: HeaderCellProps) {
   const {
     header,
     table,
+    index,
     enableColumnReorder,
     enableColumnResizing,
+    enableGrouping,
     showHeader,
     debouncedWait,
     scrollingTrigger,
     initPins,
   } = props;
-  const { getState, setColumnOrder } = table;
-  const { columnOrder } = getState();
   const { column } = header;
 
-  const canDragDrop =
-    enableColumnReorder! &&
-    !header.isPlaceholder &&
-    !column.getIsPinned() &&
-    column.columns.length === 0;
+  const canDrag =
+    showHeader && // 显示表头
+    enableColumnReorder && // 启用列序调整
+    !header.isPlaceholder && // 非占位列头
+    !column.getIsPinned() && // 非固定列
+    column.columns.length === 0 && // 非列组
+    column.getIsVisible(); // 可见的
+  const canDrop = true;
 
-  const [{ isDragging }, dragRef, previewRef] = useDrag({
-    collect: (monitor) => ({
-      isDragging: monitor.isDragging(),
-    }),
-    canDrag: (moniter) => {
-      return canDragDrop;
-    },
-    item: () => column,
+  const { ref, handleRef, isDragging, isDropping } = useSortable({
+    id: header.column.id,
+    index,
     type: "column",
-  });
-
-  const [{ isOver, isRight }, dropRef] = useDrop({
     accept: "column",
-    drop: (item: Column<any>) => {
-      const newColumnOrder = reorderColumn(item.id, column.id, columnOrder);
-      setColumnOrder(newColumnOrder);
+    modifiers: enableGrouping ? undefined : [RestrictToHorizontalAxis], // 如果能拖到到分组区域, 不能限制到水平轴
+    disabled: {
+      draggable: !canDrag,
+      droppable: !canDrop,
     },
-    canDrop: (item, monitor) => {
-      return canDragDrop;
-    },
-    collect: (monitor) => ({
-      isOver: monitor.isOver(),
-      isRight: (monitor.getDifferenceFromInitialOffset()?.x ?? 0) > 0,
-    }),
+    data: header.column,
   });
 
   const isStickyLeft =
@@ -87,12 +76,9 @@ export function HeaderCell(props: HeaderCellProps) {
     column.getIsPinned() === "right" && !shouldIgnoreSticky(header);
   const isSticky = isStickyLeft || isStickyRight;
 
-  const uniqueValueFilterPopoverId = useId();
-  const uniqueValueFilterPopoverAnchor = `--${useId()}`;
-
   return (
     <th
-      ref={dropRef as any}
+      ref={ref}
       className={clsx(
         "group",
         "bg-base-200",
@@ -118,7 +104,6 @@ export function HeaderCell(props: HeaderCellProps) {
       )}
       colSpan={header.colSpan > 1 ? header.colSpan : undefined}
       style={{
-        transform: isOver ? `translateX(${isRight ? -4 : 4}px)` : undefined,
         // width: header.getSize(),
         position: isSticky ? "sticky" : "relative",
         left: isStickyLeft ? column.getStart("left") : undefined,
@@ -129,135 +114,108 @@ export function HeaderCell(props: HeaderCellProps) {
       {header.isPlaceholder
         ? null
         : showHeader && (
-            <div className="flex flex-col gap-1">
-              <div
-                ref={dragRef as any}
-                className={clsx(
-                  "select-none flex items-center justify-center relative",
-                  {
-                    "cursor-pointer": canDragDrop,
-                  },
-                )}
-              >
-                {flexRender(column.columnDef.header, header.getContext())}
+            <div
+              className={clsx(
+                "select-none flex items-center justify-center relative",
+                {
+                  "cursor-pointer": canDrag,
+                },
+              )}
+            >
+              {flexRender(column.columnDef.header, header.getContext())}
 
-                {/* 排除组列 */}
-                {column.columns.length === 0 && (
+              {/* 排除组列 */}
+              {column.columns.length === 0 && (
+                <div
+                  className={clsx(
+                    "columnhead-toolbar flex items-center justify-center gap-0.5 opacity-0 group-hover:opacity-100",
+                    {
+                      "opacity-100":
+                        column.getIsSorted() ||
+                        column.getFilterValue() ||
+                        column.getIsPinned() === "left",
+                    },
+                  )}
+                >
                   <div
                     className={clsx(
-                      "columnhead-toolbar flex items-center justify-center gap-0.5 opacity-0 group-hover:opacity-100",
+                      "sortings relative w-3.5 opacity-0 group-hover:opacity-100",
                       {
-                        "opacity-100":
-                          column.getIsSorted() ||
-                          column.getFilterValue() ||
-                          column.getIsPinned() === "left",
+                        "opacity-100": column.getIsSorted(),
                       },
                     )}
+                    title="排序"
+                    onClick={column.getToggleSortingHandler()}
                   >
-                    <div
-                      className={clsx(
-                        "sortings relative w-3.5 opacity-0 group-hover:opacity-100",
-                        {
-                          "opacity-100": column.getIsSorted(),
-                        },
-                      )}
-                      title="排序"
-                      onClick={column.getToggleSortingHandler()}
-                    >
-                      <IconCaretUpFilled
-                        size={14}
-                        className={clsx("absolute -top-2", {
-                          "fill-info": column.getIsSorted() === "asc",
-                        })}
-                      />
-                      <IconCaretDownFilled
-                        size={14}
-                        className={clsx("absolute -top-0.75", {
-                          "fill-info": column.getIsSorted() === "desc",
-                        })}
-                      />
-                      {column.getSortIndex() > 0 && (
-                        <sub className="absolute left-3 top-1">
-                          {column.getSortIndex() + 1}
-                        </sub>
-                      )}
-                    </div>
-                    <div
-                      className={clsx(
-                        "filter-list relative opacity-0 group-hover:opacity-100",
-                        {
-                          "opacity-100": column.getFilterValue(),
-                        },
-                      )}
-                      title="筛选"
-                    >
-                      {column.getCanFilter() && (
-                        <>
-                          <button
-                            popoverTarget={uniqueValueFilterPopoverId}
-                            style={
-                              {
-                                anchorName: uniqueValueFilterPopoverAnchor,
-                              } as React.CSSProperties
-                            }
-                          >
-                            {column.getFilterValue() ? (
-                              <IconFilterFilled
-                                size={14}
-                                color="var(--color-info)"
-                                className="translate-y-0.75"
-                              />
-                            ) : (
-                              <IconFilter
-                                size={14}
-                                className="translate-y-0.75"
-                              />
-                            )}
-                          </button>
-                          <UniqueValueFilterPopover
-                            id={uniqueValueFilterPopoverId}
-                            anchor={uniqueValueFilterPopoverAnchor}
-                            column={column}
-                            table={table}
-                            debouncedWait={debouncedWait!}
-                          />
-                        </>
-                      )}
-                    </div>
-                    <div
-                      className={clsx(
-                        "pin-left relative opacity-0 group-hover:opacity-100",
-                        {
-                          "opacity-100": column.getIsPinned(),
-                          "pointer-events-none": initPins
-                            ?.flat()
-                            .includes(column.id),
-                        },
-                      )}
-                      title="固定"
-                      onClick={() => {
-                        if (column.getIsPinned()) {
-                          // 复原
-                          column.pin(false);
-                        } else {
-                          column.pin("left");
-                        }
-                      }}
-                    >
-                      {!initPins?.flat().includes(column.id) &&
-                        (column.getIsPinned() ? (
-                          <IconPinnedFilled
-                            size={14}
-                            color="var(--color-info)"
-                            className="translate-y-0.5"
-                          />
-                        ) : (
-                          <IconPin size={14} className="translate-y-0.5" />
-                        ))}
-                    </div>
+                    <IconCaretUpFilled
+                      size={14}
+                      className={clsx("absolute -top-2", {
+                        "fill-info": column.getIsSorted() === "asc",
+                      })}
+                    />
+                    <IconCaretDownFilled
+                      size={14}
+                      className={clsx("absolute -top-0.75", {
+                        "fill-info": column.getIsSorted() === "desc",
+                      })}
+                    />
+                    {column.getSortIndex() > 0 && (
+                      <sub className="absolute left-3 top-1">
+                        {column.getSortIndex() + 1}
+                      </sub>
+                    )}
                   </div>
-                )}
-              </div>
+                  <div
+                    className={clsx(
+                      "filter-list relative opacity-0 group-hover:opacity-100",
+                      {
+                        "opacity-100": column.getFilterValue(),
+                      },
+                    )}
+                    title="筛选"
+                  >
+                    {column.getCanFilter() &&
+                      column.columnDef.meta?.showFilterList && (
+                        <FilterList
+                          table={table}
+                          column={column}
+                          debouncedWait={debouncedWait}
+                        />
+                      )}
+                  </div>
+                  <div
+                    className={clsx(
+                      "pin-left relative opacity-0 group-hover:opacity-100",
+                      {
+                        "opacity-100": column.getIsPinned(),
+                        "pointer-events-none": initPins
+                          ?.flat()
+                          .includes(column.id),
+                      },
+                    )}
+                    title="固定"
+                    onClick={() => {
+                      if (column.getIsPinned()) {
+                        // 复原
+                        column.pin(false);
+                      } else {
+                        column.pin("left");
+                      }
+                    }}
+                  >
+                    {!initPins?.flat().includes(column.id) &&
+                      (column.getIsPinned() ? (
+                        <IconPinnedFilled
+                          size={14}
+                          color="var(--color-info)"
+                          className="translate-y-0.5"
+                        />
+                      ) : (
+                        <IconPin size={14} className="translate-y-0.5" />
+                      ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
       {enableColumnResizing && showHeader && (
