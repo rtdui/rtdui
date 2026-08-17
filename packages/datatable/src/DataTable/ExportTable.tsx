@@ -23,7 +23,7 @@ export function ExportTable(props: {
   };
 
   return (
-    <Popover position="bottom">
+    <Popover>
       <Popover.Target>
         <Button size="sm" ghost shape="circle">
           <IconDownload />

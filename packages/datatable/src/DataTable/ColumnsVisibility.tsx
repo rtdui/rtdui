@@ -8,7 +8,7 @@ export function ColumnsVisibility(props: { table: Table<any> }) {
   const columns = getAllLeafOrderColumns(table);
 
   return (
-    <Popover position="bottom">
+    <Popover>
       <Popover.Target>
         <Button size="sm" ghost shape="circle">
           <IconEyeCheck />

@@ -3,9 +3,8 @@ import { useUncontrolled } from "@rtdui/hooks";
 import { Popover, TextInput, type TextInputProps } from "@rtdui/core";
 import clsx from "clsx";
 import { IconChevronDown } from "@tabler/icons-react";
-import { DataTable } from "../DataTable/DataTable";
+import { DataTable, type DataTableProps } from "../DataTable/DataTable";
 import { getSelectedRows } from "../utils/getSelectedRows";
-import type { DataTableProps } from "../DataTable/DataTable";
 
 export interface DataTableSelectProps extends Omit<
   TextInputProps,
@@ -94,7 +93,7 @@ export function DataTableSelect(props: DataTableSelectProps) {
   };
 
   return (
-    <Popover withArrow opened={open} onChange={setOpen} position="bottom-start">
+    <Popover withArrow opened={open} onChange={setOpen}>
       <input type="hidden" name={name} value={selectedIds} />
       <Popover.Target>
         <TextInput
