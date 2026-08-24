@@ -242,7 +242,7 @@ export function DateInput(_props: DateInputProps) {
         <Popover
           opened={dropdownOpened}
           trapFocus={false}
-          position="bottom-start"
+          placement="bottom-start"
           disabled={readOnly}
           withRoles={false}
           {...popoverProps}

@@ -45,8 +45,8 @@ export function TimePickerInput(props: TimePickerInputProps) {
       dropdownType={dropdownType}
       {...others}
       popoverProps={{
-        closeOnEscape: false,
-        closeOnClickOutside: false,
+        closeByEsc: false,
+        closeByOutside: false,
       }}
       type="default"
       variant={variant}

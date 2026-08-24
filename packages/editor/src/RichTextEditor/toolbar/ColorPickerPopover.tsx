@@ -19,9 +19,8 @@ export function ColorPickerPopover(props: ColorPickerPopoverProps) {
     <Popover
       opened={dropdownOpened}
       onChange={setDropdownOpened}
-      position="bottom-start"
-      offset={5}
-      disabled={disabled}
+      placement="bottom-start"
+      dropdownDisabled={disabled}
     >
       <Popover.Target>
         <button

@@ -126,7 +126,7 @@ export function PickerInputBase(props: PickerInputBaseProps) {
     <>
       <Input.Wrapper {...wrapperProps}>
         <Popover
-          position="bottom-start"
+          placement="bottom-start"
           opened={dropdownOpened}
           trapFocus
           returnFocus

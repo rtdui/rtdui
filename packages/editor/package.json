@@ -70,13 +70,13 @@
     "@tiptap/pm": "^3.29.2",
     "@tiptap/react": "^3.29.2",
     "@tiptap/starter-kit": "^3.29.2",
-    "katex": "^0.18.1",
+    "katex": "catalog:",
     "markdown-it": "^14.3.0",
     "rc-upload": "^4.3.5",
     "re-resizable": "^6.9.11",
     "shiki": "catalog:",
     "y-indexeddb": "^9.0.11",
-    "yjs": "^13.6.7"
+    "yjs": "^13.6.32"
   },
   "devDependencies": {
     "@tailwindcss/typography": "catalog:",

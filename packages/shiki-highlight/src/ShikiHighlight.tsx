@@ -121,7 +121,7 @@ export function ShikiHighlight(props: CodeHighlightProps) {
     <div ref={ref} className="relative">
       {withCopyButton && (
         <div className="absolute top-0 right-1 z-2">
-          <Tooltip tip={copyLabel} position="left" color="info">
+          <Tooltip tip={copyLabel} placement="left" color="info">
             <Button size="xs" ghost shape="square" onClick={handleCopyClick}>
               <IconCopy size={20} color="var(--color-gray-400)" />
             </Button>
