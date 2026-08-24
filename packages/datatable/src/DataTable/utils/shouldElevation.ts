@@ -1,4 +1,5 @@
 import type { Table, Column } from "@tanstack/react-table";
+import type { MyFeatures } from "../features/getFeatures";
 
 /**
  * 是否是左侧最后一个固定列
@@ -8,12 +9,12 @@ import type { Table, Column } from "@tanstack/react-table";
  * @returns
  */
 export function shouldElevationLeft(
-  table: Table<unknown>,
-  column: Column<unknown>,
+  table: Table<MyFeatures, any>,
+  column: Column<MyFeatures, any>,
 ) {
-  const leftPinned = table.getState().columnPinning.left!;
+  const leftPinned = table.atoms.columnPinning.get().start!;
   const index = leftPinned.findIndex((d) => d === column.id);
-  if (index === leftPinned.length - 1) {
+  if (index > -1 && index === leftPinned.length - 1) {
     return true;
   }
   return false;
@@ -27,10 +28,10 @@ export function shouldElevationLeft(
  * @returns
  */
 export function shouldElevationRight(
-  table: Table<unknown>,
-  column: Column<unknown>,
+  table: Table<MyFeatures, any>,
+  column: Column<MyFeatures, any>,
 ) {
-  const rightPinned = table.getState().columnPinning.right!;
+  const rightPinned = table.atoms.columnPinning.get().end!;
   const index = rightPinned.findIndex((d) => d === column.id);
   // if (index === rightPinned.length - 1) {
   if (index === 0) {

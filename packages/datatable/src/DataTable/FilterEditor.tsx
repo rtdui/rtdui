@@ -1,40 +1,50 @@
-import { CloseButton, DebouncedInput, getType } from "@rtdui/core";
+import {
+  AutoComplete,
+  CloseButton,
+  DebouncedInput,
+  getType,
+} from "@rtdui/core";
 import type { Table, Column } from "@tanstack/react-table";
-import { pinyinComparer } from "../utils";
+import { pinyinComparer } from "./utils";
+import type { MyFeatures } from "./features/getFeatures";
 
 export interface FilterEditorProps {
-  column: Column<any, unknown>;
-  table: Table<any>;
+  column: Column<MyFeatures, any>;
+  table: Table<MyFeatures, any>;
   debouncedWait: number;
 }
 export function FilterEditor(props: FilterEditorProps) {
   const { column, table, debouncedWait } = props;
-  const firstValue = table
-    .getPreFilteredRowModel()
-    .flatRows[0]?.getValue(column.id);
 
-  const columnDataType = getType(firstValue);
+  let columnDataType = column.columnDef.meta?.dataType;
+
+  if (!columnDataType) {
+    const firstValue = table
+      .getPreFilteredRowModel()
+      .flatRows.find((d) => d.getValue(column.id) !== null)
+      ?.getValue(column.id);
+
+    columnDataType = getType(firstValue) as any;
+  }
 
   const columnFilterValue = column.getFilterValue();
 
-  const showFilterList =
-    column.columnDef.meta?.showFilterList && columnDataType !== "Number";
+  // // 得到列排序后的唯一值列表
+  // const sortedUniqueValues = Array.from(
+  //   column.getFacetedUniqueValues().keys(),
+  // ).sort((a, b) => {
+  //   // js 默认排序规则会将数字会转换为字符串, 然后按字符串进行排序, 因此排序不正确.
+  //   switch (columnDataType?.toLocaleLowerCase()) {
+  //     case "date":
+  //       return a > b ? 1 : a < b ? -1 : 0; // Date对象不能使用等于比较
+  //     case "string":
+  //       return pinyinComparer(a, b);
+  //     default:
+  //       return a - b; //
+  //   }
+  // });
 
-  const sortedUniqueValues = Array.from(
-    column.getFacetedUniqueValues().keys(),
-  ).sort((a, b) => {
-    // js 默认排序规则会将数字会转换为字符串, 然后按字符串进行排序, 因此排序不正确.
-    switch (columnDataType) {
-      case "Date":
-        return a > b ? 1 : a < b ? -1 : 0; // Date对象不能使用等于比较
-      case "String":
-        return pinyinComparer(a, b);
-      default:
-        return a - b; //
-    }
-  });
-
-  return columnDataType === "Number" ? (
+  return columnDataType?.toLocaleLowerCase() === "number" ? (
     <div className="font-normal flex gap-1">
       <DebouncedInput
         className="flex-1"
@@ -56,6 +66,7 @@ export function FilterEditor(props: FilterEditorProps) {
           input: "[--input-padding-left:8px] [--input-padding-right:8px]",
         }}
       />
+      -
       <DebouncedInput
         className="flex-1"
         size="xs"
@@ -80,46 +91,33 @@ export function FilterEditor(props: FilterEditorProps) {
   ) : (
     <div className="font-normal dropdown w-full">
       <div className="relative rounded-md">
-        <DebouncedInput
-          tabIndex={0}
+        <input
+          type="text"
+          className="input input-xs my-px"
+          placeholder="过滤输入"
+          value={(columnFilterValue ?? "") as string}
+          onChange={(ev) => column.setFilterValue(ev.target.value)}
+        />
+        {/* <AutoComplete
+          placeholder="可直接输入"
           size="xs"
-          wait={debouncedWait}
-          placeholder={`过滤 (${column.getFacetedUniqueValues().size})`}
+          data={sortedUniqueValues}
           value={(columnFilterValue ?? "") as string}
           onChange={(value) => column.setFilterValue(value)}
-          slots={{
-            input: "[--input-padding-left:8px] [--input-padding-right:8px]",
-          }}
-        />
-        {column.getIsFiltered() && (
-          <div className="absolute inset-y-0 right-0.5 flex items-center">
-            <CloseButton
-              size="xs"
-              onClick={() => {
-                column.setFilterValue(null);
-              }}
-            />
-          </div>
-        )}
+          rightSection={
+            column.getFilterValue() ? (
+              <CloseButton
+                size="xs"
+                onClick={() => {
+                  column.setFilterValue(null);
+                }}
+              />
+            ) : null
+          }
+          rightSectionWidth={24}
+          rightSectionPointerEvents="auto"
+        /> */}
       </div>
-      {showFilterList && (
-        <ul
-          tabIndex={0}
-          className="dropdown-content menu p-1 bg-base-200 rounded-md max-h-40 overflow-y-auto flex-nowrap"
-        >
-          {sortedUniqueValues.map((value) => (
-            <li
-              key={value}
-              onClick={(ev) => {
-                ev.currentTarget.parentElement?.blur();
-                column.setFilterValue(value);
-              }}
-            >
-              <span>{value}</span>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }

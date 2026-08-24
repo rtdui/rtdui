@@ -1,13 +1,16 @@
 import clsx from "clsx";
 import { flexRender } from "@tanstack/react-table";
-import type { Cell, AccessorKeyColumnDef } from "@tanstack/react-table";
+import type { Cell, AccessorKeyColumnDef, Table } from "@tanstack/react-table";
 import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
 import { getType } from "@rtdui/core";
+import { useDragOperation } from "@dnd-kit/react";
 import { shouldElevationLeft, shouldElevationRight } from "./utils";
+import type { MyFeatures } from "./features/getFeatures";
 
 export interface BodyCellProps {
   enableGrouping: boolean;
-  cell: Cell<any, any>;
+  cell: Cell<MyFeatures, any>;
+  table: Table<MyFeatures, any>;
   scrollingTrigger: boolean;
   changesRef: React.RefObject<any>;
   showBorder?: boolean;
@@ -15,43 +18,51 @@ export interface BodyCellProps {
 export function BodyCell(props: BodyCellProps) {
   const {
     cell,
+    table,
     scrollingTrigger,
     enableGrouping,
     changesRef,
     showBorder = false,
   } = props;
-  const { row, column, table } = cell.getContext();
+
+  const { source, target } = useDragOperation();
+  //  the calling component re-renders only when source or target actually changes — not on every pointer move.
+  const isDragging = source && source.id === cell.column.id;
+
+  const { row, column } = cell.getContext();
 
   const hasError =
     changesRef.current?.errors?.[row.id]?.[
-      (column.columnDef as AccessorKeyColumnDef<any, any>)?.accessorKey
+      (column.columnDef as AccessorKeyColumnDef<MyFeatures, any>)?.accessorKey
     ];
 
   const cellDataType = getType(row.getValue(column.id));
-  const isStickyLeft = column.getIsPinned() === "left";
-  const isStickyRight = column.getIsPinned() === "right";
+  const isStickyLeft = column.getIsPinned() === "start";
+  const isStickyRight = column.getIsPinned() === "end";
   const isSticky = isStickyLeft || isStickyRight;
 
   const TableCell = isSticky ? "th" : "td";
 
-  return (
+  const rowSpan = cell.getRowSpan(); // 列定义中`enableCellSpanning`未启用时永远为1
+
+  return cell.getIsCovered() ? null : (
     <TableCell
-      key={cell.id}
+      rowSpan={rowSpan}
       className={clsx(
-        "bg-base-100 font-normal",
+        "bg-base-100",
+        "font-normal",
         "not-last:border-r not-last:border-r-transparent",
         {
-          "[&&&]:not-last:border-r-base-200": showBorder,
-          "elevation-left before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:right-0 before:w-1.5 before:z-1 before:shadow-[1px_0_0_0] before:shadow-base-300":
-            shouldElevationLeft(table, column),
-          "elevation-left-scrollOffset [&&&]:before:shadow-[2px_0_2px_0]":
+          "[&&&]:not-last:border-base-content/5": showBorder,
+          // 只有最后一个左侧冻结列应用强调效果, 用伪元素的框阴影实现
+          "elevation-left-scrollOffset before:pointer-events-none before:absolute before:top-0 before:-bottom-px before:right-0 before:w-7 before:translate-x-full before:z-1 before:inset-shadow-[10px_0_8px_-8px] before:inset-shadow-black/6":
             shouldElevationLeft(table, column) && scrollingTrigger,
-          "elevation-right before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:left-0 before:w-1.5 before:z-2 before:shadow-[-1px_0_0_0] before:shadow-base-300":
-            shouldElevationRight(table, column),
-          "elevation-right-scrollOffset [&&&]:before:shadow-[-2px_0_2px_0]":
+          // 只有第一个右侧冻结列应用强调效果, 用伪元素的框阴影实现
+          "elevation-right-scrollOffset before:pointer-events-none before:absolute before:top-0 before:-bottom-px before:left-0 before:w-7 before:-translate-x-full before:z-1 before:inset-shadow-[-10px_0_8px_-8px] before:inset-shadow-black/6":
             shouldElevationRight(table, column) && scrollingTrigger,
           "outline outline-error -outline-offset-2": hasError,
-          "text-right": cellDataType === "Number",
+          "text-right slashed-zero tabular-nums": cellDataType === "Number",
+          "opacity-50": isDragging,
           placeholder: cell.getIsPlaceholder(),
         },
       )}
@@ -59,8 +70,8 @@ export function BodyCell(props: BodyCellProps) {
       style={{
         // width: column.getSize(),
         position: isSticky ? "sticky" : undefined,
-        left: isStickyLeft ? column.getStart("left") : undefined,
-        right: isStickyRight ? column.getAfter("right") : undefined,
+        left: isStickyLeft ? column.getStart("start") : undefined,
+        right: isStickyRight ? column.getAfter("end") : undefined,
         zIndex: isSticky ? 1 : undefined,
       }}
     >

@@ -1,4 +1,5 @@
 import type { Table } from "@tanstack/react-table";
+import type { MyFeatures } from "../features/getFeatures";
 
 /**
  * table.getAllLeafColumns()和table.getVisibleLeafColumns()得到的顺序和显示的顺序是不一致的.
@@ -9,7 +10,7 @@ import type { Table } from "@tanstack/react-table";
  * @param table
  * @returns
  */
-export function getVisibleColumns(table: Table<any>) {
+export function getVisibleColumns(table: Table<MyFeatures, any>) {
   // const allVisibleColumns =
   //   table
   //     .getRowModel()
@@ -17,8 +18,8 @@ export function getVisibleColumns(table: Table<any>) {
   //     ?.map((d) => d.column) ?? [];
   // return allVisibleColumns;
   return [
-    ...table.getLeftVisibleLeafColumns(),
+    ...table.getStartVisibleLeafColumns(),
     ...table.getCenterVisibleLeafColumns(),
-    ...table.getRightVisibleLeafColumns(),
+    ...table.getEndVisibleLeafColumns(),
   ];
 }

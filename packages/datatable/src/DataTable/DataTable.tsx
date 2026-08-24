@@ -7,36 +7,31 @@ import {
   type CSSProperties,
 } from "react";
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
-  getGroupedRowModel,
-  getExpandedRowModel,
-  getPaginationRowModel,
-  getFilteredRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFacetedMinMaxValues,
+  useTable,
+  tableOptions,
   flattenBy,
   type AccessorKeyColumnDef,
   type CellContext,
   type Row,
   type TableOptions,
+  type ColumnDef,
+  type Table,
 } from "@tanstack/react-table";
-import { DragDropProvider } from "@dnd-kit/react";
+import { DragDropProvider, PointerSensor } from "@dnd-kit/react";
 import { move } from "@dnd-kit/helpers";
 import {
   IconChevronDown,
   IconChevronRight,
-  IconDirection,
+  IconChevronsDown,
+  IconChevronsRight,
 } from "@tabler/icons-react";
 import { klona } from "klona/full";
 import { useScrollTrigger } from "@rtdui/hooks";
-import { Checkbox, isMobile, getType, filterProps } from "@rtdui/core";
+import { getType, filterProps } from "@rtdui/core";
 import type { ThemeBaseSize } from "@rtdui/core";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import clsx from "clsx";
-import { getLeafColumns, getColumnDefId, pinyinComparer } from "../utils";
+import { getLeafColumns, getColumnDefId } from "./utils";
 import { getVisibleColumns } from "./utils";
 import { HeaderCell } from "./HeaderCell";
 import { FooterCell } from "./FooterCell";
@@ -46,38 +41,41 @@ import { ColumnsVisibility } from "./ColumnsVisibility";
 import { GroupDropArea } from "./GroupDropArea";
 import { ExportTable } from "./ExportTable";
 import { IndeterminateCheckbox } from "./IndeterminateCheckbox";
-import { RowActive } from "./features/RowActive";
-import { getPinColumnId } from "../utils/columnDefsUtils";
-import { sortFn_pinyin } from "../fns/sortFns";
-import { filterFn_arrHas, filterFn_arrNot } from "../fns/filterFns";
-
-let isMobileDevice = false;
-if (typeof document !== "undefined") {
-  isMobileDevice = isMobile();
-}
-
-export interface Changes {
-  changes: {
-    added: any[];
-    changed: Record<string, Record<string, any>>;
-    deleted: any[];
-  };
-  errors: Record<string, Record<string, string>>;
-}
-
-export type Rule = (
-  value: any,
-  row: Row<any>,
-  data: any[],
-) => string | null | undefined;
+import { getPinColumnId } from "./utils/columnDefsUtils";
+import {
+  getFeatures,
+  type MyFeatures,
+  type Changes,
+  type Rule,
+  ExtraTableMeta,
+} from "./features/getFeatures";
+import { PointerActivationConstraints } from "@dnd-kit/dom";
 
 export interface DataTableProps
   extends
-    React.ComponentProps<"div">,
+    React.ComponentPropsWithoutRef<"div">,
     Omit<
-      TableOptions<any>,
-      "_features" | "getCoreRowModel" | "sortingFns" | "filterFns"
+      TableOptions<MyFeatures, any>,
+      | "key"
+      | "features"
+      | "columns"
+      | "state"
+      | "onColumnFiltersChange"
+      | "onColumnOrderChange"
+      | "onColumnPinningChange"
+      | "onColumnSizingChange"
+      | "onColumnResizingChange"
+      | "onColumnVisibilityChange"
+      | "onExpandedChange"
+      | "onGlobalFilterChange"
+      | "onGroupingChange"
+      | "onPaginationChange"
+      | "onRowPinningChange"
+      | "onSortingChange"
+      | "onRowSelectionChange"
+      | "onRowActiveChange" // 自定义功能
     > {
+  ref?: React.Ref<ExtraTableMeta>;
   className?: string;
   /** 样式槽 */
   slots?: {
@@ -111,6 +109,11 @@ export interface DataTableProps
    * @default 1
    */
   borderWidth?: number;
+  /**
+   * row highlight on hover
+   * @default true
+   */
+  rowHighlightOnHover?: boolean;
   /**
    * use CSS table-layout fixed
    * @default true
@@ -167,14 +170,14 @@ export interface DataTableProps
    */
   onRowClick?: (
     e: React.MouseEvent<HTMLTableRowElement>,
-    row: Row<any>,
+    row: Row<MyFeatures, any>,
   ) => void;
   /**
    * 行双击事件处理,, 只针对数据行触发, 不会对分组行等附加行触发
    */
   onRowDoubleClick?: (
     e: React.MouseEvent<HTMLTableRowElement>,
-    row: Row<any>,
+    row: Row<MyFeatures, any>,
   ) => void;
 
   /**
@@ -183,56 +186,16 @@ export interface DataTableProps
    * @returns
    */
   validate?: Record<string, Rule>;
+
+  /*-- 覆盖TableOptions中的属性 --*/
+  /* 防止赋值属性时TS类型错误 */
+  columns: any[];
 }
 
 /** 属性扩展于TableOptions */
 export function DataTable(props: DataTableProps) {
   const {
     ref,
-    columns: columnsProp,
-    data: dataProp,
-    getRowId = (row) => String(row.id),
-    initialState,
-    state,
-    onColumnFiltersChange,
-    onColumnOrderChange,
-    onColumnPinningChange,
-    onColumnSizingChange,
-    onColumnSizingInfoChange,
-    onColumnVisibilityChange,
-    onExpandedChange,
-    onGlobalFilterChange,
-    onGroupingChange,
-    onPaginationChange,
-    onRowPinningChange,
-    onSortingChange,
-    onRowSelectionChange,
-    onStateChange,
-    onRowActiveChange, // 自定义功能
-    enableColumnReorder = true,
-    groupedColumnMode = "reorder",
-    enableColumnResizing = true,
-    columnResizeMode = "onChange",
-    enableSorting = true,
-    enableMultiSort = true,
-    enableSortingRemoval = true,
-    sortDescFirst = false,
-    getSubRows,
-    enableGrouping: enableGroupingProp = false,
-    enableFilters = false,
-    filterFromLeafRows = false,
-    enableHiding = true,
-    enablePagination = false,
-    enableRowSelection = true,
-    enableMultiRowSelection = false,
-    enableSubRowSelection = false,
-    enableClickRowSelection = true,
-    selectAllForAllPages = true,
-    enableStickyHeader = true,
-    enableAutoRowNumber = false,
-    enableExport = false,
-    debouncedWait = 500,
-    enableVirtualized = false,
     className,
     slots,
     size = "sm",
@@ -240,17 +203,66 @@ export function DataTable(props: DataTableProps) {
     showToolbar = true,
     showBorder = false,
     borderWidth: borderWidthProp = 1,
+    /**
+     * row highlight on hover
+     * @default true
+     */
+    rowHighlightOnHover = true,
     fixedLayout = true,
     onRowClick,
     onRowDoubleClick,
     validate,
+    enableStickyHeader = true,
+    enableAutoRowNumber = false,
+    enableExport = false,
+    debouncedWait = 500,
+    enableVirtualized = false,
+    enableClickRowSelection = true,
+    selectAllForAllPages = true,
+    // TableOptions中没有该选项
+    enableColumnReorder = true,
+    enablePagination = false,
+
+    //#region from TableOptions
+    columns: columnsProp,
+    // data 必须是稳定的引用
+    data: dataProp,
+    getRowId = (row) => String(row.id),
+    initialState: initialStateProp,
+    atoms,
+    enableColumnResizing = true,
+    columnResizeMode = "onChange", // 'onChange' | 'onEnd';
+    enableSorting = true,
+    enableMultiSort = true,
+    enableSortingRemoval = true,
+    sortDescFirst = false,
+    getSubRows,
+    enableGrouping: enableGroupingProp = false,
+    groupedColumnMode = "reorder",
+    enableFilters = true, // 控制列过滤和全局过滤
+    enableColumnFilters = false,
+    enableGlobalFilter = false,
+    filterFromLeafRows = false,
+    enableHiding = true,
+    enableRowSelection = true,
+    enableMultiRowSelection = false,
+    enableSubRowSelection = false,
+    enableCellSpanning = true, // 该选项不起作用,只有列定义中的起作用, 虽然下面的代码的会将此属性值赋值给defaultColumn作为缺省值, 但无法做的全局控制.
+    //#endregion
     ...other
   } = props;
-
-  const borderWidth = showBorder ? borderWidthProp : 0;
-
   const enableTree = !!getSubRows;
   const enableGrouping = enableTree ? false : enableGroupingProp;
+
+  const features = getFeatures({
+    enableColumnFilters,
+    enableGrouping: enableGroupingProp,
+    enablePagination,
+    enableSorting,
+    enableExpanding: enableGrouping || enableTree,
+  });
+
+  const borderWidth = showBorder ? borderWidthProp : 0;
 
   const [data, setData] = useState(dataProp);
 
@@ -265,7 +277,7 @@ export function DataTable(props: DataTableProps) {
   if (enableExport && enableVirtualized) {
     throw new Error("行虚拟化和导出不能同时启用");
   }
-
+  //#region 暴露的API
   const changesRef = useRef<Changes>({
     changes: { added: [], changed: {}, deleted: [] },
     errors: {},
@@ -290,14 +302,13 @@ export function DataTable(props: DataTableProps) {
     };
     // setData((prev) => [...prev]);
   };
-
   const addRow = (newRow: any) => {
     Object.keys(newRow).forEach((d) => {
       const validateRule = validate?.[d];
-      const validateError = validateRule?.(newRow[d], newRow, data);
+      const validateError = validateRule?.(newRow[d], newRow, data as any);
       if (validateError) {
         setErrorRow({
-          rowId: getRowId(newRow),
+          rowId: getRowId(newRow, 0),
           field: d,
           errorMsg: validateError,
         });
@@ -307,13 +318,13 @@ export function DataTable(props: DataTableProps) {
     setData((prev) => [...prev, newRow]);
   };
   const changeRow = (
-    params: CellContext<any, any> & {
+    params: CellContext<MyFeatures, any> & {
       value: any;
     },
   ) => {
     const { row, column, value } = params;
-    const rowId = getRowId(row);
-    const field = (column.columnDef as AccessorKeyColumnDef<any, any>)
+    const rowId = getRowId(row as any, 0);
+    const field = (column.columnDef as AccessorKeyColumnDef<MyFeatures, any>)
       .accessorKey as string;
     const fieldDataType = getType(row.original[field]);
     if (
@@ -321,7 +332,7 @@ export function DataTable(props: DataTableProps) {
       (fieldDataType === "Number" ? Number(value) : value)
     ) {
       const validateRule = validate?.[field];
-      const validateError = validateRule?.(value, row.original, data);
+      const validateError = validateRule?.(value, row.original, data as any);
       if (!validateError) {
         setErrorRow({
           rowId: row.id,
@@ -330,7 +341,7 @@ export function DataTable(props: DataTableProps) {
         });
         // 如果修改的值在新增集中则直接更新新增行的字段值
         const addedRow = changesRef.current.changes.added.find(
-          (d) => getRowId(d) === rowId,
+          (d) => getRowId(d, 0) === rowId,
         );
         if (addedRow) {
           addedRow[field] = fieldDataType === "Number" ? Number(value) : value;
@@ -350,7 +361,7 @@ export function DataTable(props: DataTableProps) {
       }
       setData((prev) =>
         prev.map((row) => {
-          if (getRowId(row) === rowId) {
+          if (getRowId(row, 0) === rowId) {
             // changesRef.current.changes.changed[rowId] = {
             //   ...changesRef.current.changes.changed[rowId],
             //   [field]: fieldDataType === "Number" ? Number(value) : value,
@@ -366,14 +377,12 @@ export function DataTable(props: DataTableProps) {
     }
   };
   const deleteRow = () => {
-    const { rowSelection } = table.getState();
-    const selectedRowId = Object.keys(rowSelection).filter(
-      (d) => rowSelection[d] === true,
-    );
+    const selectedRowId = table.getSelectedRowIds();
+
     selectedRowId.forEach((d) => {
       // 如果删除的行在新增集中则直接删除新增集中的行
       const addedRowIndex = changesRef.current.changes.added.findIndex(
-        (d2) => String(getRowId(d2)) === d,
+        (d2) => String(getRowId(d2, 0)) === d,
       );
       if (addedRowIndex >= 0) {
         changesRef.current.changes.added.splice(addedRowIndex, 1);
@@ -384,7 +393,7 @@ export function DataTable(props: DataTableProps) {
     });
     table.resetRowSelection(true);
     setData((prev) =>
-      prev.filter((d) => !selectedRowId.includes(String(getRowId(d)))),
+      prev.filter((d) => !selectedRowId.includes(String(getRowId(d, 0)))),
     );
   };
   const getChanges = () => {
@@ -393,45 +402,59 @@ export function DataTable(props: DataTableProps) {
     }
     return changesRef.current.changes;
   };
-
   const getSelectedRowIds = (): any[] => {
-    const { rowSelection } = table.getState();
-    return Object.keys(rowSelection).filter((d) => rowSelection[d] === true);
+    return table.getSelectedRowIds();
   };
-
-  const getSelectedRows = (): any[] => {
+  const getSelectedRows = (): Record<string, any>[] => {
     return table.getSelectedRowModel().flatRows.map((d) => d.original);
   };
-
-  const getState = () => {
-    return table.getState();
+  const getActivedRowId = (): string => {
+    return table.getActivedRowId();
+  };
+  const getActivedRow = (): Record<string, any> => {
+    return (
+      table
+        .getCoreRowModel()
+        .flatRows.find((d) => d.id === table.getActivedRowId()) ?? {}
+    );
+  };
+  const getState = (): Record<string, any> => {
+    // 获取表当前的状态快照.
+    // 切记: v9+ table.state不能准确反应表的当前状态,千万不要使用它.
+    return table.store.state;
+  };
+  const getTable = (): Table<MyFeatures, any> => {
+    return table;
   };
 
   useImperativeHandle(
     ref,
-    () =>
-      ({
-        addRow,
-        changeRow,
-        deleteRow,
-        getChanges,
-        getSelectedRowIds,
-        getSelectedRows,
-        getState,
-      }) as any,
+    () => ({
+      addRow,
+      changeRow,
+      deleteRow,
+      getChanges,
+      getSelectedRowIds,
+      getSelectedRows,
+      getActivedRowId,
+      getActivedRow,
+      getState,
+      getTable,
+    }),
     [],
   );
+  //#endregion 暴露的API
 
-  // 微调列定义
+  //#region  微调列定义
   const columns = useMemo(() => {
     // 深度克隆
-    const cloneColumns = klona(columnsProp);
+    const cloneColumns = klona(columnsProp) as ColumnDef<MyFeatures, any>[]; // TS只读断言为可变
 
     if (enableTree) {
       // 用户列中第一个定义了meta.expandable为true的列为tree的可展开列
       const expandColumnDef = flattenBy(
         cloneColumns,
-        (item: any) => item.columns,
+        (item: any) => item.columns ?? [],
       ).find((d) => d.meta?.expandable);
 
       if (!expandColumnDef) {
@@ -470,14 +493,24 @@ export function DataTable(props: DataTableProps) {
             )}
             <button
               type="button"
-              className="btn btn-ghost btn-circle btn-xs absolute left-5"
+              className="btn btn-ghost btn-circle btn-xs"
               title="展开/收缩所有行"
               onClick={(ev: React.MouseEvent) => {
                 ev.stopPropagation();
                 table.toggleAllRowsExpanded();
               }}
             >
-              <IconDirection />
+              {table.getIsAllRowsExpanded() ? (
+                <IconChevronsRight
+                  size={18}
+                  className="stroke-base-content/60"
+                />
+              ) : (
+                <IconChevronsDown
+                  size={18}
+                  className="stroke-base-content/60"
+                />
+              )}
             </button>
 
             {typeof oldHeaderDef === "function"
@@ -487,7 +520,7 @@ export function DataTable(props: DataTableProps) {
         );
       };
       const oldCellDef = expandColumnDef.cell;
-      expandColumnDef.cell = (cx: CellContext<any, any>) => {
+      expandColumnDef.cell = (cx: CellContext<MyFeatures, any>) => {
         const { row, column, table } = cx;
 
         return (
@@ -498,16 +531,12 @@ export function DataTable(props: DataTableProps) {
             className="flex items-center gap-1"
           >
             {enableRowSelection && !enableClickRowSelection && (
-              <Checkbox
-                size="xs"
-                checked={row.getIsSelected()}
+              <IndeterminateCheckbox
                 disabled={!row.getCanSelect()}
-                // indeterminate={row.getIsSomeSelected()}
+                indeterminate={row.getIsSomeSelected()}
+                checked={row.getIsSelected()}
                 onChange={row.getToggleSelectedHandler()}
                 onClick={(ev) => ev.stopPropagation()}
-                slots={{
-                  input: "rounded-sm",
-                }}
               />
             )}
             {cx.row.getCanExpand() ? (
@@ -595,6 +624,7 @@ export function DataTable(props: DataTableProps) {
     return cloneColumns;
   }, [
     columnsProp,
+    data,
     enableTree,
     enableRowSelection,
     selectAllForAllPages,
@@ -602,28 +632,66 @@ export function DataTable(props: DataTableProps) {
     enableAutoRowNumber,
     enableMultiRowSelection,
   ]);
+  //#endregion 微调列定义
 
-  const tableOptions: TableOptions<any> = {
-    _features: [RowActive], // 行激活的自定义功能
-    columns,
-    data,
+  //#region 根据情况预设选项中的初始状态
+  const [initPinToLeft, initPinToRight] = getPinColumnId(columns);
+  const getInitFinalLeftPinning = () => {
+    const result: string[] = [];
+    if (enableRowSelection && !enableClickRowSelection) {
+      result.push("选择");
+    }
+    if (enableAutoRowNumber) {
+      result.push("行号");
+    }
+    if (enableTree) {
+      const firstExpandableId = flattenBy(
+        columns,
+        (item: any) => item.columns ?? [],
+      ).find((d) => d.meta?.expandable)?.id;
+      if (firstExpandableId) {
+        result.push(firstExpandableId);
+      }
+    }
+    // 分组列必须在其它固定列之后. 因为在有列头组的情况下数据分组的列头的列头组的getPinnedIndex()为-1, 从而导致getPinnedSize()方法计算时无法得知其位置.
+    result.push(...initPinToLeft);
+    return result;
+  };
+
+  let initialState = initialStateProp ?? {};
+
+  // 初始列序按定义顺序列出
+  // 注意: 一旦定义了state属性, 必须在state中也一并列出columnOrder属性.
+  if (!initialState.columnOrder?.length) {
+    initialState.columnOrder = getLeafColumns(columns).map(
+      (d) => getColumnDefId(d) as string,
+    );
+  }
+
+  // 初始pinned列
+  if (!initialState.columnPinning?.start?.length) {
+    initialState.columnPinning ??= { start: [], end: [] };
+    // 按 `[复选框列]/[行号列]/[树展开列]/自定固定列` 顺序(如果有那种列的话)
+    initialState.columnPinning.start = getInitFinalLeftPinning();
+  }
+  if (!initialState.columnPinning.end?.length) {
+    initialState.columnPinning.end = initPinToRight;
+  }
+
+  //#endregion 根据情况预设选项中的初始状态
+
+  // 更好的类型化, 但会将核心属性定义为ReadOnly
+  const baseTableOptions = tableOptions({
     getRowId,
     initialState, //初始状态
-    state, //实时状态
-    onStateChange,
-    autoResetAll: false, // 覆盖所有功能提供`autoReset*`的选项, `autoReset*`表示当表格状态改变时自动重置功能的状态. 如:autoResetExpanded,autoResetPageIndex
-    sortingFns: {
-      pinyin: sortFn_pinyin,
-    },
-    filterFns: {
-      arrHas: filterFn_arrHas,
-      arrNot: filterFn_arrNot,
-    },
+    atoms, //外部状态, 优先级最高. v9推荐方式, 不推荐使用state + on*Change方式
+    autoResetAll: false, // 覆盖所有功能提供`autoReset*`的选项, `autoReset*`表示当`data`属性改变时自动重置功能的状态. 如:autoResetExpanded,autoResetPageIndex
     // 默认列定义, 会和columns中每个列定义进行合并,为列定义提供缺省属性
     defaultColumn: {
       size: 140,
-      minSize: 80,
+      minSize: 100,
       maxSize: Number.MAX_SAFE_INTEGER,
+      enableCellSpanning, // 表选项的enableCellSpanning不起作用, 只有列定义的启用.
       cell: (cx) => {
         const value = cx.getValue() as any;
         const valueType = getType(value);
@@ -650,54 +718,21 @@ export function DataTable(props: DataTableProps) {
     enableRowSelection,
     enableMultiRowSelection,
     enableSubRowSelection,
-    // 核心行模型, 这是必须的
-    getCoreRowModel: getCoreRowModel(),
     getSubRows: enableTree ? getSubRows : undefined, // 注意, 启用数据分组时不能设置该属性, 否则会有冲突.
     // 数据过滤功能
     enableFilters,
     // filterFromLeafRows: enableTree || enableGrouping ? true : false,
     filterFromLeafRows,
-    getFilteredRowModel: enableFilters ? getFilteredRowModel() : undefined,
-    getFacetedRowModel: enableFilters ? getFacetedRowModel() : undefined,
-    getFacetedUniqueValues: enableFilters
-      ? getFacetedUniqueValues()
-      : undefined,
-    getFacetedMinMaxValues: enableFilters
-      ? getFacetedMinMaxValues()
-      : undefined,
     // 数据分组功能
     enableGrouping,
     groupedColumnMode,
-    getGroupedRowModel: enableGrouping ? getGroupedRowModel() : undefined,
     // 数据排序功能
     enableSorting,
     enableSortingRemoval,
     enableMultiSort,
     sortDescFirst,
-    getSortedRowModel: enableSorting ? getSortedRowModel() : undefined,
     // 展开功能, 树行表格和数据分组功能依赖该功能.
     enableExpanding: enableTree || enableGrouping,
-    getExpandedRowModel:
-      enableTree || enableGrouping ? getExpandedRowModel() : undefined,
-    // 数据分页功能
-    getPaginationRowModel: enablePagination
-      ? getPaginationRowModel()
-      : undefined,
-    // 受控状态处理
-    onColumnFiltersChange,
-    onColumnOrderChange,
-    onColumnPinningChange,
-    onColumnSizingChange,
-    onColumnSizingInfoChange,
-    onColumnVisibilityChange,
-    onExpandedChange,
-    onGlobalFilterChange,
-    onGroupingChange,
-    onPaginationChange,
-    onRowPinningChange,
-    onSortingChange,
-    onRowSelectionChange,
-    onRowActiveChange, // 自定义功能
     // 用于列定义中访问表的自定义元数据
     meta: {
       addRow,
@@ -705,60 +740,25 @@ export function DataTable(props: DataTableProps) {
       deleteRow,
       getChanges,
       getSelectedRowIds,
+      getSelectedRows,
+      getActivedRowId,
+      getActivedRow,
+      getState,
+      getTable,
     },
-  };
-
-  const [initPinToLeft, initPinToRight] = getPinColumnId(columns);
-
-  const getInitFinalLeftPinning = () => {
-    const result: string[] = [];
-    if (enableRowSelection && !enableClickRowSelection) {
-      result.push("选择");
-    }
-    if (enableAutoRowNumber) {
-      result.push("行号");
-    }
-    if (enableTree) {
-      const firstExpandableId = flattenBy(
-        columnsProp,
-        (item: any) => item.columns,
-      ).find((d) => d.meta?.expandable)?.id;
-      if (firstExpandableId) {
-        result.push(firstExpandableId);
-      }
-    }
-    // 分组列必须在其它固定列之后. 因为在有列头组的情况下数据分组的列头的列头组的getPinnedIndex()为-1, 从而导致getPinnedSize()方法计算时无法得知其位置.
-    result.push(...initPinToLeft);
-    return result;
-  };
-
-  //#region 根据情况预设选项中的初始状态
-  // 初始列序按定义顺序列出
-  if (!tableOptions.initialState?.columnOrder?.length) {
-    tableOptions.initialState ??= {};
-    tableOptions.initialState.columnOrder = getLeafColumns(columnsProp).map(
-      (d) => getColumnDefId(d) as string,
-    );
-  }
-
-  // 初始pinned列
-  if (!tableOptions.initialState.columnPinning?.left?.length) {
-    tableOptions.initialState.columnPinning ??= {};
-    // 按 `[复选框列]/[行号列]/[树展开列]/自定固定列` 顺序(如果有那种列的话)
-    tableOptions.initialState.columnPinning.left = getInitFinalLeftPinning();
-  }
-  if (!tableOptions.initialState.columnPinning.right?.length) {
-    tableOptions.initialState.columnPinning.right = initPinToRight;
-  }
-  //#endregion 根据情况预设选项中的初始状态
+  });
 
   // `@tanstack/react-table` 所有功能默认都是启用的, 除非手动禁用
   // `@tanstack/react-table` 的rowModel的处理顺序: CoreRowModel=>FilteredRowModel=>GroupedRowModel=>SortedRowModel=>ExpandedRowModel=>PaginationRowModel
-  // 必须清除tableOptions中的undefined的键, 否则useReactTable会有异常情况发生.
-  const table = useReactTable(filterProps(tableOptions));
+  const table = useTable({
+    features, // v9 必须的
+    columns,
+    data,
+    ...filterProps(baseTableOptions), // 必须清除tableOptions中的undefined的键, 否则useReactTable会有异常情况发生.
+  });
 
-  const tableContainerRef = useRef<HTMLDivElement>(null);
-  const tableRef = useRef<HTMLTableElement>(null);
+  const tableContainerRef = useRef<HTMLDivElement>(null!);
+  const tableRef = useRef<HTMLTableElement>(null!);
   //#region 行虚拟化
   const estimateRowHeight = () => (size === "sm" ? 36 : 56);
   const { rows } = table.getRowModel();
@@ -784,13 +784,13 @@ export function DataTable(props: DataTableProps) {
     target: tableContainerRef.current,
     direction: "horizontal",
     disabled:
-      table.getState().columnPinning.left?.length === 0 &&
-      table.getState().columnPinning.right?.length === 0,
+      table.atoms.columnPinning.get().start?.length === 0 &&
+      table.atoms.columnPinning.get().end?.length === 0,
   });
 
   const handleRowClick = (
     e: React.MouseEvent<HTMLTableRowElement>,
-    row: Row<any>,
+    row: Row<MyFeatures, any>,
   ) => {
     onRowClick?.(e, row);
     if (
@@ -800,33 +800,34 @@ export function DataTable(props: DataTableProps) {
       enableClickRowSelection &&
       !row.getIsGrouped()
     ) {
-      row.getToggleSelectedHandler()(e);
+      row.toggleSelected();
     }
-    row.getToggleActivedHandler()(e);
+    row.toggleActived();
   };
 
   const handleRowDoubleClick = (
     e: React.MouseEvent<HTMLTableRowElement>,
-    row: Row<any>,
+    row: Row<MyFeatures, any>,
   ) => {
     onRowDoubleClick?.(e, row);
-    row.getToggleActivedHandler()(e);
   };
 
   return (
     <DragDropProvider
-      //默认带有PointerSensor和KeyboardSensor
-      // sensors={(defaults) => {
-      //   return [...defaults];
-      // }}
-      //默认没有任何修改器, 由useSortable中提供
-      // modifiers={(defaults) => {
-      //   return [...defaults];
-      // }}
-      // plugins={(defaults) => {
-      //   return [...defaults];
-      // }}
-
+      sensors={(defaults) => [
+        ...defaults.filter((sensor) => sensor !== PointerSensor),
+        PointerSensor.configure({
+          activationConstraints: [
+            // Drag starts after the pointer moves 8px
+            // new PointerActivationConstraints.Distance({ value: 8 }),
+            // ...or after holding for 200ms with up to 10px tolerance
+            new PointerActivationConstraints.Delay({
+              value: 200,
+              tolerance: 10,
+            }),
+          ],
+        }),
+      ]}
       onDragStart={(event) => {
         const { operation } = event;
         // 此事件只可得source
@@ -878,7 +879,7 @@ export function DataTable(props: DataTableProps) {
         {showToolbar && (
           <div
             className={clsx(
-              "data-table-toolbar navbar flex items-center bg-base-300 relative z-10 py-0 min-h-0 text-xs",
+              "data-table-toolbar navbar flex items-center bg-base-300 py-0 min-h-0 text-xs",
               slots?.toolbar,
             )}
           >
@@ -889,16 +890,14 @@ export function DataTable(props: DataTableProps) {
                 className={clsx(slots?.groupDropArea)}
               />
             </div>
-            {enableExport && (
-              <ExportTable table={table} tableRef={tableRef as any} />
-            )}
+            {enableExport && <ExportTable table={table} tableRef={tableRef} />}
             {enableHiding && <ColumnsVisibility table={table} />}
           </div>
         )}
         <div
           ref={tableContainerRef}
           className={clsx(
-            "data-table-container bg-base-100 flex-1 overflow-auto relative z-0",
+            "data-table-scroll-container bg-base-100 flex-1 overflow-auto",
             slots?.container,
           )}
           style={
@@ -910,13 +909,13 @@ export function DataTable(props: DataTableProps) {
           <table
             ref={tableRef}
             className={clsx(
-              "data-table table rounded-none", // 移除daisyUI中table的默认圆角
+              "data-table table rounded-none", // 移除daisyUI中table的默认圆角, 不要设置min-height, 这会最后的tr会占满剩余高度.
               // "relative", // .table 默认就是
               {
                 "table-fixed": fixedLayout,
                 // "table-pin-rows": enableStickyHeader,
                 // "no-border": !showBorder,
-                "border-x border-base-200": showBorder,
+                "border-x border-b border-base-content/5": showBorder,
                 "table-xs": size === "xs",
                 "table-sm": size === "sm",
                 "table-md": size === "md",
@@ -996,9 +995,11 @@ export function DataTable(props: DataTableProps) {
                         key={row.id}
                         onClick={(e) => handleRowClick(e, row)}
                         onDoubleClick={(e) => handleRowDoubleClick(e, row)}
-                        className={clsx({
-                          selected: row.getIsSelected(),
-                          /* 
+                        className={
+                          clsx({
+                            "hover:*:bg-base-200": rowHighlightOnHover,
+                            selected: row.getIsSelected(),
+                            /* 
                             行激活时的单元格背景色,不能直接设置tr的背景色,因为td有背景色,它会覆盖在tr之上
                             行激活只在多选时有用, 单选时直接使用行选择, 与行点击选择的区别是单选行可以反选, 而激活行不能反激活.
                             为防止与行点击单选的样式冲突, 没有为激活行设置默认样式, 开发者可以在多选时手动为激活的行设置样式. 如:
@@ -1011,13 +1012,15 @@ export function DataTable(props: DataTableProps) {
                                 className="[&&_tr.actived_td]:bg-info [&&_tr.actived_td]:text-info-content"
                               />
                           */
-                          actived: row.getIsActived(),
-                        })}
+                            actived: row.getIsActived(),
+                          }) || undefined
+                        }
                       >
-                        {row.getVisibleCells().map((cell) => (
+                        {row.getVisibleCells().map((cell, index) => (
                           <BodyCell
                             key={cell.id}
                             cell={cell}
+                            table={table}
                             enableGrouping={enableGrouping}
                             scrollingTrigger={scrollingTrigger}
                             changesRef={changesRef}
@@ -1039,15 +1042,19 @@ export function DataTable(props: DataTableProps) {
                     key={row.id}
                     onClick={(e) => handleRowClick(e, row)}
                     onDoubleClick={(e) => handleRowDoubleClick(e, row)}
-                    className={clsx({
-                      selected: row.getIsSelected(),
-                      actived: row.getIsActived(),
-                    })}
+                    className={
+                      clsx({
+                        "hover:*:bg-base-200": rowHighlightOnHover,
+                        selected: row.getIsSelected(),
+                        actived: row.getIsActived(),
+                      }) || undefined
+                    }
                   >
-                    {row.getVisibleCells().map((cell) => (
+                    {row.getVisibleCells().map((cell, index) => (
                       <BodyCell
                         key={cell.id}
                         cell={cell}
+                        table={table}
                         enableGrouping={enableGrouping}
                         scrollingTrigger={scrollingTrigger}
                         changesRef={changesRef}

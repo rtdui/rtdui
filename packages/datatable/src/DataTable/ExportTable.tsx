@@ -2,9 +2,10 @@ import type { Table } from "@tanstack/react-table";
 import { utils as xlsxUtils, writeFileXLSX } from "xlsx";
 import { IconDownload } from "@tabler/icons-react";
 import { Button, Popover } from "@rtdui/core";
+import type { MyFeatures } from "./features/getFeatures";
 
 export function ExportTable(props: {
-  table: Table<any>;
+  table: Table<MyFeatures, any>;
   tableRef: React.RefObject<HTMLTableElement>;
 }) {
   const { table, tableRef } = props;

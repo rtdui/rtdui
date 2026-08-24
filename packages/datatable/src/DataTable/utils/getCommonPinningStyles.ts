@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Column } from "@tanstack/react-table";
+import type { MyFeatures } from "../features/getFeatures";
 
 /**
  * 该方法源自于官方的sticky pinned column的例子: https://tanstack.com/table/latest/docs/framework/react/examples/column-pinning-sticky
@@ -13,12 +14,14 @@ import type { Column } from "@tanstack/react-table";
  *
  * 基于此, 项目中并未使用该方法, 留作参考
  */
-export const getCommonPinningStyles = (column: Column<any>): CSSProperties => {
+export const getCommonPinningStyles = (
+  column: Column<MyFeatures, any>,
+): CSSProperties => {
   const isPinned = column.getIsPinned();
   const isLastLeftPinnedColumn =
-    isPinned === "left" && column.getIsLastColumn("left"); // column.getIsLastColumn()只会判断叶子列, 非叶子列被忽略.
+    isPinned === "start" && column.getIsLastColumn("start"); // column.getIsLastColumn()只会判断叶子列, 非叶子列被忽略.
   const isFirstRightPinnedColumn =
-    isPinned === "right" && column.getIsFirstColumn("right"); // column.getIsFirstColumn()只会判断叶子列, 非叶子列被忽略.
+    isPinned === "end" && column.getIsFirstColumn("end"); // column.getIsFirstColumn()只会判断叶子列, 非叶子列被忽略.
 
   return {
     boxShadow: isLastLeftPinnedColumn
@@ -26,8 +29,8 @@ export const getCommonPinningStyles = (column: Column<any>): CSSProperties => {
       : isFirstRightPinnedColumn
         ? "4px 0 4px -4px gray inset"
         : undefined,
-    left: isPinned === "left" ? `${column.getStart("left")}px` : undefined, // column.getStart()取值没考虑colspan的清空
-    right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined, // column.getStart()取值没考虑colspan的清空
+    left: isPinned === "start" ? `${column.getStart("start")}px` : undefined, // column.getStart()取值没考虑colspan的清空
+    right: isPinned === "end" ? `${column.getAfter("end")}px` : undefined, // column.getStart()取值没考虑colspan的清空
     opacity: isPinned ? 0.95 : 1,
     position: isPinned ? "sticky" : "relative",
     width: column.getSize(),

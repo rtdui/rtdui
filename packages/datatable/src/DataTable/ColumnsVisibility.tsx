@@ -2,8 +2,9 @@ import { Popover, Button } from "@rtdui/core";
 import { IconEyeCheck } from "@tabler/icons-react";
 import type { Table } from "@tanstack/react-table";
 import { getAllLeafOrderColumns } from "./utils";
+import type { MyFeatures } from "./features/getFeatures";
 
-export function ColumnsVisibility(props: { table: Table<any> }) {
+export function ColumnsVisibility(props: { table: Table<MyFeatures, any> }) {
   const { table } = props;
   const columns = getAllLeafOrderColumns(table);
 

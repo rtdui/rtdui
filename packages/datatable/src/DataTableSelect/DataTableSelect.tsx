@@ -1,10 +1,12 @@
-import { useState, useRef, type FocusEvent } from "react";
+import { useState, useRef, type FocusEvent, useEffect } from "react";
 import { useUncontrolled } from "@rtdui/hooks";
 import { Popover, TextInput, type TextInputProps } from "@rtdui/core";
 import clsx from "clsx";
 import { IconChevronDown } from "@tabler/icons-react";
-import { DataTable, type DataTableProps } from "../DataTable/DataTable";
-import { getSelectedRows } from "../utils/getSelectedRows";
+import { DataTable, type DataTableProps, getRowsByIds } from "../DataTable";
+import { useCreateAtom, useSelector } from "@tanstack/react-store";
+import { RowSelectionState } from "@tanstack/react-table";
+import { ExtraTableMeta } from "../DataTable/features/getFeatures";
 
 export interface DataTableSelectProps extends Omit<
   TextInputProps,
@@ -39,7 +41,7 @@ export function DataTableSelect(props: DataTableSelectProps) {
     ...other
   } = props;
 
-  const tableRef = useRef<any>(null!);
+  const tableRef = useRef<Required<ExtraTableMeta>>(null);
 
   const right = (
     <>
@@ -48,44 +50,40 @@ export function DataTableSelect(props: DataTableSelectProps) {
     </>
   );
   const [open, setOpen] = useState(false);
-  const [valueState, handleChange] = useUncontrolled({
+  const [_value, setValue] = useUncontrolled({
     defaultValue,
     value,
     finalValue: "",
     onChange,
   });
-  const selectedIds = valueState
+  const selectedIds = _value
     .toString()
     .split(",")
     .map((d) => d.trim());
-  const displayValue = getSelectedRows(
-    tableProps.data,
+  const displayValue = getRowsByIds(
+    tableProps.data as any[],
     selectedIds,
     tableProps.getRowId,
-    tableProps.getSubRows,
+    tableProps.getSubRows as any,
   )
     .map((d) => d[displayField!])
     .join(", ");
-  const tableState = {
-    rowSelection: selectedIds.reduce((acc: any, item: string) => {
-      if (item) {
-        acc[item] = true;
-      }
-      return acc;
-    }, {} as any),
-  };
 
-  const handleRowSelectionChange = (updater: any) => {
-    const rowSelection =
-      typeof updater === "function"
-        ? updater(tableState.rowSelection)
-        : updater;
-    const newSelectedIds = Object.keys(rowSelection);
-    handleChange(newSelectedIds.join(","));
-    if (!tableProps.enableMultiRowSelection) {
-      setOpen(false);
+  const initSelection = {} as RowSelectionState;
+  selectedIds.forEach((d) => (initSelection[d] = true));
+
+  const rowSelectionAtom = useCreateAtom<RowSelectionState>(initSelection);
+  const rowSelection = useSelector(rowSelectionAtom);
+
+  useEffect(() => {
+    if (tableRef.current) {
+      const selectedRowIds = tableRef.current.getSelectedRowIds();
+      setValue(selectedRowIds.join(","));
+      if (!tableProps.enableMultiRowSelection) {
+        setOpen(false);
+      }
     }
-  };
+  }, [rowSelection]);
 
   const handleInputFocus = (e: FocusEvent<HTMLInputElement>) => {
     onFocus?.(e);
@@ -132,13 +130,14 @@ export function DataTableSelect(props: DataTableSelectProps) {
           enableStickyHeader
           enableAutoRowNumber={false}
           enableExport={false}
+          {...tableProps}
+          atoms={{
+            rowSelection: rowSelectionAtom,
+          }}
           slots={{
             ...tableProps.slots,
             container: "overflow-visible",
           }}
-          {...tableProps}
-          state={tableState}
-          onRowSelectionChange={handleRowSelectionChange}
         />
       </Popover.Dropdown>
     </Popover>

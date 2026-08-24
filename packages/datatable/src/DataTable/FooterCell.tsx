@@ -1,15 +1,16 @@
 import clsx from "clsx";
 import { flexRender } from "@tanstack/react-table";
-import type { Table, Header, Column } from "@tanstack/react-table";
+import type { Table, Header } from "@tanstack/react-table";
 import {
   shouldElevationLeft,
   shouldIgnoreSticky,
   shouldElevationRight,
 } from "./utils";
+import type { MyFeatures } from "./features/getFeatures";
 
 export interface FooterCellProps {
-  header: Header<any, any>;
-  table: Table<any>;
+  header: Header<MyFeatures, any>;
+  table: Table<MyFeatures, any>;
   scrollingTrigger: boolean;
 }
 export function FooterCell(props: FooterCellProps) {
@@ -17,9 +18,9 @@ export function FooterCell(props: FooterCellProps) {
   const { column } = header;
 
   const isStickyLeft =
-    column.getIsPinned() === "left" && !shouldIgnoreSticky(header);
+    column.getIsPinned() === "start" && !shouldIgnoreSticky(header);
   const isStickyRight =
-    column.getIsPinned() === "right" && !shouldIgnoreSticky(header);
+    column.getIsPinned() === "end" && !shouldIgnoreSticky(header);
   const isSticky = isStickyLeft || isStickyRight;
 
   return (
@@ -29,15 +30,13 @@ export function FooterCell(props: FooterCellProps) {
         "border-t-0", // 因此dasyui默认的表脚上边框
         "not-last:border-r border-r-base-300",
         {
-          "elevation-left before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:right-0 before:w-1.5 before:z-1 before:shadow-[1px_0_0_0] before:shadow-base-300":
-            shouldElevationLeft(table, column) && !shouldIgnoreSticky(header),
-          "elevation-left-scrollOffset [&&&]:before:shadow-[2px_0_2px_0]":
+          // 只有最后一个冻结列应用强调效果, 用伪元素的框阴影实现
+          "elevation-left-scrollOffset before:pointer-events-none before:absolute before:top-0 before:-bottom-px before:right-0 before:w-7 before:translate-x-full before:z-1 before:inset-shadow-[10px_0_8px_-8px] before:inset-shadow-black/6":
             shouldElevationLeft(table, column) &&
             !shouldIgnoreSticky(header) &&
             scrollingTrigger,
-          "elevation-right before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:left-0 before:w-1.5 before:z-1 before:shadow-[-1px_0_0_0] before:shadow-base-300":
-            shouldElevationRight(table, column) && !shouldIgnoreSticky(header),
-          "elevation-right-scrollOffset [&&&]:before:shadow-[-2px_0_2px_0]":
+          // 只有第一个右侧冻结列应用强调效果, 用伪元素的框阴影实现
+          "elevation-right-scrollOffset before:pointer-events-none before:absolute before:top-0 before:-bottom-px before:left-0 before:w-7 before:-translate-x-full before:z-1 before:inset-shadow-[-10px_0_8px_-8px] before:inset-shadow-black/6":
             shouldElevationRight(table, column) &&
             !shouldIgnoreSticky(header) &&
             scrollingTrigger,
@@ -48,8 +47,8 @@ export function FooterCell(props: FooterCellProps) {
       style={{
         // width: header.getSize(),
         position: isSticky ? "sticky" : "relative",
-        left: isStickyLeft ? column.getStart("left") : undefined,
-        right: isStickyRight ? column.getAfter("right") : undefined,
+        left: isStickyLeft ? column.getStart("start") : undefined,
+        right: isStickyRight ? column.getAfter("end") : undefined,
         zIndex: isSticky ? 1 : undefined,
       }}
     >

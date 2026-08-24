@@ -1,4 +1,5 @@
 import type { Table } from "@tanstack/react-table";
+import type { MyFeatures } from "../features/getFeatures";
 
 /**
  * table.getAllLeafColumns()和table.getVisibleLeafColumns()得到的顺序和显示的顺序是不一致的.
@@ -9,10 +10,10 @@ import type { Table } from "@tanstack/react-table";
  * @param table
  * @returns
  */
-export function getAllLeafOrderColumns(table: Table<any>) {
+export function getAllLeafOrderColumns(table: Table<MyFeatures, any>) {
   return [
-    ...table.getLeftLeafColumns(),
+    ...table.getStartLeafColumns(),
     ...table.getCenterLeafColumns(),
-    ...table.getRightLeafColumns(),
+    ...table.getEndLeafColumns(),
   ];
 }

@@ -1,17 +1,18 @@
 import clsx from "clsx";
 import type { Table } from "@tanstack/react-table";
-import { CloseButton } from "@rtdui/core";
 import { useDroppable } from "@dnd-kit/react";
+import { CloseButton } from "@rtdui/core";
+import type { MyFeatures } from "./features/getFeatures";
 
 export interface GroupDropAreaProps {
-  table: Table<any>;
+  table: Table<MyFeatures, any>;
   enableGrouping: boolean;
   className: string;
 }
 export function GroupDropArea(props: GroupDropAreaProps) {
   const { table, enableGrouping, className } = props;
-  const { getState } = table;
-  const { grouping } = getState();
+  // const { getState } = table;
+  // const { grouping } = getState();
 
   const { isDropTarget, ref } = useDroppable({
     id: "group-drop-area",
@@ -30,7 +31,7 @@ export function GroupDropArea(props: GroupDropAreaProps) {
       ref={ref}
       className={clsx("w-full h-full flex items-center gap-1", className)}
     >
-      {grouping.map((columnId: any) => {
+      {table.atoms.grouping.get().map((columnId: any) => {
         return (
           <div
             key={columnId}

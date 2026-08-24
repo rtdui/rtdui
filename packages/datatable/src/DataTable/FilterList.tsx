@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { CloseButton, DebouncedInput, getType, Popover } from "@rtdui/core";
-import type { Table, Column } from "@tanstack/react-table";
-import { pinyinComparer } from "../utils";
+import type { Column, Table } from "@tanstack/react-table";
+import { pinyinComparer } from "./utils";
 import { IconFilter, IconFilterFilled } from "@tabler/icons-react";
+import type { MyFeatures } from "./features/getFeatures";
 
 export interface FilterListProps {
-  column: Column<any, unknown>;
-  table: Table<any>;
+  column: Column<MyFeatures, any>;
+  table: Table<MyFeatures, any>;
   debouncedWait: number;
 }
 export function FilterList(props: FilterListProps) {
@@ -16,9 +17,7 @@ export function FilterList(props: FilterListProps) {
     .flatRows[0]?.getValue(column.id);
 
   const columnDataType = getType(firstValue);
-
   const columnFilterValue = column.getFilterValue();
-
   const sortedUniqueValues = Array.from(
     column.getFacetedUniqueValues().keys(),
   ).sort((a, b) => {
@@ -70,21 +69,21 @@ export function FilterList(props: FilterListProps) {
                 value={keyWord}
                 onChange={(val) => setKeyWord(val)}
                 slots={{
-                  input:
-                    "[--input-padding-left:8px] [--input-padding-right:8px] [&&&]:rounded-md",
+                  input: "[&&&]:rounded-md [&&&]:pr-4.5",
                 }}
                 rightSection={
-                  keyWord ? (
+                  keyWord && (
                     <CloseButton
                       size="xs"
                       onClick={() => {
                         setKeyWord("");
                       }}
-                      className="[--size:18px]"
+                      className="[--size:18px] right-0"
                     />
-                  ) : undefined
+                  )
                 }
                 rightSectionPointerEvents="auto"
+                rightSectionWidth="18px"
               />
             </div>
           </li>
@@ -103,6 +102,7 @@ export function FilterList(props: FilterListProps) {
                     column.setFilterValue((old: any[]) => {
                       let newFilterValue: undefined | any[] = [];
                       if (checked) {
+                        // 清除过滤值
                         newFilterValue = (old ?? []).filter((d) => d !== value);
                       } else {
                         newFilterValue = [...(old ?? [])];
@@ -135,6 +135,7 @@ export function FilterList(props: FilterListProps) {
                 });
               }}
             />
+
             <div className="text-xs text-primary">
               {`${checkedTotal} / ${sortedUniqueValues.length}`}
             </div>
