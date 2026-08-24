@@ -34,9 +34,7 @@ export type ComboboxStylesNames =
 export type ComboboxCSSVariables = {
   options: "--combobox-option-fz" | "--combobox-option-padding";
   dropdown:
-    | "--combobox-padding"
-    | "--combobox-option-fz"
-    | "--combobox-option-padding";
+    "--combobox-padding" | "--combobox-option-fz" | "--combobox-option-padding";
 };
 
 export interface ComboboxProps extends PopoverProps {
@@ -83,7 +81,6 @@ export function Combobox(props: ComboboxProps) {
     resetSelectionOnOptionHover = true,
     readOnly,
     /*-- popover props --*/
-    width = "target",
     keepMounted = false,
     withinPortal = true,
     onClose,
@@ -103,7 +100,7 @@ export function Combobox(props: ComboboxProps) {
       value={{
         store,
         onOptionSubmit,
-        size: size,
+        size,
         resetSelectionOnOptionHover,
         readOnly,
         dropdownPadding,
@@ -111,7 +108,6 @@ export function Combobox(props: ComboboxProps) {
       }}
     >
       <Popover
-        width={width}
         withinPortal={withinPortal}
         keepMounted={keepMounted}
         {...others}
@@ -127,6 +123,7 @@ export function Combobox(props: ComboboxProps) {
 Combobox.displayName = "@rtdui/core/Combobox";
 
 Combobox.Target = ComboboxTarget;
+/** @deprecated use `Combobox.Target` instand */
 Combobox.Trigger = ComboboxTarget;
 Combobox.Dropdown = ComboboxDropdown;
 Combobox.Options = ComboboxOptions;

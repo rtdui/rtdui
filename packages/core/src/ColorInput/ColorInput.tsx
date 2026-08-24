@@ -133,9 +133,8 @@ export function ColorInput(props: ColorInputProps) {
     <Popover
       opened={dropdownOpened}
       onChange={setDropdownOpened}
-      position="bottom-start"
-      offset={5}
-      disabled={
+      placement="bottom-start"
+      dropdownDisabled={
         disabled ||
         readOnly ||
         (withPicker === false &&

@@ -1,58 +1,25 @@
-import type { PortalProps } from "../Portal";
-import type { TransitionProps } from "../Transition";
-import type { ThemeColor, ThemeRadius, ThemeShadow } from "../theme.types";
+import { type FloatingPortalProps } from "@floating-ui/react";
+import { type ThemeColor } from "../theme.types";
+import { type TransitionProps } from "../Transition";
 import { createSafeContext } from "../utils";
-import type { PopoverWidth, ArrowPosition, FloatingPosition } from "./types";
+import { usePopover } from "./use-popover";
 
-interface PopoverContext {
-  /** disabled will not dropdown */
-  disabled?: boolean;
-  zIndex?: string | number;
-  radius?: ThemeRadius;
-  shadow?: ThemeShadow;
-  withinPortal?: boolean;
-  portalProps?: Omit<PortalProps, "children">;
-  closeOnEscape?: boolean;
-  trapFocus?: boolean;
-  /**
-   * close dropdown
-   */
-  close?: () => void;
-  /**
-   * toggle dropdown
-   */
-  toggle: () => void;
+type PopoverContextValue = ReturnType<typeof usePopover> & {
   getDropdownId: () => string;
   getTargetId: () => string;
-  controlled: boolean;
-  withRoles?: boolean;
-  targetProps: Record<string, any>;
+
+  withAria?: boolean;
+  dropdownDisabled?: boolean;
+  dropdownBgColor?: ThemeColor;
   transitionProps?: Omit<TransitionProps, "children">;
+  withinPortal?: boolean;
+  portalProps?: Omit<FloatingPortalProps, "children">;
+  trapFocus?: boolean;
   returnFocus?: boolean;
   keepMounted?: boolean;
-  /**
-   * dropdown and arrow background color
-   */
-  dropdownColor?: ThemeColor;
-  /* --floating-- */
-  reference: (node: HTMLElement) => void;
-  floating: (node: HTMLElement) => void;
-  opened: boolean;
-  width?: PopoverWidth;
-  x: number;
-  y: number;
-  placement: FloatingPosition;
-  withArrow?: boolean;
-  arrowX?: number;
-  arrowY?: number;
-  arrowRef: React.RefObject<HTMLDivElement>;
-  arrowSize: number;
-  arrowOffset: number;
-  arrowRadius: number;
-  arrowPosition: ArrowPosition;
-}
+};
 
 export const [PopoverContextProvider, usePopoverContext] =
-  createSafeContext<PopoverContext>(
+  createSafeContext<PopoverContextValue>(
     "Popover context was not found in the tree",
   );

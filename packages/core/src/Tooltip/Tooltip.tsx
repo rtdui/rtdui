@@ -4,16 +4,16 @@ import type {
   TransitionDuration,
   TransitionType,
 } from "../Transition/transitions";
-import { useDisclosure } from "@rtdui/hooks";
 import { ThemeSemanticColor } from "../theme.types";
+import { type Placement } from "../Popover";
 
 export interface TooltipProps {
   tip?: string;
   color?: ThemeSemanticColor;
   /** 气泡提示的显示位置 */
-  position?: "top" | "bottom" | "left" | "right";
+  placement?: Placement;
   className?: string;
-  children: React.ReactNode;
+  children: React.JSX.Element;
   /** 过渡属性
    * @default "fade"
    */
@@ -28,28 +28,23 @@ export function Tooltip(props: TooltipProps) {
   const {
     tip,
     color = "neutral",
-    position,
+    placement,
     transition,
     className,
     children,
     ...other
   } = props;
 
-  const [opened, { close, open }] = useDisclosure(false);
-
   return (
     <Popover
-      withArrow
-      radius="sm"
-      position={position}
-      transitionProps={{ transition }}
-      opened={opened}
-      dropdownColor={color}
       {...other}
+      withArrow
+      placement={placement}
+      openByHover
+      dropdownBgColor={color}
+      transitionProps={{ transition }}
     >
-      <Popover.Target onMouseEnter={open} onMouseLeave={close}>
-        {children}
-      </Popover.Target>
+      <Popover.Target>{children}</Popover.Target>
       <Popover.Dropdown
         className={clsx("px-2 py-1", "rounded-sm", "text-sm", className)}
       >
