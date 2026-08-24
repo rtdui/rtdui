@@ -50,6 +50,7 @@ export interface PaginationProps {
   siblingCount?: number;
   /** 矩形或圆形, 用于单字符或图标 */
   shape?: "square" | "circle";
+  ghost?: boolean;
   /**
    * @default true
    */
@@ -73,7 +74,8 @@ export interface PaginationProps {
 export function Pagination(props: PaginationProps) {
   const {
     size,
-    shape,
+    shape = "square",
+    ghost,
     count,
     boundaryCount = 1,
     siblingCount = 1,
@@ -202,13 +204,14 @@ export function Pagination(props: PaginationProps) {
   );
 
   return (
-    <div className="join pagination">
+    <div className="join" data-pagination>
       {items.map((d, index) => (
         <Button
           key={index}
           size={size}
           shape={shape}
-          className={clsx("join-item border-y-0", {
+          ghost={ghost}
+          className={clsx("join-item", {
             "btn-active": d.selected,
             "btn-disabled bg-base-200! border-base-300!": d.disabled,
             "px-1": d.type !== "page",
