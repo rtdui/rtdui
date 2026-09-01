@@ -2,8 +2,10 @@ export type BoxOwnProps<E extends React.ElementType> = {
   as?: E;
 };
 
-export type BoxProps<E extends React.ElementType> = BoxOwnProps<E> &
-  Omit<React.ComponentProps<E>, keyof BoxOwnProps<E>>;
+export type BoxProps<
+  E extends React.ElementType,
+  O extends keyof any = "",
+> = BoxOwnProps<E> & Omit<React.ComponentProps<E>, keyof BoxOwnProps<E> | O>;
 
 const defaultElement = "div";
 
