@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { Modal, ModalProps } from "./Modal";
+import { Modal, type ModalProps } from "./Modal";
 import { Button } from "../Button";
 import { createRef } from "react";
 import { IconAlertTriangle } from "@tabler/icons-react";

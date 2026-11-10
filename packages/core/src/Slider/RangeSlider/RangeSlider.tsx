@@ -10,7 +10,7 @@ import { getPrecision } from "../utils/get-precision";
 import { getFloatingValue } from "../utils/get-floating-value";
 import { getClientPosition } from "../utils/get-client-position";
 import type { TransitionProps } from "../../Transition";
-import { ThemeBaseSize, ThemeSemanticColor } from "../../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../../theme.types";
 
 export type RangeSliderValue = [number, number];
 

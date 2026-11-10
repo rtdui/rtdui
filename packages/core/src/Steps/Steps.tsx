@@ -1,7 +1,7 @@
 import { useImperativeHandle } from "react";
 import { useUncontrolled } from "@rtdui/hooks";
 import clsx from "clsx";
-import { ThemeSemanticColor } from "../theme.types";
+import type { ThemeSemanticColor } from "../theme.types";
 
 export interface Step {
   icon?: React.ReactNode;

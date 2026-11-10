@@ -173,7 +173,7 @@ export function Pagination(props: PaginationProps) {
       case "last":
         return count;
       default:
-        return null;
+        return -1;
     }
   };
 
@@ -192,10 +192,10 @@ export function Pagination(props: PaginationProps) {
         }
       : {
           onClick: (event: React.MouseEvent): void => {
-            handleClick(event, buttonPage(item) as number);
+            handleClick(event, buttonPage(item));
           },
           type: item,
-          page: buttonPage(item) as number,
+          page: buttonPage(item),
           selected: false,
           disabled:
             item.indexOf("ellipsis") > -1 ||
@@ -204,16 +204,19 @@ export function Pagination(props: PaginationProps) {
   );
 
   return (
-    <div className="join" data-pagination>
+    <div className="flex gap-1 items-center bg-base-100" data-pagination>
       {items.map((d, index) => (
         <Button
           key={index}
           size={size}
           shape={shape}
           ghost={ghost}
-          className={clsx("join-item", {
+          inert={d.disabled}
+          // outline
+          className={clsx("", {
             "btn-active": d.selected,
-            "btn-disabled bg-base-200! border-base-300!": d.disabled,
+            "btn-disabled bg-transparent border-none text-base-content":
+              d.disabled,
             "px-1": d.type !== "page",
           })}
           onClick={d.onClick}

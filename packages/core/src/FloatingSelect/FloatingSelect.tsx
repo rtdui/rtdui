@@ -4,7 +4,7 @@ import { useId, useMergedRef, useUncontrolled } from "@rtdui/hooks";
 import { FloatingIndicator } from "../FloatingIndicator";
 
 import { getColor, getRadius, getSize } from "../utils";
-import { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface FloatingSelectItem {
   value: string;

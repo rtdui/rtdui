@@ -5,16 +5,18 @@ import { InputDescription } from "../InputDescription/InputDescription";
 import { InputError } from "../InputError/InputError";
 import { InputLabel } from "../InputLabel/InputLabel";
 import { InputWrapperContext } from "../context";
-import { getInputOffsets } from "./get-input-offsets";
-import type { ThemeSize } from "../../theme.types";
-import { getSize } from "../../utils";
+import type { ThemeBaseSize } from "../../theme.types";
 
 export interface InputWrapperOwnProps {
   /** Contents of `Input.Label` component. If not set, label is not rendered. */
   label?: React.ReactNode;
+  /** The tooltip icon side to the label */
+  helper?: string;
 
   /** Contents of `Input.Description` component. If not set, description is not rendered. */
   description?: React.ReactNode;
+
+  descriptionAsHelper?: boolean;
 
   /** Contents of `Input.Error` component. If not set, error is not rendered. */
   error?: React.ReactNode;
@@ -52,7 +54,7 @@ export interface InputWrapperOwnProps {
   id?: string;
 
   /** Controls size of `Input.Label`, `Input.Description` and `Input.Error` components */
-  size?: ThemeSize;
+  size?: ThemeBaseSize;
 
   /** `Input.Label` root element
    * @default "label"
@@ -66,17 +68,17 @@ export function InputWrapper(props: InputWrapperProps) {
   const {
     ref,
     className,
-    style,
-    size = "sm",
+    size = "md",
     withAsterisk,
     id,
     required,
     children,
     inputContainer = (children) => children,
-    inputWrapperOrder = ["label", "description", "input", "error"],
+    inputWrapperOrder = ["label", "input", "description", "error"],
     label,
     labelProps,
     labelElement = "label",
+    helper,
     description,
     descriptionProps,
     error,
@@ -108,10 +110,11 @@ export function InputWrapper(props: InputWrapperProps) {
       id={labelId}
       htmlFor={inputId}
       required={isRequired}
+      helper={helper}
       {...sharedProps}
       {...labelProps}
     >
-      {label}
+      <span className="overflow-hidden text-ellipsis">{label}</span>
     </InputLabel>
   );
 
@@ -121,7 +124,7 @@ export function InputWrapper(props: InputWrapperProps) {
       {...descriptionProps}
       {...sharedProps}
       size={descriptionProps?.size || sharedProps.size}
-      id={descriptionProps?.id || descriptionId}
+      id={descriptionId}
     >
       {description}
     </InputDescription>
@@ -131,11 +134,11 @@ export function InputWrapper(props: InputWrapperProps) {
 
   const _error = hasError && (
     <InputError
+      key="error"
       {...errorProps}
       {...sharedProps}
       size={errorProps?.size || sharedProps.size}
-      key="error"
-      id={errorProps?.id || errorId}
+      id={errorId}
     >
       {error}
     </InputError>
@@ -162,19 +165,12 @@ export function InputWrapper(props: InputWrapperProps) {
         describedBy,
         inputId,
         labelId,
-        ...getInputOffsets(inputWrapperOrder!, { hasDescription, hasError }),
       }}
     >
       <div
         ref={ref}
         data-error={!!error}
         className={clsx("input-wrapper", "flex flex-col gap-0.5", className)}
-        style={
-          {
-            ...style,
-            "--input-font-size": getSize(size, "theme-font-size"),
-          } as any
-        }
         {...others}
       >
         {content}

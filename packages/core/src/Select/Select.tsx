@@ -1,288 +1,261 @@
-import { useEffect } from "react";
-import { useId, useUncontrolled } from "@rtdui/hooks";
-import {
-  Combobox,
-  type ComboboxClearButtonProps,
-  type ComboboxItem,
-  type ComboboxLikeProps,
-  type ComboboxLikeRenderOptionInput,
-  getOptionsLockup,
-  getParsedComboboxData,
-  OptionsDropdown,
-  useCombobox,
-} from "../Combobox";
-import { InputBase, type InputBaseOwnProps } from "../InputBase";
+import { useDidUpdate, useUncontrolled } from "@rtdui/hooks";
+import { InputBase } from "../InputBase";
+import { Popover, type PopoverHandle } from "../Popover";
+import { IconSelector } from "@tabler/icons-react";
+import { getIconSize } from "../utils/getThemeSize";
+import type { ListData, ListItem } from "../Popover/NavigableList/types";
+import { useRef, useState } from "react";
+import clsx from "clsx";
+import { type TextInputProps } from "../TextInput";
+import { ChipsInput } from "../ChipsInput";
+import { Input } from "../Input";
 
-export interface SelectProps
-  extends
-    ComboboxLikeProps,
-    Omit<InputBaseOwnProps, "value" | "defaultValue" | "onChange">,
-    Omit<
-      React.ComponentProps<"input">,
-      "color" | "size" | "value" | "defaultValue" | "onChange"
-    > {
-  /** Controlled component value */
-  value?: string | null;
-
-  /** Uncontrolled component default value */
-  defaultValue?: string | null;
-
-  /** Called when value changes */
-  onChange?: (value: string | null, option: ComboboxItem) => void;
-
-  /** Called when the clear button is clicked */
-  onClear?: () => void;
-
-  /** Determines whether the select should be searchable
-   * @default false
-   */
-  searchable?: boolean;
-
-  /** Controlled search value */
-  searchValue?: string;
-
-  /** Default search value */
-  defaultSearchValue?: string;
-
-  /** Called when search changes */
-  onSearchChange?: (value: string) => void;
-
-  /** Determines whether check icon should be displayed near the selected option label
-   * @default true
-   */
-  withCheckIcon?: boolean;
-
-  /** Position of the check icon relative to the option label
-   * @default "left"
-   */
-  checkIconPosition?: "left" | "right";
-
-  /** Message displayed when no option matched current search query, only applicable when `searchable` prop is set */
-  nothingFoundMessage?: React.ReactNode;
-
-  /** Determines whether the clear button should be displayed in the right section when the component has value
+export interface CommonProps extends Omit<
+  TextInputProps,
+  "value" | "defaultValue" | "onChange"
+> {
+  data: ListData;
+  /**
+   * Determines whether the clear button should be displayed in the right section when the component has value
    * @default false
    */
   clearable?: boolean;
-
-  clearButtonProps?: ComboboxClearButtonProps;
-
-  /** Props passed down to the hidden input */
-  hiddenInputProps?: Omit<React.ComponentProps<"input">, "value">;
-
-  /** A function to render content of the option, replaces the default content of the option */
-  renderOption?: (
-    item: ComboboxLikeRenderOptionInput<ComboboxItem>,
-  ) => React.ReactNode;
-
-  /** Determines whether it should be possible to deselect value by clicking on the selected option
+  /** Called when the clear button is clicked */
+  onClear?: () => void;
+  /**
+   * Determines whether the select should be searchable
+   * @default false
+   */
+  searchable?: boolean;
+  /** Message displayed when no option matched current search query, only applicable when `searchable` prop is set */
+  nothingFoundMessage?: React.ReactNode;
+  /**
+   * Determines whether check icon should be displayed near the selected option label
+   * @default true
+   */
+  withCheckIcon?: boolean;
+  /**
+   * Determines whether it should be possible to deselect value by clicking on the selected option
+   * while `hidePickedOptions` is false
    * @default true
    */
   allowDeselect?: boolean;
+  /**
+   * Determines whether picked options should be removed from the options list while multiple  
+   * always ignore while non multiple
+   * @default false
+   */
+  hidePickedOptions?: boolean;
+  /**
+   * Maximum allow number of values  
+   * always ignore while non multiple
+   * @default Infinity
+   */
+  multipleLimit?: number;
 }
+
+interface NonMultipleProps {
+  multiple?: false;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (val: string) => void;
+}
+interface MultipleProps {
+  multiple: true;
+  value?: string[];
+  defaultValue?: string[];
+  onChange?: (val: string[]) => void;
+}
+
+export type SelectProps = CommonProps & (NonMultipleProps | MultipleProps);
 
 export function Select(props: SelectProps) {
   const {
-    ref,
-    dropdownOpened,
-    defaultDropdownOpened,
-    onDropdownClose,
-    onDropdownOpen,
+    data,
+    clearable,
+    onClear,
+    searchable = false,
+    allowDeselect = true,
+    withCheckIcon = true,
+    nothingFoundMessage,
+    hidePickedOptions,
+    multipleLimit,
+
+    multiple = false,
+    defaultValue,
+    value,
+    onChange,
+
+    size = "sm",
+    rightSection,
+    rightSectionPointerEvents,
+
     onFocus,
     onBlur,
     onClick,
-    onChange,
-    data,
-    value,
-    defaultValue,
-    selectFirstOptionOnChange,
-    onOptionSubmit,
-    comboboxProps,
-    readOnly,
-    disabled,
-    filter,
-    limit,
-    withScrollArea,
-    maxDropdownHeight,
-    size = "sm",
-    searchable = false,
-    rightSection,
-    withCheckIcon = true,
-    checkIconPosition = "left",
-    nothingFoundMessage,
-    name,
-    form,
-    searchValue,
-    defaultSearchValue,
-    onSearchChange,
-    allowDeselect = true,
-    error,
-    id,
-    clearable,
-    clearButtonProps,
-    hiddenInputProps,
-    renderOption,
-    onClear,
+    readOnly, // 会禁用下拉
+    disabled, // 会禁用下拉
     autoComplete,
+
     ...others
   } = props;
 
-  const parsedData = getParsedComboboxData(data);
-  const optionsLockup = getOptionsLockup(parsedData);
+  const _clearable = clearable ?? (multiple ? true : undefined);
 
-  const _id = useId(id);
-
-  const [_value, setValue, controlled] = useUncontrolled({
+  const [_value, setValue] = useUncontrolled({
     value,
     defaultValue,
-    finalValue: null,
-    onChange,
+    finalValue: multiple ? [] : "",
+    onChange: onChange as any,
   });
+  const [opened, setOpened] = useState(false);
 
-  const selectedOption =
-    typeof _value === "string" ? optionsLockup[_value] : undefined;
-  const [search, setSearch] = useUncontrolled({
-    value: searchValue,
-    defaultValue: defaultSearchValue,
-    finalValue: selectedOption ? selectedOption.label : "",
-    onChange: onSearchChange,
-  });
+  useDidUpdate(() => {
+    // 当动态切换multiple属性时重置_value状态, 防止它的旧值导致类型不匹配报错.
+    popoverRef.current?.setSelectItems([]);
+    if (multiple) setValue([]);
+    else setValue("");
+  }, [multiple]);
 
-  const combobox = useCombobox({
-    opened: dropdownOpened,
-    defaultOpened: defaultDropdownOpened,
-    onDropdownOpen: () => {
-      onDropdownOpen?.();
-      combobox.updateSelectedOptionIndex("active", { scrollIntoView: true });
-    },
-    onDropdownClose: () => {
-      onDropdownClose?.();
-      combobox.resetSelectedOption();
-    },
-  });
+  const popoverRef = useRef<PopoverHandle>(null);
 
-  useEffect(() => {
-    if (selectFirstOptionOnChange) {
-      combobox.selectFirstOption();
+  // ChipsInput值改变时的处理
+  const handleChipsChange = (vals: string[]) => {
+    const newSelected = popoverRef.current
+      ?.getParsedFlatData()
+      // ChipsInput中使用的是label值
+      .filter((d) => vals.includes(d.label));
+
+    // `setSelectItems`方法会到handleSelectChange中
+    // 因此不必在此处更新组件的值
+    popoverRef.current?.setSelectItems(newSelected ?? []);
+  };
+
+  // 统一处理点,保证_value和selectedItems同步且一致。
+  const handleSelectChange = (items: ListItem[]) => {
+    if (multiple) {
+      const newVal = items.map((d) => d.value!);
+      setValue(newVal);
+    } else {
+      setValue(items[0]?.value ?? "");
+      setOpened(false);
     }
-  }, [selectFirstOptionOnChange, _value]);
+  };
 
-  useEffect(() => {
-    if (value === null) {
-      setSearch("");
+  const target = (ref: React.Ref<any>, events: Record<string, any>): any => {
+    if (multiple) {
+      if (!_value || !Array.isArray(_value)) {
+        return;
+      }
+      const __value = _value as string[];
+      const displayValue =
+        popoverRef.current
+          ?.getParsedFlatData()
+          .filter((d) => __value.some((dd) => dd === d.value))
+          .map((d) => d.label) ?? [];
+
+      const hasClearBtn =
+        _clearable && __value.length > 0 && !disabled && !readOnly;
+
+      return (
+        <ChipsInput
+          ref={ref}
+          {...others}
+          {...events}
+          allowInput={false}
+          size={size}
+          disabled={disabled}
+          tabIndex={0}
+          rightSection={
+            rightSection ??
+            (hasClearBtn ? (
+              <Popover.ClearButton size="xs" className="text-black/60" />
+            ) : (
+              <IconSelector size={getIconSize(size)} className="opacity-35" />
+            ))
+          }
+          rightSectionPointerEvents={
+            hasClearBtn ? "auto" : rightSectionPointerEvents
+          }
+          pointer
+          value={displayValue}
+          onChange={(ev) => {
+            // Chip的移除按钮点击后会执行到此
+            handleChipsChange(ev);
+            events.onChange?.(ev);
+          }}
+        >
+          <input
+            type="hidden"
+            name={others.name}
+            value={Array.isArray(_value) ? _value.join(",") : _value || ""}
+          />
+        </ChipsInput>
+      );
+    } else {
+      if (_value && Array.isArray(_value)) {
+        return;
+      }
+      const __value = _value as string;
+      const displayValue = __value
+        ? (popoverRef.current
+            ?.getParsedFlatData()
+            .find((d) => d.value === __value)?.label ?? "")
+        : "";
+      const hasClearBtn = _clearable && __value && !disabled && !readOnly;
+      return (
+        <InputBase
+          as="div"
+          ref={ref}
+          {...others}
+          {...events}
+          tabIndex={!disabled ? 0 : undefined}
+          size={size}
+          rightSection={
+            rightSection ??
+            (hasClearBtn ? (
+              <Popover.ClearButton size="xs" className="text-black/60" />
+            ) : (
+              <IconSelector size={getIconSize(size)} className="opacity-35" />
+            ))
+          }
+          rightSectionPointerEvents={
+            hasClearBtn ? "auto" : rightSectionPointerEvents
+          }
+          disabled={disabled}
+        >
+          {others.placeholder && !displayValue && (
+            <Input.Placeholder>{others.placeholder}</Input.Placeholder>
+          )}
+          {displayValue}
+          <input type="hidden" name={others.name} value={_value || ""} />
+        </InputBase>
+      );
     }
-
-    if (typeof value === "string" && selectedOption) {
-      setSearch(selectedOption.label);
-    }
-  }, [value, selectedOption]);
-
-  const clearButton = clearable && !!_value && !disabled && !readOnly && (
-    <Combobox.ClearButton
-      size={size}
-      {...clearButtonProps}
-      onClear={() => {
-        setValue(null, null);
-        setSearch("");
-        onClear?.();
-      }}
-    />
-  );
+  };
 
   return (
     <>
-      <Combobox
-        store={combobox}
-        readOnly={readOnly}
-        onOptionSubmit={(val) => {
-          onOptionSubmit?.(val);
-          const optionLockup = allowDeselect
-            ? optionsLockup[val].value === _value
-              ? null
-              : optionsLockup[val]
-            : optionsLockup[val];
-
-          const nextValue = optionLockup ? optionLockup.value : null;
-
-          setValue(nextValue, optionLockup);
-          !controlled &&
-            setSearch(
-              typeof nextValue === "string" ? optionLockup?.label || "" : "",
-            );
-          combobox.closeDropdown();
-        }}
-        size={size}
-        {...comboboxProps}
+      <Popover
+        ref={popoverRef}
+        role="combobox"
+        data={data}
+        opened={opened}
+        onChange={setOpened}
+        multiple={multiple}
+        multipleLimit={multipleLimit}
+        hidePickedOptions={hidePickedOptions}
+        allowDeselect={allowDeselect}
+        disabled={disabled || readOnly}
+        onSelectChange={handleSelectChange}
+        toggleByTarget={multiple ? false : true}
+        withCheckIcon={withCheckIcon}
       >
-        <Combobox.Target
-          targetType={searchable ? "input" : "button"}
-          autoComplete={autoComplete}
-        >
-          <InputBase
-            id={_id}
-            ref={ref}
-            rightSection={
-              rightSection ||
-              clearButton || <Combobox.Chevron size={size} error={error} />
-            }
-            rightSectionPointerEvents={clearButton ? "auto" : undefined}
-            rightSectionWidth="32px"
-            {...others}
-            size={size as any}
-            disabled={disabled}
-            readOnly={readOnly || !searchable}
-            value={search}
-            onChange={(e: any) => {
-              setSearch(e.currentTarget.value);
-              combobox.openDropdown();
-              selectFirstOptionOnChange && combobox.selectFirstOption();
-            }}
-            onFocus={(e: any) => {
-              searchable && combobox.openDropdown();
-              onFocus?.(e);
-            }}
-            onBlur={(e: any) => {
-              searchable && combobox.closeDropdown();
-              setSearch(
-                _value != null ? optionsLockup[_value]?.label || "" : "",
-              );
-              onBlur?.(e);
-            }}
-            onClick={(e: any) => {
-              searchable ? combobox.openDropdown() : combobox.toggleDropdown();
-              onClick?.(e);
-            }}
-            slots={{
-              input: !searchable ? "cursor-pointer" : undefined,
-            }}
-            error={error}
-            pointer={!searchable}
-          />
-        </Combobox.Target>
-        <OptionsDropdown
-          data={parsedData}
-          hidden={readOnly || disabled}
-          filter={filter}
-          search={search}
-          limit={limit}
-          hiddenWhenEmpty={!searchable || !nothingFoundMessage}
-          maxDropdownHeight={maxDropdownHeight}
-          filterOptions={searchable && selectedOption?.label !== search}
-          value={_value}
-          checkIconPosition={checkIconPosition}
-          withCheckIcon={withCheckIcon}
-          nothingFoundMessage={nothingFoundMessage}
-          labelId={`${_id}-label`}
-          renderOption={renderOption}
-        />
-      </Combobox>
-      <Combobox.HiddenInput
-        value={_value}
-        name={name}
-        form={form}
-        disabled={disabled}
-        {...hiddenInputProps}
-      />
+        <Popover.Target>{target}</Popover.Target>
+        <Popover.Dropdown>
+          <Popover.NavigableList searchable={searchable} />
+        </Popover.Dropdown>
+      </Popover>
     </>
   );
 }

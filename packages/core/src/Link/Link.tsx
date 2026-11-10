@@ -1,9 +1,5 @@
 import clsx from "clsx";
-import {
-  Box,
-  type BoxProps,
-  type PolymorphicComponentProps,
-} from "../Polymorphic";
+import { type PolymorphicComponentProps } from "../Polymorphic";
 import type { ThemeSemanticColor } from "../theme.types";
 
 // Component-specific props should be specified separately
@@ -30,18 +26,15 @@ export function Link<E extends React.ElementType = typeof defaultElement>(
   props: LinkProps<E>,
 ) {
   const {
-    as = defaultElement,
+    as: Component = defaultElement,
     color,
     hover = false,
     className,
     ...other
   } = props;
 
-  const boxProps = other as BoxProps<E>;
-
   return (
-    <Box
-      as={as}
+    <Component
       className={clsx(
         "link",
         {
@@ -58,7 +51,7 @@ export function Link<E extends React.ElementType = typeof defaultElement>(
         },
         className,
       )}
-      {...boxProps}
+      {...other}
     />
   );
 }

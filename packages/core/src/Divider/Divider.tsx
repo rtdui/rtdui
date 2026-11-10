@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ThemeSemanticColor } from "../theme.types";
+import type { ThemeSemanticColor } from "../theme.types";
 
 export interface DividerProps extends React.ComponentProps<"div"> {
   /** divider direction

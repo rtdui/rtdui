@@ -3,7 +3,7 @@ export interface TransitionStyles {
   common?: React.CSSProperties;
   in: React.CSSProperties;
   out: React.CSSProperties;
-  transitionProperty: React.CSSProperties["transitionProperty"];
+  transitionProperty?: React.CSSProperties["transitionProperty"];
 }
 
 export type PresetTransitionName =

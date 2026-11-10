@@ -8,7 +8,7 @@ import {
   type UseMovePosition,
 } from "@rtdui/hooks";
 import { Thumb } from "../Thumb/Thumb";
-import { ThemeSize } from "../../theme.types";
+import type { ThemeSize } from "../../theme.types";
 
 export interface ColorSliderProps extends Omit<
   React.ComponentProps<"div">,

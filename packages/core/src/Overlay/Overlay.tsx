@@ -1,6 +1,7 @@
-import type { ThemeRadius } from "../theme.types";
+import type { ThemeRadiusSize } from "../theme.types";
 import clsx from "clsx";
-import { getRadius, rem } from "../utils";
+import { rem } from "../utils";
+import { getRadiusSize } from "../utils/getThemeSize";
 
 export interface OverlayProps extends React.ComponentProps<"div"> {
   /** Controls overlay `background-color` opacity 0–1, disregarded when `gradient` prop is set
@@ -27,9 +28,9 @@ export interface OverlayProps extends React.ComponentProps<"div"> {
   zIndex?: string | number;
 
   /** Key of `theme.radius` or any valid CSS value to set border-radius
-   * @default "0"
+   *  default no radius
    */
-  radius?: ThemeRadius;
+  radius?: ThemeRadiusSize;
 
   /** Determines whether content inside overlay should be vertically and horizontally centered
    * @default false
@@ -52,7 +53,7 @@ export function Overlay(props: OverlayProps) {
     style,
     fixed = false,
     center = false,
-    radius = "0",
+    radius = "none",
     zIndex = 50,
     gradient,
     blur,
@@ -86,8 +87,7 @@ export function Overlay(props: OverlayProps) {
               `rgba(${color ?? "#000"}, ${backgroundOpacity ?? 0.6}))`) ||
             undefined,
           "--overlay-filter": blur ? `blur(${rem(blur)})` : undefined,
-          "--overlay-radius":
-            radius === undefined ? undefined : getRadius(radius),
+          "--overlay-radius": getRadiusSize(radius),
           "--overlay-z-index": zIndex?.toString(),
         } as any
       }

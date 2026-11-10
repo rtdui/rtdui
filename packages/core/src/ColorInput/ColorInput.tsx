@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { useDidUpdate, useEyeDropper, useUncontrolled } from "@rtdui/hooks";
+import {
+  useDidUpdate,
+  useEyeDropper,
+  useMergedRef,
+  useUncontrolled,
+} from "@rtdui/hooks";
 import { IconColorPicker } from "@tabler/icons-react";
 import { ColorPicker, type ColorPickerProps } from "../ColorPicker";
 import { convertTo, isColorFormatValid } from "../utils";
@@ -134,7 +139,7 @@ export function ColorInput(props: ColorInputProps) {
       opened={dropdownOpened}
       onChange={setDropdownOpened}
       placement="bottom-start"
-      dropdownDisabled={
+      disabled={
         disabled ||
         readOnly ||
         (withPicker === false &&
@@ -142,48 +147,52 @@ export function ColorInput(props: ColorInputProps) {
       }
     >
       <Popover.Target>
-        <TextInput
-          size="sm"
-          autoComplete="off"
-          {...others}
-          disabled={disabled}
-          readOnly={disallowInput || readOnly}
-          ref={ref}
-          onBlur={handleInputBlur}
-          spellCheck={false}
-          value={_value}
-          onChange={(event) => {
-            const inputValue = event.currentTarget.value;
-            setValue(inputValue);
-            if (isColorFormatValid(inputValue, format)) {
-              onChangeEnd?.(convertTo(format, inputValue));
+        {(ref2, events) => (
+          <TextInput
+            ref={useMergedRef(ref, ref2)}
+            {...events}
+            size="sm"
+            autoComplete="off"
+            {...others}
+            disabled={disabled}
+            readOnly={disallowInput || readOnly}
+            onBlur={handleInputBlur}
+            spellCheck={false}
+            value={_value}
+            onChange={(event) => {
+              const inputValue = event.currentTarget.value;
+              setValue(inputValue);
+              if (isColorFormatValid(inputValue, format)) {
+                onChangeEnd?.(convertTo(format, inputValue));
+              }
+              events.onChange?.(event);
+            }}
+            leftSection={
+              leftSection ||
+              (withPreview ? (
+                <ColorSwatch
+                  color={isColorFormatValid(_value, format) ? _value : "#fff"}
+                  size="18px"
+                />
+              ) : null)
             }
-          }}
-          leftSection={
-            leftSection ||
-            (withPreview ? (
-              <ColorSwatch
-                color={isColorFormatValid(_value, format) ? _value : "#fff"}
-                size="18px"
-              />
-            ) : null)
-          }
-          rightSection={
-            rightSection ||
-            (withEyeDropper && !disabled && !readOnly && eyeDropperSupported
-              ? eyeDropper
-              : null)
-          }
-          rightSectionPointerEvents="auto"
-          onFocus={(event) => {
-            if (readOnly || disabled) {
-              return;
+            rightSection={
+              rightSection ||
+              (withEyeDropper && !disabled && !readOnly && eyeDropperSupported
+                ? eyeDropper
+                : null)
             }
-            setDropdownOpened(true);
-            onFocus?.(event);
-          }}
-          slots={slots}
-        />
+            onFocus={(event) => {
+              if (readOnly || disabled) {
+                return;
+              }
+              setDropdownOpened(true);
+              onFocus?.(event);
+              events.onFocus?.(event);
+            }}
+            slots={slots}
+          />
+        )}
       </Popover.Target>
       <Popover.Dropdown>
         <div className="bg-base-100 shadow-sm p-2 rounded-md">

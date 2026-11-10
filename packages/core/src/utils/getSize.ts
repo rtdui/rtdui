@@ -47,18 +47,3 @@ export function getFontSize(size: unknown) {
   }
   return getSize(size, "theme-font-size");
 }
-
-export function getLineHeight(size: unknown) {
-  if (size === undefined) {
-    return "var(--theme-line-height)";
-  }
-  return getSize(size, "theme-line-height");
-}
-
-export function getShadow(size: unknown) {
-  if (!size) {
-    return undefined;
-  }
-
-  return getSize(size, "theme-shadow");
-}

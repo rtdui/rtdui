@@ -1,32 +1,19 @@
-import { useId, useUncontrolled } from "@rtdui/hooks";
-import {
-  Combobox,
-  type ComboboxClearButtonProps,
-  type ComboboxLikeProps,
-  type ComboboxLikeRenderOptionInput,
-  type ComboboxStringData,
-  type ComboboxStringItem,
-  getOptionsLockup,
-  getParsedComboboxData,
-  OptionsDropdown,
-  useCombobox,
-} from "../Combobox";
+import { useRef, useState } from "react";
+import { useUncontrolled } from "@rtdui/hooks";
 import type { InputBaseOwnProps } from "../InputBase";
-import { Chip } from "../Chip";
 import { ChipsInput } from "../ChipsInput";
-import { filterPickedTags } from "./filter-picked-tags";
-import { getSplittedTags } from "./get-splitted-tags";
+import { Popover, type PopoverHandle } from "../Popover";
+import type { ListData, ListItem } from "../Popover/NavigableList/types";
 
 export interface TagsInputProps
   extends
     InputBaseOwnProps,
-    Omit<ComboboxLikeProps, "data">,
     Omit<
       React.ComponentProps<"input">,
       "size" | "color" | "value" | "defaultValue" | "onChange"
     > {
   /** Data displayed in the dropdown */
-  data?: ComboboxStringData;
+  data?: ListData;
 
   /** Controlled component value */
   value?: string[];
@@ -42,9 +29,6 @@ export interface TagsInputProps
 
   /** Called whe the clear button is clicked */
   onClear?: () => void;
-
-  /** Controlled search value */
-  searchValue?: string;
 
   /** Default search value */
   defaultSearchValue?: string;
@@ -74,22 +58,6 @@ export interface TagsInputProps
    * @default false
    */
   clearable?: boolean;
-
-  /** Props passed down to the clear button */
-  clearButtonProps?: ComboboxClearButtonProps;
-
-  /** Props passed down to the hidden input */
-  hiddenInputProps?: Omit<React.ComponentProps<"input">, "value">;
-
-  /** Divider used to separate values in the hidden input `value` attribute, `','` by default
-   * @default ","
-   */
-  hiddenInputValuesDivider?: string;
-
-  /** A function to render content of the option, replaces the default content of the option */
-  renderOption?: (
-    input: ComboboxLikeRenderOptionInput<ComboboxStringItem>,
-  ) => React.ReactNode;
 }
 
 export function TagsInput(props: TagsInputProps) {
@@ -107,18 +75,6 @@ export function TagsInput(props: TagsInputProps) {
     onDuplicate,
     variant,
     data,
-    dropdownOpened,
-    defaultDropdownOpened,
-    onDropdownOpen,
-    onDropdownClose,
-    selectFirstOptionOnChange,
-    onOptionSubmit,
-    comboboxProps,
-    filter,
-    limit,
-    withScrollArea,
-    maxDropdownHeight,
-    searchValue,
     defaultSearchValue,
     onSearchChange,
     readOnly,
@@ -127,12 +83,8 @@ export function TagsInput(props: TagsInputProps) {
     onFocus,
     onBlur,
     onPaste,
-    rightSection,
-    rightSectionWidth,
-    rightSectionPointerEvents,
     leftSection,
-    leftSectionWidth,
-    leftSectionPointerEvents,
+    rightSection,
     inputContainer,
     inputWrapperOrder,
     withAsterisk,
@@ -143,35 +95,17 @@ export function TagsInput(props: TagsInputProps) {
     description,
     label,
     error,
-    withErrorStyles,
-    name,
     form,
-    id,
     autoComplete,
     type,
     clearable,
-    clearButtonProps,
-    hiddenInputProps,
-    hiddenInputValuesDivider = ",",
-    renderOption,
     onRemove,
     onClear,
+    placeholder,
     ...others
   } = props;
 
-  const _id = useId(id);
-  const parsedData = getParsedComboboxData(data);
-  const optionsLockup = getOptionsLockup(parsedData);
-
-  const combobox = useCombobox({
-    opened: dropdownOpened,
-    defaultOpened: defaultDropdownOpened,
-    onDropdownOpen,
-    onDropdownClose: () => {
-      onDropdownClose?.();
-      combobox.resetSelectedOption();
-    },
-  });
+  const [opened, setOpened] = useState(false);
 
   const [_value, setValue] = useUncontrolled({
     value,
@@ -179,212 +113,92 @@ export function TagsInput(props: TagsInputProps) {
     finalValue: [],
     onChange,
   });
+  const [inputValue, setInputValue] = useState("");
 
-  const [_searchValue, setSearchValue] = useUncontrolled({
-    value: searchValue,
-    defaultValue: defaultSearchValue,
-    finalValue: "",
-    onChange: onSearchChange,
-  });
+  const popoverRef = useRef<PopoverHandle>(null);
 
-  const handleInputKeydown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    onKeyDown?.(event);
-
-    const inputValue = _searchValue.trim();
-    const { length } = inputValue;
-
-    if (splitChars!.includes(event.key) && length > 0) {
-      setValue(
-        getSplittedTags({
-          splitChars,
-          allowDuplicates,
-          maxTags,
-          value: _searchValue,
-          currentTags: _value,
-        }),
-      );
-      setSearchValue("");
-      event.preventDefault();
+  const handleInputChange = (val: string) => {
+    setInputValue(val);
+    if (val) {
+      setOpened(true);
+      // 输入值作为搜索值
+      popoverRef.current!.setSearchValue(val);
+      popoverRef.current!.setActiveIndex(0);
+    } else {
+      setOpened(false);
     }
+  };
 
-    if (event.key === "Enter" && length > 0 && !event.nativeEvent.isComposing) {
-      event.preventDefault();
-      const isDuplicate = _value.some(
-        (tag) => tag.toLowerCase() === inputValue.toLowerCase(),
-      );
+  // 重复项的处理
+  const handleDuplicate = (val: string) => {
+    setDuplicatedPrompt("The value duplicated");
+    setTimeout(() => setDuplicatedPrompt(placeholder), 1000);
+    onDuplicate?.(val);
+  };
 
-      if (isDuplicate) {
-        onDuplicate?.(inputValue);
-      }
+  const [duplicatedPrompt, setDuplicatedPrompt] = useState(placeholder);
 
-      if (
-        (!isDuplicate || (isDuplicate && allowDuplicates)) &&
-        _value.length < maxTags!
-      ) {
-        onOptionSubmit?.(inputValue);
-        setSearchValue("");
-
-        if (inputValue.length > 0) {
-          setValue([..._value, inputValue]);
-        }
-      }
+  const handleSelectChange = (items: ListItem[]) => {
+    const val = items[0].label;
+    // 用户选择了重复项时
+    if (!allowDuplicates && _value.includes(val)) {
+      handleDuplicate(val);
+      return;
     }
+    setValue([..._value, val]);
+    setOpened(false);
+    setInputValue("");
+  };
 
+  // 如果匹配列表项则则以活动项的值作为分片内容
+  // 否则, 以输入的内容作为分片内容
+  const getValueOnEnter = (val: string) => {
+    const activeIndex = popoverRef.current!.getActiveIndex();
     if (
-      event.key === "Backspace" &&
-      length === 0 &&
-      _value.length > 0 &&
-      !event.nativeEvent.isComposing
+      activeIndex !== null &&
+      popoverRef.current!.getFilteredFlatData().length > 0
     ) {
-      onRemove?.(_value[_value.length - 1]);
-      setValue(_value.slice(0, _value.length - 1));
+      return popoverRef.current!.getFilteredFlatData()[activeIndex].label;
+    } else {
+      return val;
     }
   };
-
-  const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
-    onPaste?.(event);
-    event.preventDefault();
-
-    if (event.clipboardData) {
-      const pastedText = event.clipboardData.getData("text/plain");
-      setValue(
-        getSplittedTags({
-          splitChars,
-          allowDuplicates,
-          maxTags,
-          value: pastedText,
-          currentTags: _value,
-        }),
-      );
-      setSearchValue("");
-    }
-  };
-
-  const values = _value.map((item, index) => (
-    <Chip
-      size="small"
-      key={`${item}-${index}`}
-      onDelete={
-        !readOnly
-          ? () => {
-              setValue(_value.filter((i) => item !== i));
-              onRemove?.(item);
-            }
-          : undefined
-      }
-      label={item}
-      disabled={disabled}
-    />
-  ));
-
-  const clearButton = clearable &&
-    _value.length > 0 &&
-    !disabled &&
-    !readOnly && (
-      <Combobox.ClearButton
-        size={size as string}
-        {...clearButtonProps}
-        onClear={() => {
-          setValue([]);
-          setSearchValue("");
-          onClear?.();
-        }}
-      />
-    );
 
   return (
-    <>
-      <Combobox
-        store={combobox}
-        size={size}
-        readOnly={readOnly}
-        onOptionSubmit={(val) => {
-          onOptionSubmit?.(val);
-          setSearchValue("");
-          _value.length < maxTags! &&
-            setValue([..._value, optionsLockup[val].label]);
-        }}
-        {...comboboxProps}
-      >
-        <Combobox.DropdownTarget>
+    <Popover
+      ref={popoverRef}
+      role="combobox"
+      data={data}
+      opened={opened}
+      onChange={setOpened}
+      disabled={disabled || readOnly}
+      onSelectChange={handleSelectChange}
+      toggleByTarget={false}
+      withCheckIcon={false}
+    >
+      <Popover.Target>
+        {(ref, events) => (
           <ChipsInput
-            size={size}
-            className={className}
-            style={style}
-            variant={variant}
+            {...others}
+            value={_value}
+            onChange={setValue}
+            inputValue={inputValue}
+            onInputChange={handleInputChange}
+            inputFieldRef={ref}
+            inputFieldProps={events}
+            maxTags={maxTags}
             disabled={disabled}
-            rightSection={rightSection || clearButton}
-            rightSectionWidth={rightSectionWidth}
-            rightSectionPointerEvents={
-              clearButton ? "auto" : rightSectionPointerEvents
-            }
-            leftSection={leftSection}
-            leftSectionWidth={leftSectionWidth}
-            leftSectionPointerEvents={leftSectionPointerEvents}
-            inputContainer={inputContainer}
-            inputWrapperOrder={inputWrapperOrder}
-            withAsterisk={withAsterisk}
-            required={required}
-            labelProps={labelProps}
-            descriptionProps={descriptionProps}
-            errorProps={errorProps}
-            description={description}
-            label={label}
-            error={error}
-            multiline
-            withErrorStyles={withErrorStyles}
-            id={_id}
-          >
-            <Chip.Group disabled={disabled}>
-              {values}
-              <Combobox.EventsTarget autoComplete={autoComplete}>
-                <ChipsInput.Field
-                  {...others}
-                  ref={ref}
-                  onKeyDown={handleInputKeydown}
-                  onFocus={(event) => {
-                    onFocus?.(event);
-                    combobox.openDropdown();
-                  }}
-                  onBlur={(event) => {
-                    onBlur?.(event);
-                    combobox.closeDropdown();
-                  }}
-                  onPaste={handlePaste}
-                  value={_searchValue}
-                  onChange={(event) =>
-                    setSearchValue(event.currentTarget.value)
-                  }
-                  required={required && _value.length === 0}
-                  disabled={disabled}
-                  readOnly={readOnly}
-                  id={_id}
-                />
-              </Combobox.EventsTarget>
-            </Chip.Group>
-          </ChipsInput>
-        </Combobox.DropdownTarget>
-
-        <OptionsDropdown
-          data={filterPickedTags({ data: parsedData, value: _value })}
-          hidden={readOnly || disabled}
-          filter={filter}
-          search={_searchValue}
-          limit={limit}
-          hiddenWhenEmpty
-          maxDropdownHeight={maxDropdownHeight}
-          labelId={`${_id}-label`}
-          renderOption={renderOption}
-        />
-      </Combobox>
-      <Combobox.HiddenInput
-        name={name}
-        form={form}
-        value={_value}
-        valuesDivider={hiddenInputValuesDivider}
-        disabled={disabled}
-        {...hiddenInputProps}
-      />
-    </>
+            readOnly={readOnly}
+            clearable={clearable}
+            placeholder={duplicatedPrompt}
+            onDuplicate={handleDuplicate}
+            getValueOnEnter={getValueOnEnter}
+          />
+        )}
+      </Popover.Target>
+      <Popover.Dropdown>
+        <Popover.NavigableList />
+      </Popover.Dropdown>
+    </Popover>
   );
 }

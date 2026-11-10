@@ -1,27 +1,27 @@
-import type { ComboboxParsedItem, ComboboxParsedItemGroup } from "../Combobox";
+import type {
+  ListItem,
+  ListObjectGroupItem,
+} from "../Popover/NavigableList/types";
+import { isObjectGroupItem } from "../Popover/NavigableList/utils";
 
 export interface NativeSelectOptionProps {
-  data: ComboboxParsedItem;
-}
-
-function isGroup(input: ComboboxParsedItem): input is ComboboxParsedItemGroup {
-  return "group" in input;
+  item: ListItem | ListObjectGroupItem;
 }
 
 export function NativeSelectOption(props: NativeSelectOptionProps) {
-  const { data } = props;
-  if (isGroup(data)) {
-    const items = data.items.map((item) => (
-      <NativeSelectOption key={item.value} data={item} />
+  const { item } = props;
+  if (isObjectGroupItem(item)) {
+    const subItems = item.items.map((d) => (
+      <NativeSelectOption key={d.value} item={d} />
     ));
-    return <optgroup label={data.group}>{items}</optgroup>;
+    return <optgroup label={item.group}>{subItems}</optgroup>;
+  } else {
+    const { value, label, disabled, ...others } = item;
+
+    return (
+      <option key={value} value={value} disabled={disabled}>
+        {label}
+      </option>
+    );
   }
-
-  const { value, label, disabled, ...others } = data;
-
-  return (
-    <option key={value} value={value} disabled={disabled}>
-      {label}
-    </option>
-  );
 }

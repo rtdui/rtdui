@@ -1,19 +1,24 @@
 import clsx from "clsx";
+import { IconHelp } from "@tabler/icons-react";
 import { useInputWrapperContext } from "../context";
-import type { ThemeSize } from "../../theme.types";
-import { getSize } from "../../utils";
+import type { ThemeBaseSize } from "../../theme.types";
+import { getFontSize, getIconSize } from "../../utils/getThemeSize";
+import { Tooltip } from "../../Tooltip";
 
 export interface InputLabelProps extends React.ComponentProps<"label"> {
   /** Determines whether the required asterisk should be displayed  */
   required?: boolean;
 
   /** Controls label `font-size`, `'sm'` by default */
-  size?: ThemeSize;
+  size?: ThemeBaseSize;
 
   /** Root element of the label
    * @default "label"
    */
   labelElement?: "label" | "div";
+
+  /** The tooltip icon side to the label */
+  helper?: string;
 }
 
 export function InputLabel(props: InputLabelProps) {
@@ -24,7 +29,7 @@ export function InputLabel(props: InputLabelProps) {
     size = "sm",
     required,
     htmlFor,
-    onMouseDown,
+    helper,
     labelElement = "label",
     children,
     ...others
@@ -32,42 +37,37 @@ export function InputLabel(props: InputLabelProps) {
 
   const ctx = useInputWrapperContext();
 
-  const LabelElement = labelElement as any;
+  const LabelElement = labelElement as "label";
 
   return (
     <LabelElement
-      ref={ref}
+      ref={ref as any}
       className={clsx(
-        "input-label",
-        "font-bold",
-        "text-(length:--input-font-size)",
+        "label gap-0.5",
+        "ps-px",
+        "text-base-content/60 text-(length:--field-label-size)",
         className,
       )}
       style={
         {
           ...style,
-          "--input-font-size": getSize(size, "theme-font-size"),
+          "--field-label-size": getFontSize(size),
         } as any
       }
       htmlFor={labelElement === "label" ? htmlFor : undefined}
       data-required={required}
-      // 阻止浏览器默认的双击选中文本行为
-      onMouseDown={(event: any) => {
-        onMouseDown?.(event);
-        if (!event.defaultPrevented && event.detail > 1) {
-          event.preventDefault();
-        }
-      }}
       {...others}
     >
       {children}
-      {required && (
-        <span
-          className={clsx("input-label-required", "text-red-500")}
-          aria-hidden
-        >
-          {" *"}
-        </span>
+      {required && <span className="text-red-500">*</span>}
+      {helper && (
+        <Tooltip tip={helper}>
+          <IconHelp
+            className="flex-none stroke-base-content/40"
+            stroke={1.5}
+            size={getIconSize(size, 16)}
+          />
+        </Tooltip>
       )}
     </LabelElement>
   );

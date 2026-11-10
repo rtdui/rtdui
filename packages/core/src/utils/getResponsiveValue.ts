@@ -1,4 +1,4 @@
-import type { ThemeBreakpoint } from "../theme.types";
+import type { ThemeMediaBreakpoint } from "../theme.types";
 
 /**
  * 默认的Tailwindcss的断点
@@ -13,12 +13,11 @@ import type { ThemeBreakpoint } from "../theme.types";
 /**
  * @example {xs: abc, sm: xyz, "2xl": aaa}
  */
-export type BreakpointsValues = Record<ThemeBreakpoint, string>;
+export type BreakpointsValues = Record<ThemeMediaBreakpoint, string>;
 export type Breakpoint = keyof BreakpointsValues;
 
 export type ResponsiveProp<TValue> =
-  | TValue
-  | Partial<Record<Breakpoint | string, TValue>>;
+  TValue | Partial<Record<Breakpoint | string, TValue>>;
 
 export function getBreakpoints() {
   return {

@@ -34,8 +34,8 @@ export function OtpInput(props: OtpInputProps) {
         "otp-error": color === "error",
       })}
     >
-      {Array.from({ length: digits }).map((d) => (
-        <span></span>
+      {Array.from({ length: digits }).map((d, index) => (
+        <span key={index}></span>
       ))}
       <input
         type="text"

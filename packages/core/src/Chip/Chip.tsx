@@ -1,19 +1,18 @@
+import { type CSSProperties } from "react";
 import clsx from "clsx";
 import { ChipGroup } from "./ChipGroup";
 import { CloseButton } from "../CloseButton";
-import { ThemeSemanticColor } from "../theme.types";
+import { useChipGroupContext } from "./context";
+import { Badge, type BadgeOwnProps } from "../Badge";
 
-export interface ChipProps extends Omit<React.ComponentProps<"div">, "size"> {
-  color?: ThemeSemanticColor;
-  /** 尺寸
-   * @default "normal"
-   */
-  size?: "small" | "normal";
+export interface ChipProps
+  extends BadgeOwnProps, Omit<React.ComponentProps<"div">, "size" | "color"> {
   startIcon?: React.ReactNode;
   deleteIcon?: React.ReactNode;
   label?: React.ReactNode;
   onDelete?: (e?: any) => void;
   disabled?: boolean;
+  readOnly?: boolean;
   slots?: {
     label?: string;
     deleteBtn?: string;
@@ -26,46 +25,48 @@ export function Chip(props: ChipProps) {
     ref,
     label,
     color,
-    size = "normal",
+    size = "md",
     className,
     startIcon,
     onClick,
     onDelete,
     deleteIcon,
     disabled,
+    readOnly,
     slots,
     children,
     ...other
   } = props;
 
+  const ctx = useChipGroupContext();
+  const _size = ctx?.size ?? size;
+  const _color = ctx?.color ?? color;
+  const _disabled = ctx?.disabled ?? disabled;
+  const _readOnly = ctx?.readOnly ?? readOnly;
+
   return (
-    <div
+    <Badge
       ref={ref}
       className={clsx(
-        "chip",
-        "flex flex-nowrap items-center gap-1 px-2 rounded-box bg-base-200 leading-none w-fit whitespace-nowrap",
-        size === "small" ? "py-px text-xs" : " py-0.5 text-sm",
-        onDelete ? "[&]:pr-1" : "[&]:pr-3",
+        "gap-1",
         {
-          "bg-primary text-primary-content": color === "primary",
-          "bg-secondary text-secondary-content": color === "secondary",
-          "bg-accent text-accent-content": color === "accent",
-          "bg-info text-info-content": color === "info",
-          "bg-success text-success-content": color === "success",
-          "bg-warning text-warning-content": color === "warning",
-          "bg-error text-error-content": color === "error",
-          "bg-neutral text-neutral-content": color === "neutral",
+          "pr-1": !!onDelete && !_disabled && !_readOnly,
           "cursor-pointer": onClick,
         },
         className,
       )}
-      onClick={!disabled ? onClick : undefined}
+      onClick={!_disabled ? onClick : undefined}
+      icon={startIcon}
+      size={_size}
+      color={_color}
+
       {...other}
     >
-      {startIcon}
-      <span className={clsx("chip-label", slots?.label)}>{label}</span>
-      {onDelete && (
+      <span className={clsx("shrink-0", slots?.label)}>{label}</span>
+      {onDelete && !_disabled && !_readOnly && (
         <CloseButton
+          tabIndex={-1}
+          size="xs"
           onClick={
             !disabled
               ? (e) => {
@@ -74,14 +75,10 @@ export function Chip(props: ChipProps) {
                 }
               : undefined
           }
-          size="xs"
-          className={clsx({
-            "w-4.5 h-4.5 min-h-4.5": size === "normal",
-            "w-4 h-4 min-h-4": size === "small",
-          })}
+          className="[--size:18px]"
         />
       )}
-    </div>
+    </Badge>
   );
 }
 

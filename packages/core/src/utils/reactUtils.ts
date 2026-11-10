@@ -1,7 +1,7 @@
 import { Fragment, isValidElement, cloneElement } from "react";
 
 /** 判断参数值是否为ReactElement且不是React.Fragment */
-export function isReactElement(value: any): value is React.ReactElement {
+export function isReactElement(value: any): value is React.JSX.Element {
   /* valid React elements are:
    * - Values produced by writing a JSX tag
    * - Values produced by calling createElement

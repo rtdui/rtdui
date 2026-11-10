@@ -1,148 +1,143 @@
-import { useEffect } from "react";
-import { useId, useUncontrolled } from "@rtdui/hooks";
+import { useId, useRef, useState } from "react";
+import { useMergedRef, useUncontrolled } from "@rtdui/hooks";
+import clsx from "clsx";
 import {
-  Combobox,
-  type ComboboxLikeProps,
-  type ComboboxLikeRenderOptionInput,
-  type ComboboxStringData,
-  type ComboboxStringItem,
-  getOptionsLockup,
-  getParsedComboboxData,
-  OptionsDropdown,
-  useCombobox,
-} from "../Combobox";
+  NavigableList,
+  type ListData,
+  type ListItem,
+} from "../Popover/NavigableList";
 import { TextInput, type TextInputProps } from "../TextInput";
+import { Popover, type PopoverHandle } from "../Popover";
+import { type UsePopoverOptions } from "../Popover/use-popover";
 
-export interface AutoCompleteProps
-  extends
-    Omit<ComboboxLikeProps, "data">,
-    Omit<TextInputProps, "defaultValue" | "value" | "onChange"> {
-  /** Data displayed in the dropdown */
-  data?: ComboboxStringData;
-
-  /** Controlled component value */
-  value?: string;
-
-  /** Uncontrolled component default value */
+export interface AutoCompleteProps extends Omit<
+  TextInputProps,
+  "defaultValue" | "value" | "onChange"
+> {
   defaultValue?: string;
-
-  /** Called when value changes */
+  value?: string;
   onChange?: (val: string) => void;
 
-  /** A function to render content of the option, replaces the default content of the option */
-  renderOption?: (
-    input: ComboboxLikeRenderOptionInput<ComboboxStringItem>,
-  ) => React.ReactNode;
+  data: ListData;
+  /**
+   * 自定义过滤函数, 如果不指定则使用默认的过滤函数
+   * 注意： 这个函数必须返回二元组, 第一项为过滤后的对象结构的数据(维持分组结构), 第二项为过滤后分组展平的数据
+   */
+  filter?: UsePopoverOptions["filter"];
+  onItemClick?: (item: ListItem) => void;
+  openOnFocus?: boolean;
+  openOnClick?: boolean;
 }
 
+/** AutoComplete是一个典型的combobox(input + popup listbox) */
 export function AutoComplete(props: AutoCompleteProps) {
   const {
-    ref,
-    dropdownOpened,
-    defaultDropdownOpened,
-    onDropdownClose,
-    onDropdownOpen,
-    onFocus,
-    onBlur,
-    onClick,
-    onChange,
-    data,
-    value,
     defaultValue,
-    selectFirstOptionOnChange,
-    onOptionSubmit,
-    comboboxProps,
-    readOnly,
+    value,
     disabled,
+    readOnly,
+    onChange,
+    onKeyDown,
+    onFocus,
+    onClick,
+
+    data,
     filter,
-    limit,
-    withScrollArea,
-    maxDropdownHeight,
-    size,
-    id,
-    renderOption,
-    autoComplete,
-    ...others
+    openOnFocus,
+    openOnClick,
+    onItemClick,
+    ...other
   } = props;
 
-  const _id = useId(id);
-  const parsedData = getParsedComboboxData(data);
-  const optionsLockup = getOptionsLockup(parsedData);
-
-  const [_value, setValue] = useUncontrolled({
-    value,
+  const [inputValue, setInputValue] = useUncontrolled({
     defaultValue,
+    value,
     finalValue: "",
     onChange,
   });
 
-  const combobox = useCombobox({
-    opened: dropdownOpened,
-    defaultOpened: defaultDropdownOpened,
-    onDropdownOpen,
-    onDropdownClose: () => {
-      onDropdownClose?.();
-      combobox.resetSelectedOption();
-    },
-  });
+  const [opened, setOpened] = useState(false);
+  const popoverRef = useRef<PopoverHandle>(null);
 
-  useEffect(() => {
-    if (selectFirstOptionOnChange) {
-      combobox.selectFirstOption();
+  const handleInputChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
+    const val = ev.target.value;
+    setInputValue(val);
+    if (val) {
+      setOpened(true);
+      // 输入值作为搜索值
+      popoverRef.current!.setSearchValue(val);
+      popoverRef.current!.setActiveIndex(0);
+      // 输入值作为搜索值
+    } else {
+      setOpened(false);
     }
-  }, [selectFirstOptionOnChange, _value]);
+  };
+
+  // 当选择的列表项修改时
+  const handleSelectChange = (items: ListItem[] | null) => {
+    if (items && items.length > 0) {
+      setInputValue(items[0].label);
+    }
+    setOpened(false);
+  };
 
   return (
-    <Combobox
-      store={combobox}
-      readOnly={readOnly}
-      onOptionSubmit={(val) => {
-        onOptionSubmit?.(val);
-        setValue(optionsLockup[val].label);
-        combobox.closeDropdown();
-      }}
-      size={size}
-      {...comboboxProps}
+    <Popover
+      ref={popoverRef}
+      disabled={disabled || readOnly}
+      opened={opened}
+      onChange={setOpened}
+      role="combobox" // combobox采用虚拟焦点模式
+      data={data}
+      // 列表项选择改变时(列表项点击或按回车键)设置输入框的值
+      onSelectChange={handleSelectChange}
     >
-      <Combobox.Target autoComplete={autoComplete}>
-        <TextInput
-          ref={ref}
-          {...others}
-          size={size}
-          disabled={disabled}
-          readOnly={readOnly}
-          value={_value}
-          onChange={(event) => {
-            setValue(event.currentTarget.value);
-            combobox.openDropdown();
-            selectFirstOptionOnChange && combobox.selectFirstOption();
-          }}
-          onFocus={(event) => {
-            combobox.openDropdown();
-            onFocus?.(event);
-          }}
-          onBlur={(event) => {
-            combobox.closeDropdown();
-            onBlur?.(event);
-          }}
-          onClick={(event) => {
-            combobox.openDropdown();
-            onClick?.(event);
-          }}
-          id={_id}
-        />
-      </Combobox.Target>
-      <OptionsDropdown
-        data={parsedData}
-        hidden={readOnly || disabled}
-        filter={filter}
-        search={_value}
-        limit={limit}
-        hiddenWhenEmpty
-        maxDropdownHeight={maxDropdownHeight}
-        labelId={`${_id}-label`}
-        renderOption={renderOption}
-      />
-    </Combobox>
+      <Popover.Target>
+        {(ref, events) => (
+          <TextInput
+            ref={useMergedRef(ref, other.ref)}
+            {...other}
+            {...events}
+            disabled={disabled}
+            readOnly={readOnly}
+            value={inputValue}
+            onChange={(ev) => {
+              handleInputChange(ev);
+              onChange?.(ev.target.value);
+              events.onChange?.(ev);
+            }}
+            aria-autocomplete="list"
+          />
+        )}
+      </Popover.Target>
+      <Popover.Dropdown>
+        <NavigableList />
+      </Popover.Dropdown>
+    </Popover>
+  );
+}
+
+interface ItemProps extends React.ComponentProps<"div"> {
+  active: boolean;
+}
+function Item(props: ItemProps) {
+  const { active, children, className, ...other } = props;
+  const id = useId();
+  return (
+    <div
+      role="option"
+      id={id}
+      aria-selected={active}
+      {...other}
+      className={clsx(
+        "text-nowrap py-1.5 px-3 rounded-md text-sm",
+        {
+          "bg-base-300": active,
+        },
+        className,
+      )}
+    >
+      {children}
+    </div>
   );
 }

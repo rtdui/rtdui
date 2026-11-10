@@ -1,42 +1,28 @@
-import { type CSSProperties } from "react";
 import clsx from "clsx";
+import TextareaAutosize from "react-textarea-autosize";
 import { useInputWrapperContext } from "./context";
 import { InputDescription } from "./InputDescription/InputDescription";
 import { InputError } from "./InputError/InputError";
 import { InputLabel } from "./InputLabel/InputLabel";
 import { InputPlaceholder } from "./InputPlaceholder/InputPlaceholder";
 import { InputWrapper } from "./InputWrapper/InputWrapper";
-import {
-  Box,
-  type BoxProps,
-  type PolymorphicComponentProps,
-} from "../Polymorphic";
-import type { ThemeColor, ThemeSize } from "../theme.types";
-import { getSize } from "../utils";
+import { type PolymorphicComponentProps } from "../Polymorphic";
+import type { ThemeSemanticColor, ThemeBaseSize } from "../theme.types";
+import { type CSSProperties } from "react";
 
 export interface InputOwnProps {
   /** Content section rendered on the left side of the input */
   leftSection?: React.ReactNode;
-
-  /** Left section width, used to set `width` of the section and input `padding-left`, by default equals to the input height */
-  leftSectionWidth?: CSSProperties["width"];
-
-  /** Sets `pointer-events` styles on the `rightSection` element
+  /** Sets `pointer-events` styles on the `leftSection` element
    * @default "none"
    */
-  leftSectionPointerEvents?: React.CSSProperties["pointerEvents"];
-
+  leftSectionPointerEvents?: "none" | "auto";
   /** Content section rendered on the right side of the input */
   rightSection?: React.ReactNode;
-
-  /** Right section width, used to set `width` of the section and input `padding-right`, by default equals to the input height */
-  rightSectionWidth?: CSSProperties["width"];
-
   /** Sets `pointer-events` styles on the `rightSection` element
    * @default "none"
    */
-  rightSectionPointerEvents?: React.CSSProperties["pointerEvents"];
-
+  rightSectionPointerEvents?: "none" | "auto";
   /** Props passed down to the root element of the `Input` component */
   containerProps?: Record<string, any>;
 
@@ -49,25 +35,20 @@ export interface InputOwnProps {
   /** Controls input `height` and horizontal `padding`
    * @default "sm"
    */
-  size?: ThemeSize;
+  size?: ThemeBaseSize;
 
   /** Determines whether the input should have `cursor: pointer` style
    * @default false
    */
   pointer?: boolean;
 
-  /** Determines whether the input should have red border and red text color when the `error` prop is set
-   * @default true
-   */
-  withErrorStyles?: boolean;
-
   /** Determines whether the input should have error styles and `aria-invalid` attribute */
   error?: React.ReactNode;
 
-  /** Determines whether the input can have multiple lines, for example when `component="textarea"`
+  /** Whether `textarea` is resizable, when as is textarea
    * @default false
    */
-  multiline?: boolean;
+  resize?: boolean;
 
   /** Determines whether `aria-` and other accessibility attributes should be added to the input
    * @default true
@@ -79,12 +60,15 @@ export interface InputOwnProps {
    */
   variant?: "default" | "ghost";
 
-  color?: ThemeColor;
+  color?: ThemeSemanticColor;
 
   slots?: {
-    left?: string;
+    container?: string;
     input?: string;
-    right?: string;
+  };
+  sytleSlots?: {
+    container?: CSSProperties;
+    input?: CSSProperties;
   };
 }
 
@@ -101,33 +85,30 @@ export function Input<E extends React.ElementType = typeof defaultElement>(
   props: InputProps<E>,
 ) {
   const {
+    as: Component = defaultElement,
     ref,
     className,
     style,
     required,
     size = "sm",
-    radius = "md",
     containerProps,
     error,
     disabled,
     leftSection,
-    leftSectionWidth,
-    leftSectionPointerEvents = "none",
+    leftSectionPointerEvents,
     rightSection,
-    rightSectionWidth,
-    rightSectionPointerEvents = "none",
+    rightSectionPointerEvents,
     variant = "outline",
     pointer = false,
-    multiline = false,
+    resize = false,
     id,
     withAria = true,
     withErrorStyles = true,
     color,
     slots,
-    ...others
+    sytleSlots,
+    ...other
   } = props;
-
-  const boxProps = others as BoxProps<E>;
 
   const ctx = useInputWrapperContext();
 
@@ -141,139 +122,150 @@ export function Input<E extends React.ElementType = typeof defaultElement>(
       }
     : {};
 
-  return (
+  const isTextarea =
+    Component === "textarea" ||
+    Component === (TextareaAutosize as React.ElementType<any, any>);
+  const isInput = Component === "input";
+
+  const _className = clsx(
+    // 覆写.input和.textarea样式类中设置的width, 将width改为min-width以支持宽度超出后能自动扩展
+    "min-w-[clamp(3rem,20rem,100%)] w-auto",
+    // 内部元素移除焦点样式, 覆盖到非input或textarea的情况
+    "**:focus:outline-0 **:focus-visible:outline-0 **:focus-within:outline-0",
+    {
+      // 组件时多态的,当不是input或textarea组件时, 将daisyUI为.input设置的height改为min-height以支持高度超出后能自动扩展
+      "min-h-(--size) h-auto": !isInput && !isTextarea,
+
+      input: !isTextarea,
+      "input-neutral": !isTextarea && color === "neutral",
+      "input-primary": !isTextarea && color === "primary",
+      "input-secondary": !isTextarea && color === "secondary",
+      "input-accent": !isTextarea && color === "accent",
+      "input-info": !isTextarea && color === "info",
+      "input-success": !isTextarea && color === "success",
+      "input-warning": !isTextarea && color === "warning",
+      "input-error": (!isTextarea && color === "error") || !!error,
+
+      "input-ghost": !isTextarea && variant === "ghost",
+
+      "input-xs": !isTextarea && size === "xs",
+      "input-sm": !isTextarea && size === "sm",
+      "input-md": !isTextarea && size === "md",
+      "input-lg": !isTextarea && size === "lg",
+      "input-xl": !isTextarea && size === "xl",
+
+      //#region textarea
+      //// 重置daisyUI为.textarea设置的min-height, 当使用TextareaAutosize时它只会设置了height, 它可能会小于这个min-height
+      //// 当使用CSS的field-sizing时, 组件它会在style中设置min-height
+      "min-h-auto": isTextarea,
+      textarea: isTextarea,
+      "textarea-neutral": isTextarea && color === "neutral",
+      "textarea-primary": isTextarea && color === "primary",
+      "textarea-secondary": isTextarea && color === "secondary",
+      "textarea-accent": isTextarea && color === "accent",
+      "textarea-info": isTextarea && color === "info",
+      "textarea-success": isTextarea && color === "success",
+      "textarea-warning": isTextarea && color === "warning",
+      "textarea-error": (isTextarea && color === "error") || !!error,
+
+      "textarea-ghost": isTextarea && variant === "ghost",
+
+      // daisyUI的textarea的size不决定文本框的大小, 只影响字体大小.
+      "textarea-xs": isTextarea && size === "xs",
+      "textarea-sm": isTextarea && size === "sm",
+      "textarea-md": isTextarea && size === "md",
+      "textarea-lg": isTextarea && size === "lg",
+      "textarea-xl": isTextarea && size === "xl",
+
+      "resize-none": isTextarea && !resize,
+      //#endregion
+
+      "cursor-pointer": pointer && !disabled,
+      "cursor-not-allowed!": disabled,
+      "text-error placeholder:text-error": !!error,
+    },
+  );
+
+  return leftSection || rightSection ? (
+    // 左侧和右侧组件只能使用绝对定位方式, 不能使用daisyUI的flex+:foucs-within方式,
+    // 虽然在视觉上一样, 但事件目标确不同, 当以input作为Popover的触发元素时, 点击左侧或右侧组件不能触发下拉
     <div
       {...containerProps}
-      className={clsx("input-container", "relative", className)}
-      data-error={!!error && withErrorStyles}
-      data-disabled={disabled}
-      data-multiline={multiline}
-      data-with-right-section={!!rightSection}
-      data-with-left-section={!!leftSection}
+      className={clsx(
+        "input-section-container relative px-0",
+        _className,
+        containerProps?.className,
+        slots?.container,
+      )}
       style={{
-        ...style,
-        "--input-height-xs": "24px",
-        "--input-height-sm": "32px",
-        "--input-height-md": "40px",
-        "--input-height-lg": "48px",
-        "--input-height-xl": "56px",
-        "--input-height": getSize(size, "input-height"),
-        "--input-size": multiline ? "auto" : getSize(size, "input-height"),
-        "--input-padding-left": leftSectionWidth
-          ? leftSectionWidth
-          : leftSection
-            ? "var(--input-height)"
-            : "12px",
-        "--input-padding-right": rightSectionWidth
-          ? rightSectionWidth
-          : rightSection
-            ? "var(--input-height)"
-            : "12px",
+        ...containerProps?.style,
+        ...sytleSlots?.container,
       }}
+      // {...others}
     >
       {leftSection && (
         <div
-          data-position="left"
           className={clsx(
-            "input-sctioin-left",
-            "absolute top-0 bottom-0 left-0 z-1",
-            "flex justify-center items-center",
-            "w-(--input-left-section-width)",
-            "pointer-events-none",
+            "absolute top-0 bottom-0 left-0 w-(--size) flex justify-center items-center pointer-events-none",
             {
               "[&]:pointer-events-auto":
                 leftSectionPointerEvents === "auto" && !disabled,
             },
-            slots?.left,
           )}
-          style={
-            {
-              ...style,
-              "--input-left-section-width": leftSectionWidth
-                ? leftSectionWidth
-                : "var(--input-height)",
-            } as any
-          }
         >
           {leftSection}
         </div>
       )}
-
-      <Box
-        as={defaultElement}
+      <Component
         ref={ref}
-        {...boxProps}
-        {...ariaAttributes}
         required={required}
-        data-disabled={disabled}
-        data-error={!!error && withErrorStyles}
+        disabled={disabled}
         className={clsx(
-          "input",
-          "w-full leading-[normal]",
-          "text-(length:--input-font)",
-          "w-full h-(--input-size)",
-          "[&]:pl-(--input-padding-left)",
-          "[&]:pr-(--input-padding-right)",
-          "min-h-(--input-height)",
+          "flex-1 self-stretch px-3",
           {
-            "input-neutral": color === "neutral",
-            "input-primary": color === "primary",
-            "input-secondary": color === "secondary",
-            "input-accent": color === "accent",
-            "input-info": color === "info",
-            "input-success": color === "success",
-            "input-warning": color === "warning",
-            "input-error": color === "error" || !!error,
-
-            "input-ghost": variant === "ghost",
-
-            "input-xs": size === "xs",
-            "input-sm": size === "sm",
-            "input-md": size === "md",
-            "input-lg": size === "lg",
-            "input-xl": size === "xl",
-
-            "cursor-pointer": pointer,
-            "text-error": !!error,
-            "placeholder:text-error": !!error,
-            "input-disabled": disabled,
+            "flex items-center": !isInput && !isTextarea,
+            "[&&]:pl-(--size)": leftSection,
+            "[&&]:pr-(--size)": rightSection,
+            "resize-none": !resize && isTextarea,
+            "cursor-pointer": !disabled && pointer,
           },
+          className,
           slots?.input,
         )}
         style={{
-          "--input-font": getSize(size, "theme-font-size"),
-          resize: "var(--input-resize,none)",
+          ...style,
+          ...sytleSlots?.input,
         }}
+        {...other}
+        {...ariaAttributes}
       />
-
       {rightSection && (
         <div
-          data-position="right"
           className={clsx(
-            "input-section-right",
-            "absolute top-0 bottom-0 right-0 z-1",
-            "flex justify-center items-center",
-            "w-(--input-right-section-width)",
-            "pointer-events-none",
+            "absolute top-0 bottom-0 right-0 w-(--size) flex justify-center items-center pointer-events-none",
             {
               "[&]:pointer-events-auto":
                 rightSectionPointerEvents === "auto" && !disabled,
             },
-            slots?.right,
           )}
-          style={
-            {
-              ...style,
-              "--input-right-section-width": rightSectionWidth
-                ? rightSectionWidth
-                : "var(--input-height)",
-            } as any
-          }
         >
           {rightSection}
         </div>
       )}
     </div>
+  ) : (
+    <Component
+      ref={ref}
+      disabled={disabled}
+      required={required}
+      className={clsx(_className, className, slots?.input)}
+      style={{
+        ...style,
+        ...sytleSlots?.input,
+      }}
+      {...other}
+      {...ariaAttributes}
+    />
   );
 }
 

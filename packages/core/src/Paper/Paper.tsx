@@ -1,17 +1,14 @@
 import clsx from "clsx";
-import {
-  Box,
-  type BoxProps,
-  type PolymorphicComponentProps,
-} from "../Polymorphic";
-import { getRadius, getSpacing } from "../utils";
-import type { ThemeSize, ThemeRadius } from "../theme.types";
+import { type PolymorphicComponentProps } from "../Polymorphic";
+import { getRadius } from "../utils";
+import type { ThemeRadiusSize, ThemeSpacingSize } from "../theme.types";
+import { getSpacingSize } from "../utils/getThemeSize";
 
 // Component-specific props should be specified separately
 export type PaperOwnProps = {
   elevation?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
-  radius?: ThemeRadius;
-  padding?: ThemeSize;
+  radius?: ThemeRadiusSize;
+  padding?: ThemeSpacingSize;
 };
 
 // Merge own props with others inherited from the underlying element type
@@ -28,6 +25,7 @@ export function Paper<E extends React.ElementType = typeof defaultElement>(
   props: PaperProps<E>,
 ) {
   const {
+    as: Component = defaultElement,
     ref,
     color,
     size,
@@ -39,10 +37,9 @@ export function Paper<E extends React.ElementType = typeof defaultElement>(
     children,
     ...other
   } = props;
-  const boxProps = other as BoxProps<E>;
+
   return (
-    <Box
-      as={defaultElement}
+    <Component
       ref={ref}
       className={clsx(
         "bg-base-100 rounded-(--paper-rounded) p-(--paper-spacing)",
@@ -60,12 +57,12 @@ export function Paper<E extends React.ElementType = typeof defaultElement>(
         {
           ...style,
           "--paper-rounded": getRadius(radius),
-          "--paper-spacing": getSpacing(padding),
+          "--paper-spacing": getSpacingSize(padding),
         } as any
       }
-      {...boxProps}
+      {...other}
     >
       {children}
-    </Box>
+    </Component>
   );
 }

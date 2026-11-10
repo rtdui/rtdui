@@ -6,7 +6,7 @@ import { TabsContext } from "./context";
 import { TabList } from "./TabList";
 import { TabPanel } from "./TabPanel";
 import { Tab } from "./Tab";
-import { ThemeSemanticColor } from "../theme.types";
+import type { ThemeSemanticColor } from "../theme.types";
 
 export interface TabsProps extends Omit<
   React.ComponentProps<"div">,

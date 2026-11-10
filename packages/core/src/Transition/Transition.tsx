@@ -1,4 +1,4 @@
-import { JSX, useRef } from "react";
+import { useRef } from "react";
 import { Transition as ReactTransition } from "react-transition-group";
 import { getTransitionStyles } from "./get-transition-styles";
 import type { TransitionType } from "./transitions";
@@ -32,7 +32,7 @@ export interface TransitionProps {
   children: (
     ref: React.RefObject<any>,
     styles: React.CSSProperties,
-  ) => JSX.Element;
+  ) => React.JSX.Element;
 }
 export function Transition(props: TransitionProps) {
   const {

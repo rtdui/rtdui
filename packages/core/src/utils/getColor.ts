@@ -27,8 +27,6 @@ export function getColor(color: unknown): string | undefined {
       return "var(--color-base-200)";
     case "base3":
       return "var(--color-base-300)";
-    case "bc":
-      return "var(--color-base-content)";
     default:
       return color as string;
   }

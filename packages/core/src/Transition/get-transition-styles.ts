@@ -1,3 +1,4 @@
+import { convertBetweenCases } from "../utils";
 import {
   type TransitionType,
   presetTransitions,
@@ -33,16 +34,28 @@ export function getTransitionStyles(options: Options): React.CSSProperties {
       return {};
     }
 
+    const presetTransition = presetTransitions[transition];
+    const transitionProperty =
+      presetTransition.transitionProperty ??
+      Object.keys(presetTransition.out)
+        .map((d) => convertBetweenCases(d, "kebab"))
+        .join(",");
+
     return {
-      transitionProperty: presetTransitions[transition].transitionProperty,
+      transitionProperty,
       ...shared,
-      ...presetTransitions[transition].common,
-      ...presetTransitions[transition][transitionStatusMapping[status]],
+      ...presetTransition.common,
+      ...presetTransition[transitionStatusMapping[status]],
     };
   }
 
+  const transitionProperty =
+    transition.transitionProperty ??
+    Object.keys(transition.out)
+      .map((d) => convertBetweenCases(d, "kebab"))
+      .join(",");
   return {
-    transitionProperty: transition.transitionProperty,
+    transitionProperty,
     ...shared,
     ...transition.common,
     ...transition[transitionStatusMapping[status]],

@@ -1,7 +1,8 @@
 import clsx from "clsx";
-import { type ComboboxData, getParsedComboboxData } from "../Combobox";
 import { NativeSelectOption } from "./NativeSelectOption";
-import { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
+import type { ListData } from "../Popover/NavigableList/types";
+import { parseListData } from "../Popover/NavigableList/utils";
 
 export interface NativeSelectProps extends Omit<
   React.ComponentProps<"select">,
@@ -10,21 +11,37 @@ export interface NativeSelectProps extends Omit<
   size?: ThemeBaseSize;
   color?: ThemeSemanticColor;
   ghost?: boolean;
-  data?: ComboboxData;
+  data?: ListData;
+  multipleMode?: "combobox" | "listbox";
 }
 
 export function NativeSelect(props: NativeSelectProps) {
-  const { ref, size, color, ghost, data, className, children, ...others } =
-    props;
+  const {
+    ref,
+    multiple,
+    multipleMode = "combobox",
+    size,
+    color,
+    ghost,
+    data,
+    className,
+    children,
+    ...others
+  } = props;
 
-  const options = getParsedComboboxData(data).map((item, index) => (
-    <NativeSelectOption key={index} data={item} />
+  const parsedData = parseListData(data);
+
+  const options = parsedData.map((d, index) => (
+    <NativeSelectOption key={index} item={d} />
   ));
 
   return (
     <select
       ref={ref}
       {...others}
+      multiple={multiple}
+      // 原生select元素multiple且size=1则会显示多选的下拉列表
+      size={multiple && multipleMode === "combobox" ? 1 : undefined}
       className={clsx(
         "select",
         {
@@ -43,6 +60,9 @@ export function NativeSelect(props: NativeSelectProps) {
           "select-error": color === "error",
 
           "select-ghost": !!ghost,
+
+          "pl-3 py-0 h-(--size) bg-none":
+            multiple && multipleMode === "combobox",
         },
         className,
       )}

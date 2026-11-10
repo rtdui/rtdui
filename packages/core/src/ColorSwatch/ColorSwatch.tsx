@@ -1,11 +1,7 @@
 import clsx from "clsx";
 import { getColor, getRadius, getSize } from "../utils";
-import {
-  Box,
-  type BoxProps,
-  type PolymorphicComponentProps,
-} from "../Polymorphic";
-import { ThemeSemanticColor } from "../theme.types";
+import { type PolymorphicComponentProps } from "../Polymorphic";
+import type { ThemeSemanticColor } from "../theme.types";
 
 export interface ColorSwatchOwnProps {
   /** Color to display, Key of theme colors or any valid CSS color values */
@@ -39,6 +35,7 @@ export function ColorSwatch<
   E extends React.ElementType = typeof defaultElement,
 >(props: ColorSwatchProps<E>) {
   const {
+    as: Component = defaultElement,
     ref,
     className,
     style,
@@ -48,12 +45,11 @@ export function ColorSwatch<
     withShadow = true,
     title,
     children,
-    ...others
+    ...other
   } = props;
-  const boxProps = others as BoxProps<E>;
 
   return (
-    <Box
+    <Component
       ref={ref}
       title={title ?? color}
       className={clsx(
@@ -68,7 +64,7 @@ export function ColorSwatch<
           "--cs-size": getSize(size, "cs-size"),
         } as any
       }
-      {...boxProps}
+      {...other}
     >
       <span
         className={clsx(
@@ -109,6 +105,6 @@ export function ColorSwatch<
       >
         {children}
       </span>
-    </Box>
+    </Component>
   );
 }

@@ -40,6 +40,13 @@ export interface ButtonProps extends Omit<
   dash?: boolean;
   /** soft样式 */
   soft?: boolean;
+  /**
+   * 这个属性有三个用途:
+   * 1. 为了用在Input多态组件的as中, 使得Input的value属性能作为Button的内容(value的优先级低于children).
+   * 2. 当button的type为"submit"时且有name特性, 这个值会递交给服务器。
+   * 3. 当button所属的form是dialog元素的控制器时, button的type为"submit"时, 这个值会作为dialog的`returnValue`值。
+   */
+  value?: string;
 }
 
 // 默认导出forwardRef组件必须要有JSDoc注释, 否则会被文档生成器忽略
@@ -65,13 +72,15 @@ export function Button(props: ButtonProps) {
     disabled,
     className,
     children,
+    value,
     ...other
   } = props;
 
   return (
     <button
-      type={type}
       {...other}
+      type={type}
+      value={value}
       className={clsx(
         "btn",
         {
@@ -117,7 +126,7 @@ export function Button(props: ButtonProps) {
         (loading && loadingPosition === "left" && (
           <span className="loading loading-spinner" />
         ))}
-      {children}
+      {children ?? value}
       {endIcon ??
         (loading && loadingPosition === "right" && (
           <span className="loading loading-spinner" />

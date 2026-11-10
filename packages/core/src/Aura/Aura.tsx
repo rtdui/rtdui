@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize } from "../theme.types";
 
 export interface AuraProps extends React.ComponentPropsWithoutRef<"div"> {
   /** 特效 */

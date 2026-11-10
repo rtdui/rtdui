@@ -1,3 +1,4 @@
+/** 将属性拆解为WrapperProps和InputProps */
 export function useInputProps(props: any) {
   const {
     label,
@@ -14,6 +15,7 @@ export function useInputProps(props: any) {
     inputContainer,
     inputWrapperOrder,
     withAsterisk,
+    helper,
     ...others
   } = props;
 
@@ -32,6 +34,7 @@ export function useInputProps(props: any) {
     inputContainer,
     inputWrapperOrder,
     withAsterisk,
+    helper,
   };
 
   return {

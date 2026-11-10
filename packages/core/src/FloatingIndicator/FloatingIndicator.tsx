@@ -2,11 +2,7 @@ import { useRef } from "react";
 import { useMergedRef } from "@rtdui/hooks";
 import clsx from "clsx";
 import { useFloatingIndicator } from "./use-floating-indicator";
-import {
-  Box,
-  type BoxProps,
-  type PolymorphicComponentProps,
-} from "../Polymorphic";
+import { type PolymorphicComponentProps } from "../Polymorphic";
 
 export interface FloatingIndicatorOwnProps {
   /** Target element over which indicator should be displayed */
@@ -36,6 +32,7 @@ export function FloatingIndicator<
   E extends React.ElementType = typeof defaultElement,
 >(props: FloatingIndicatorProps<E>) {
   const {
+    as: Component = defaultElement,
     ref,
     className,
     style,
@@ -43,9 +40,8 @@ export function FloatingIndicator<
     parent,
     transitionDuration = 150,
     displayAfterTransitionEnd,
-    ...others
+    ...other
   } = props;
-  const boxProps = others as BoxProps<E>;
 
   const innerRef = useRef<HTMLDivElement>(null!);
   const { initialized, hidden } = useFloatingIndicator({
@@ -61,8 +57,7 @@ export function FloatingIndicator<
   }
 
   return (
-    <Box
-      as={defaultElement}
+    <Component
       ref={mergedRef}
       className={clsx(
         "floating-indicator",
@@ -80,7 +75,7 @@ export function FloatingIndicator<
           "--transition-duration": transitionDuration,
         } as any
       }
-      {...boxProps}
+      {...other}
     />
   );
 }

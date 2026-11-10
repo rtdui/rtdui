@@ -2,7 +2,7 @@ import { useId, useMergedRef } from "@rtdui/hooks";
 import clsx from "clsx";
 import { useRef } from "react";
 import { CloseButton } from "../CloseButton";
-import { ThemeBaseSize } from "../theme.types";
+import type { ThemeBaseSize } from "../theme.types";
 import { showConfirm } from "./showModal";
 
 export interface ModalProps extends Omit<

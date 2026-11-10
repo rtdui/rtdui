@@ -1,12 +1,9 @@
 import { cloneElement } from "react";
 import clsx from "clsx";
-import {
-  Box,
-  type BoxProps,
-  type PolymorphicComponentProps,
-} from "../Polymorphic";
+import { type PolymorphicComponentProps } from "../Polymorphic";
 import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 import { isReactElement } from "../utils";
+import { getIconSize } from "../utils/getThemeSize";
 
 // Component-specific props should be specified separately
 export type BadgeOwnProps = {
@@ -30,16 +27,17 @@ export type BadgeProps<E extends React.ElementType> = PolymorphicComponentProps<
 >;
 
 // An HTML tag or a different React component can be rendered by default
-const defaultElement = "span";
+const defaultElement = "div";
 
 /** 多态组件, ref会转发给实际的组件 */
 export function Badge<E extends React.ElementType = typeof defaultElement>(
   props: BadgeProps<E>,
 ) {
   const {
+    as: Component = defaultElement,
     ref,
     color,
-    size = "md",
+    size,
     icon,
     variant = "default",
     className,
@@ -47,11 +45,8 @@ export function Badge<E extends React.ElementType = typeof defaultElement>(
     ...other
   } = props;
 
-  const boxProps = other as BoxProps<E>;
-
   return (
-    <Box
-      as={defaultElement}
+    <Component
       ref={ref}
       className={clsx(
         "badge",
@@ -64,11 +59,13 @@ export function Badge<E extends React.ElementType = typeof defaultElement>(
           "badge-warning": color === "warning",
           "badge-error": color === "error",
           "badge-neutral": color === "neutral",
+
           "badge-xs": size === "xs",
           "badge-sm": size === "sm",
-          // "badge-md": size === "md", //默认
+          "badge-md": size === "md", //默认
           "badge-lg": size === "lg",
           "badge-xl": size === "xl",
+
           "badge-ghost": variant === "ghost",
           "badge-outline": variant === "outline",
           "badge-dash": variant === "dash",
@@ -76,30 +73,15 @@ export function Badge<E extends React.ElementType = typeof defaultElement>(
         },
         className,
       )}
-      {...boxProps}
+      {...other}
     >
       {icon &&
         (isReactElement(icon)
           ? cloneElement<any>(icon, {
-              size: getIconSize(size),
+              size: getIconSize(size ?? "md", 18),
             })
           : icon)}
       {children}
-    </Box>
+    </Component>
   );
-}
-
-function getIconSize(size: string) {
-  switch (size) {
-    case "xs":
-      return 12;
-    case "sm":
-      return 14;
-    case "md":
-      return 16;
-    case "lg":
-    case "xl":
-    default:
-      return 18;
-  }
 }

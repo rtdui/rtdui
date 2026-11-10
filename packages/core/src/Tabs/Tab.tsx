@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { useTabsContext } from "./context";
 import { getColor } from "../utils";
-import { ThemeSemanticColor } from "../theme.types";
+import type { ThemeSemanticColor } from "../theme.types";
 
 export interface TabProps extends React.ComponentProps<"button"> {
   /** Value of associated panel */

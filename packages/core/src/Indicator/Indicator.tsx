@@ -42,7 +42,7 @@ export function Indicator(props: IndicatorProps) {
         {animation && (
           <span
             className={clsx(
-              "animate-ping absolute inline-flex h-full w-full rounded-full badge-xs",
+              "animate-ping absolute inline-flex h-full w-full rounded-full badge badge-xs",
               {
                 "badge-primary": badgeColor === "primary",
                 "badge-secondary": badgeColor === "secondary",

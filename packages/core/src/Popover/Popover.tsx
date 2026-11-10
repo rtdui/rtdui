@@ -1,13 +1,43 @@
 import { useId } from "@rtdui/hooks";
+import { type FloatingPortalProps } from "@floating-ui/react";
 import { PopoverContextProvider } from "./context";
 import { Dropdown } from "./Dropdown";
 import { Target } from "./Target";
 import { usePopover, type UsePopoverOptions } from "./use-popover";
 import { type ThemeColor } from "../theme.types";
 import { type TransitionProps } from "../Transition";
-import { FloatingPortalProps } from "@floating-ui/react";
+import {
+  ClearButton,
+  NavigableList,
+  type ParsedListData,
+  type ListItem,
+} from "./NavigableList";
+import { useImperativeHandle } from "react";
+
+export type PopoverHandle = {
+  // 原始数据解析后的数据
+  getParsedData: () => ParsedListData;
+  // 原始数据解析后的展平数据
+  getParsedFlatData: () => ListItem[];
+  // 解析后的数据过滤后的数据
+  getFilteredData: () => ParsedListData;
+  // 解析后的数据过滤后的展平数据
+  getFilteredFlatData: () => ListItem[];
+  // 供外部调用，批量设置选中项（比如清空）
+  setSelectItems: (item: ListItem[]) => void;
+  // 供外部调用，对某一项进行选中
+  handleSelect: (item: ListItem) => void;
+
+  // 供外部调用，激活某索引项
+  getActiveIndex: () => number | null;
+  // 供外部调用，激活某索引项
+  setActiveIndex: (index: number | null) => void;
+  // 供外部调用，激活某索引项
+  setSearchValue: (val: string) => void;
+};
 
 export interface PopoverProps extends UsePopoverOptions {
+  ref?: React.Ref<PopoverHandle>;
   /** id base to create accessibility connections */
   id?: string;
   /** `Popover.Target` and `Popover.Dropdown` components */
@@ -20,17 +50,10 @@ export interface PopoverProps extends UsePopoverOptions {
    */
   withAria?: boolean;
   /**
-   * dropdown disable open
-   * @default false
-   */
-  dropdownDisabled?: boolean;
-  /**
    * background color of dropdown and arrow, default 'bg-base-100'
    * @default "base1"
    */
   dropdownBgColor?: ThemeColor;
-  /** dropdown transition */
-  transitionProps?: Omit<TransitionProps, "children">;
   /**
    * dropdown within portal
    * @default true
@@ -44,11 +67,6 @@ export interface PopoverProps extends UsePopoverOptions {
    */
   trapFocus?: boolean;
   /**
-   * dropdown return focus to trigger when closed
-   * @default false
-   */
-  returnFocus?: boolean;
-  /**
    * dropdown keep mounted
    * @default false
    */
@@ -57,18 +75,16 @@ export interface PopoverProps extends UsePopoverOptions {
 
 export function Popover(props: PopoverProps) {
   const {
+    ref,
     id,
     children,
 
-    withAria = true,
-    dropdownDisabled = false,
     dropdownBgColor = "base1",
-    transitionProps = { transition: "fade", duration: 150 },
     withinPortal = true,
     portalProps,
     trapFocus = false,
-    returnFocus = false,
     keepMounted = false,
+    disabled = false,
 
     opened,
     defaultOpened,
@@ -76,14 +92,27 @@ export function Popover(props: PopoverProps) {
     onOpen,
     onClose,
     withArrow = false,
+    withAria = true,
     closeByOutside = true,
     closeByEsc = true,
     toggleByTarget = true,
     openByHover = false,
     openByFocus = false,
 
+    transitionProps = { transition: "fade", duration: 150 },
+
     placement,
     strategy,
+
+    role,
+    data,
+    filter,
+    multiple,
+    multipleLimit,
+    allowDeselect,
+    hidePickedOptions,
+    onSelectChange,
+    withCheckIcon,
   } = props;
 
   const _id = useId(id);
@@ -93,7 +122,9 @@ export function Popover(props: PopoverProps) {
     onChange,
     onOpen,
     onClose,
+    disabled,
     withArrow,
+    withAria,
     closeByOutside,
     closeByEsc,
     toggleByTarget,
@@ -102,21 +133,45 @@ export function Popover(props: PopoverProps) {
 
     placement,
     strategy,
+
+    transitionProps,
+
+    role,
+    data,
+    filter,
+    multiple,
+    multipleLimit,
+    allowDeselect,
+    hidePickedOptions,
+    onSelectChange,
+    withCheckIcon,
   });
+
+  useImperativeHandle(ref, () => ({
+    // 原始数据解析后的数据
+    getParsedData: () => popover.parsedData,
+    // 原始数据解析后的展平数据
+    getParsedFlatData: () => popover.parsedFlatedData,
+    // 解析后的数据过滤后的数据
+    getFilteredData: () => popover.filteredData,
+    // 解析后的数据过滤后的展平数据
+    getFilteredFlatData: () => popover.filteredFlatedData,
+    handleSelect: popover.handleSelect,
+    setSelectItems: popover.selectItems,
+    setActiveIndex: popover.setActiveIndex,
+    getActiveIndex: () => popover.activeIndex,
+    setSearchValue: popover.setSearchValue,
+  }));
 
   return (
     <PopoverContextProvider
       value={{
         getTargetId: () => `${_id}-target`,
         getDropdownId: () => `${_id}-dropdown`,
-        withAria,
-        dropdownDisabled,
         dropdownBgColor,
-        transitionProps,
         withinPortal,
         portalProps,
         trapFocus,
-        returnFocus,
         keepMounted,
         ...popover,
       }}
@@ -130,3 +185,5 @@ Popover.Target = Target;
 /** @deprecated use `Popover.Target` instand */
 Popover.Trigger = Target;
 Popover.Dropdown = Dropdown;
+Popover.ClearButton = ClearButton;
+Popover.NavigableList = NavigableList;

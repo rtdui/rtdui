@@ -1,9 +1,11 @@
-import type { ThemeSize } from "../theme.types";
 import { createOptionalContext } from "../utils";
+import type { ThemeBaseSize, ThemeSemanticColor } from "../theme.types";
 
 export interface ChipGroupContextValue {
-  size?: ThemeSize;
-  disabled: boolean | undefined;
+  size?: ThemeBaseSize;
+  color?: ThemeSemanticColor;
+  disabled?: boolean;
+  readOnly?: boolean;
 }
 
 export const [ChipGroupContext, useChipGroupContext] =

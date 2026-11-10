@@ -9,7 +9,7 @@ import { getFloatingValue } from "../utils/get-floating-value";
 import { getPrecision } from "../utils/get-precision";
 import { getColor, getRadius, getSize } from "../../utils";
 import type { TransitionProps } from "../../Transition";
-import { ThemeSemanticColor, ThemeSize } from "../../theme.types";
+import type { ThemeSemanticColor, ThemeSize } from "../../theme.types";
 
 export interface SliderProps extends Omit<
   React.ComponentProps<"div">,

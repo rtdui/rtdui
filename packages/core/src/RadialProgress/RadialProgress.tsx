@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ThemeSemanticColor } from "../theme.types";
+import type { ThemeSemanticColor } from "../theme.types";
 
 export interface RadialProgressProps extends React.ComponentProps<"div"> {
   /**

@@ -1,4 +1,5 @@
-export * from "./camelToKebabCase";
+export * from "./caseConvertor";
+export * from "./clamp";
 export * from "./createChainedFunction";
 export * from "./createSafeContext";
 export * from "./createOptionalContext";

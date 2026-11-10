@@ -14,7 +14,7 @@ export interface FocusTrapProps {
    * - Values produced by calling createElement
    * Any other values, such as strings, numbers, boolean, arbitrary objects, arrays, portals created with createPortal are not React elements.
    */
-  children: React.ReactNode;
+  children: React.JSX.Element;
 
   /** Determines whether focus should be trapped within child element */
   active?: boolean;
@@ -39,15 +39,24 @@ export function FocusTrap(props: FocusTrapProps) {
     return children;
   }
 
+  const nestedRefProp = refProp.split(".");
+  const isNestedRefProp = nestedRefProp.length > 1;
+
   // 当激活时,第一个具有data-autofocus特性的孩子会得到焦点, 否则第一个可焦点孩子获得焦点.
   const focusTrapRef = useFocusTrap(active);
   const mergedRef = useMergedRef(
     focusTrapRef,
-    (children as any).props?.[refProp],
+    isNestedRefProp
+      ? children.props[nestedRefProp[0]]?.[nestedRefProp[1]]
+      : children.props[nestedRefProp[0]],
   );
 
   // 有且只有单个孩子元素才生效
-  return cloneElement(children, { [refProp]: mergedRef });
+  return cloneElement(children, {
+    [nestedRefProp[0]]: isNestedRefProp
+      ? { [nestedRefProp[1]]: mergedRef, ...children.props[nestedRefProp[0]] }
+      : mergedRef,
+  });
 }
 
 /** 这是一个特殊的组件,只渲染sr-only元素. 当对话框打开时不想让任何元素获取焦点, 可将它作为第一个孩子. */

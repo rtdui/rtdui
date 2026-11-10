@@ -32,22 +32,9 @@ export function ChipsInputField(props: ChipsInputFieldProps) {
     <input
       ref={useMergedRef(ref, ctx?.fieldRef)}
       type="text"
-      data-type={type}
       disabled={_disabled}
-      data-disabled={_disabled}
-      data-pointer={pointer}
       {...others}
-      className={clsx(
-        "chip-input-field",
-        "text-xs",
-        {
-          "absolute left-0 top-0 h-px w-px opacity-0 pointer-events-none":
-            type === "hidden" || type === "auto",
-          "focus:static focus:h-4 focus:opacity-100": type === "auto",
-          "input-disabled": disabled,
-        },
-        className,
-      )}
+      className={clsx("chip-input-field", "flex-1 w-auto h-auto", className)}
       aria-invalid={ctx?.hasError}
       onMouseDown={(event) => !pointer && event.stopPropagation()}
     />

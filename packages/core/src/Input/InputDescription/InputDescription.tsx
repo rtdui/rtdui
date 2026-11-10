@@ -1,33 +1,32 @@
 import clsx from "clsx";
 import { useInputWrapperContext } from "../context";
-import type { ThemeSize } from "../../theme.types";
-import { getSize } from "../../utils";
+import type { ThemeFontSize } from "../../theme.types";
+import { getFontSize, reduceSize } from "../../utils/getThemeSize";
 
 export interface InputDescriptionProps extends React.ComponentProps<"p"> {
   /** Controls description `font-size`
    * @default "xs"
    */
-  size?: ThemeSize;
+  size?: ThemeFontSize;
 }
 
 export function InputDescription(props: InputDescriptionProps) {
-  const { ref, className, style, size = "xs", ...others } = props;
+  const { className, style, size = "xs", ...other } = props;
 
   return (
     <p
-      ref={ref}
       className={clsx(
-        "input-description",
-        "text-(length:--input-font-size)",
+        "field-description",
+        "text-base-content/50 text-(length:--field-description-size)",
         className,
       )}
       style={
         {
           ...style,
-          "--input-font-size": getSize(size, "theme-font-size"),
+          "--field-description-size": getFontSize(reduceSize(size)),
         } as any
       }
-      {...others}
+      {...other}
     />
   );
 }
