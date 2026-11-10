@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ThemeSize } from "@rtdui/core";
+import type { ThemeBaseSize } from "@rtdui/core";
 import type { ControlsGroupSettings } from "../../types";
 import { useDatesContext } from "../DatesProvider";
 import { PickerControl, type PickerControlProps } from "../PickerControl";
@@ -24,7 +24,7 @@ export interface YearsListSettings extends ControlsGroupSettings {
   getYearControlProps?: (date: Date) => Partial<PickerControlProps>;
 
   /** Component size */
-  size?: ThemeSize;
+  size?: ThemeBaseSize;
 
   /** Determines whether controls should be separated by spacing
    * @default true

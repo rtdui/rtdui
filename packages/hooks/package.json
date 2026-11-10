@@ -44,7 +44,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@mantine/hooks": "^9.5.1"
+    "@mantine/hooks": "^9.8.0"
   },
   "peerDependencies": {
     "react": "catalog:"

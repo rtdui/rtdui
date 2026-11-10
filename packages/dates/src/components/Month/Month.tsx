@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ThemeSize } from "@rtdui/core";
+import type { ThemeBaseSize } from "@rtdui/core";
 import type { ControlKeydownPayload, DayOfWeek, Locale } from "../../types";
 import { useDatesContext } from "../DatesProvider";
 import { Day, type DayProps } from "../Day";
@@ -80,7 +80,7 @@ export interface MonthSettings {
   getDayAriaLabel?: (date: Date) => string;
 
   /** Controls size */
-  size?: ThemeSize;
+  size?: ThemeBaseSize;
 
   /** Determines whether controls should be separated by spacing, true by default */
   withCellSpacing?: boolean;

@@ -4,7 +4,7 @@ import { PickerControl, type PickerControlProps } from "../PickerControl";
 import { getMonthInTabOrder } from "./get-month-in-tab-order/get-month-in-tab-order";
 import { getMonthsData } from "./get-months-data/get-months-data";
 import { isMonthDisabled } from "./is-month-disabled/is-month-disabled";
-import { type ThemeSize, getSize } from "@rtdui/core";
+import { type ThemeSize } from "@rtdui/core";
 import clsx from "clsx";
 import { format, isSame } from "../../utils";
 

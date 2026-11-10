@@ -20,18 +20,25 @@ export function ColorPickerPopover(props: ColorPickerPopoverProps) {
       opened={dropdownOpened}
       onChange={setDropdownOpened}
       placement="bottom-start"
-      dropdownDisabled={disabled}
+      disabled={disabled}
     >
       <Popover.Target>
-        <button
-          {...other}
-          type="button"
-          title="文本颜色"
-          className={clsx("join-item relative btn btn-xs w-4 p-0", className)}
-          onClick={() => setDropdownOpened(true)}
-        >
-          <IconChevronDown stroke={1} size={12} />
-        </button>
+        {(ref, events) => (
+          <button
+            ref={ref}
+            {...other}
+            type="button"
+            title="文本颜色"
+            className={clsx("join-item relative btn btn-xs w-4 p-0", className)}
+            {...events}
+            onClick={(ev) => {
+              setDropdownOpened(true);
+              events.onClick?.(ev);
+            }}
+          >
+            <IconChevronDown stroke={1} size={12} />
+          </button>
+        )}
       </Popover.Target>
       <Popover.Dropdown>
         <div className="bg-base-100 shadow-sm p-2 rounded-md">

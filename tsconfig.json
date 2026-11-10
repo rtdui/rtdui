@@ -9,19 +9,25 @@
     "./docs-site/public/**/*"
   ],
   "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "types": ["node", "bun"],
-    "target": "ES2025",
-    "lib": ["DOM", "ESNext"],
+    "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "resolveJsonModule": true,
+
     "esModuleInterop": true,
+    "verbatimModuleSyntax": true, // 要求导入类型必须有type关键字
+    "resolveJsonModule": true,
     "skipLibCheck": true,
-    "noEmitOnError": true,
-    "allowJs": true,
-    "outDir": "dist",
     "strict": true,
+
+    "isolatedModules": true,
+    "allowJs": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Vite care of building everything.
+    "noEmit": true,
     "paths": {
       "~/*": ["./docs-site/app/*"],
       "@rtdui/*": ["./packages/*/src"]

@@ -1,4 +1,4 @@
-import { getDataProps, ThemeSemanticColor } from "@rtdui/core";
+import { getDataProps, type ThemeSemanticColor } from "@rtdui/core";
 import { useSpotlightContext } from "./Spotlight.context";
 import { spotlightActions } from "./spotlight.store";
 import { Highlight } from "./Hightlight";

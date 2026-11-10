@@ -1,4 +1,4 @@
-import { Box, type ThemeSize, getSize } from "@rtdui/core";
+import { Box, type ThemeBaseSize, getSize } from "@rtdui/core";
 import clsx from "clsx";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
@@ -45,7 +45,7 @@ export interface CalendarHeaderSettings {
   withPrevious?: boolean;
 
   /** Component size */
-  size?: ThemeSize;
+  size?: ThemeBaseSize;
 }
 
 export interface CalendarHeaderProps

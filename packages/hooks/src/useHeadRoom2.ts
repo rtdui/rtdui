@@ -3,6 +3,7 @@ import {
   useIsomorphicEffect,
   usePrevious,
 } from "@mantine/hooks";
+import { useEffectEvent } from "react";
 
 export const isFixed = (current: number, fixedAt: number) => current <= fixedAt;
 export const isPinned = (current: number, previous: number) =>
@@ -34,26 +35,24 @@ export function useHeadroom2({
   onFix,
   onRelease,
 }: UseHeadroomInput = {}) {
+  const onPinEvent = useEffectEvent(() => onPin?.());
+  const onReleaseEvent = useEffectEvent(() => onRelease?.());
+  const onFixEvent = useEffectEvent(() => onFix?.());
+
   const [{ y: scrollPosition }] = useWindowScroll();
   const previous = usePrevious(scrollPosition)!;
 
   useIsomorphicEffect(() => {
     if (isPinned(scrollPosition, previous)) {
-      onPin?.();
+      onPinEvent();
     }
-  }, [scrollPosition, onPin]);
-
-  useIsomorphicEffect(() => {
     if (isFixed(scrollPosition, fixedAt)) {
-      onFix?.();
+      onFixEvent();
     }
-  }, [scrollPosition, fixedAt, onFix]);
-
-  useIsomorphicEffect(() => {
     if (isReleased(scrollPosition, previous, fixedAt)) {
-      onRelease?.();
+      onReleaseEvent();
     }
-  }, [scrollPosition, onRelease]);
+  }, [scrollPosition, fixedAt]);
 
   if (isPinned(scrollPosition, previous)) {
     return true;

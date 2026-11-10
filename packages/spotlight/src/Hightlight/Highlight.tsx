@@ -1,4 +1,4 @@
-import { ThemeSemanticColor } from "@rtdui/core";
+import { type ThemeSemanticColor } from "@rtdui/core";
 import { highlighter } from "./highlighter";
 
 export interface HighlightProps extends Omit<

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import clsx from "clsx";
 import { useMergedRef } from "@rtdui/hooks";
 import type { KeenSliderOptions, TrackDetails } from "keen-slider";
-import { useKeenSlider } from "./useKeenSlider";
+import { useKeenSlider } from "keen-slider/react";
 
 export interface WheelProps extends Omit<
   React.ComponentProps<"div">,

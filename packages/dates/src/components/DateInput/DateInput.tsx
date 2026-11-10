@@ -8,7 +8,7 @@ import {
   useInputProps,
   CloseButton,
 } from "@rtdui/core";
-import { useDidUpdate } from "@rtdui/hooks";
+import { useDidUpdate, useMergedRef } from "@rtdui/hooks";
 import { useUncontrolledDates } from "../../hooks";
 import type { CalendarLevel, DateValue } from "../../types";
 import { assignTime, format, isSame, parseDate } from "../../utils";
@@ -248,24 +248,39 @@ export function DateInput(_props: DateInputProps) {
           {...popoverProps}
         >
           <Popover.Target>
-            <Input
-              data-dates-input
-              data-read-only={readOnly || undefined}
-              autoComplete="off"
-              ref={ref}
-              value={inputValue}
-              onChange={handleInputChange}
-              onBlur={handleInputBlur}
-              onFocus={handleInputFocus}
-              onClick={handleInputClick}
-              readOnly={readOnly}
-              rightSection={_rightSection}
-              rightSectionPointerEvents={
-                clearable ? "auto" : inputProps.rightSectionPointerEvents
-              }
-              {...inputProps}
-              {...others}
-            />
+            {(ref2, events) => (
+              <Input
+                ref={useMergedRef(ref, ref2)}
+                data-dates-input
+                data-read-only={readOnly || undefined}
+                autoComplete="off"
+                value={inputValue}
+                readOnly={readOnly}
+                rightSection={_rightSection}
+                rightSectionPointerEvents={
+                  clearable ? "auto" : inputProps.rightSectionPointerEvents
+                }
+                {...inputProps}
+                {...others}
+                {...events}
+                onChange={(ev) => {
+                  handleInputChange(ev);
+                  events.onChange?.(ev);
+                }}
+                onBlur={(ev) => {
+                  handleInputBlur(ev);
+                  events.onBlur?.(ev);
+                }}
+                onFocus={(ev) => {
+                  handleInputFocus(ev);
+                  events.onFocus?.(ev);
+                }}
+                onClick={(ev) => {
+                  handleInputClick(ev);
+                  events.onClick?.(ev);
+                }}
+              />
+            )}
           </Popover.Target>
           <Popover.Dropdown
             onMouseDown={(event) => event.preventDefault()}

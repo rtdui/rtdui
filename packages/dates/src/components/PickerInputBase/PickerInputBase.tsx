@@ -8,7 +8,7 @@ import {
   useInputProps,
   CloseButton,
 } from "@rtdui/core";
-import type { useDisclosure } from "@rtdui/hooks";
+import { useMergedRef, type useDisclosure } from "@rtdui/hooks";
 import type { DatePickerType } from "../../types";
 import type { DateFormatter } from "../../utils";
 import {
@@ -140,37 +140,40 @@ export function PickerInputBase(props: PickerInputBaseProps) {
           }}
         >
           <Popover.Target>
-            <Input
-              as="button"
-              type="button"
-              slots={{ input: "text-left" }}
-              aria-label={formattedValue || placeholder}
-              data-dates-input
-              data-read-only={readOnly || undefined}
-              disabled={disabled}
-              multiline
-              onClick={(event: any) => {
-                onClick?.(event);
-                dropdownHandlers.toggle();
-              }}
-              rightSection={_rightSection}
-              rightSectionPointerEvents={
-                clearable ? "auto" : inputProps.rightSectionPointerEvents
-              }
-              {...inputProps}
-              ref={ref}
-              {...others}
-            >
-              {formattedValue || (
-                <Input.Placeholder
-                  error={inputProps.error}
+            {(ref2, events) => (
+              <Input
+                ref={useMergedRef(ref, ref2)}
+                as="button"
+                type="button"
+                slots={{ input: "text-left" }}
+                aria-label={formattedValue || placeholder}
+                data-dates-input
+                data-read-only={readOnly || undefined}
+                disabled={disabled}
+                rightSection={_rightSection}
+                rightSectionPointerEvents={
+                  clearable ? "auto" : inputProps.rightSectionPointerEvents
+                }
+                {...inputProps}
+                {...others}
+                {...events}
+                onClick={(ev: any) => {
+                  onClick?.(ev);
+                  dropdownHandlers.toggle();
+                  events.onClick?.(ev);
+                }}
+              >
+                {formattedValue || (
+                  <Input.Placeholder
+                  // error={inputProps.error}
                   // className={(classNames as any)?.placeholder}
                   // style={(style as any)?.placeholder}
-                >
-                  {placeholder}
-                </Input.Placeholder>
-              )}
-            </Input>
+                  >
+                    {placeholder}
+                  </Input.Placeholder>
+                )}
+              </Input>
+            )}
           </Popover.Target>
 
           <Popover.Dropdown data-dates-dropdown className="px-4 py-3">

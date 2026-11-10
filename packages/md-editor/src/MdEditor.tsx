@@ -1,4 +1,9 @@
-import { useMediaQuery, useMergedRef, useUncontrolled } from "@rtdui/hooks";
+import {
+  useMediaQuery,
+  useMergedRef,
+  type UseSplitterReturnValue,
+  useUncontrolled,
+} from "@rtdui/hooks";
 import {
   IconArticle,
   IconBlockquote,
@@ -23,7 +28,7 @@ import {
   IconMinimize,
   IconPhoto,
 } from "@tabler/icons-react";
-import { Allotment, type AllotmentHandle } from "allotment";
+import { Splitter } from "@rtdui/core";
 import clsx from "clsx";
 import type { EditorView } from "codemirror";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -157,7 +162,7 @@ export function MdEditor(props: MdEditorProps) {
 
   const [syncScroll, setSyncScroll] = useState(true);
 
-  const allotmentRef = useRef<AllotmentHandle>(null);
+  const splitterRef = useRef<UseSplitterReturnValue>(null);
 
   const rootRef = useRef<HTMLDivElement>(null!);
   // const { ref: rootRef, width, height } = useElementSize();
@@ -479,8 +484,14 @@ export function MdEditor(props: MdEditorProps) {
   });
 
   useEffect(() => {
-    if (splitMode === "both" && allotmentRef.current) {
-      allotmentRef.current.reset();
+    if (splitMode === "both" && splitterRef.current) {
+      splitterRef.current?.reset(0);
+    }
+    if (splitMode === "edit" && splitterRef.current) {
+      splitterRef.current?.collapse(1);
+    }
+    if (splitMode === "preview" && splitterRef.current) {
+      splitterRef.current?.collapse(0);
     }
   }, [splitMode]);
 
@@ -528,10 +539,11 @@ export function MdEditor(props: MdEditorProps) {
         />
         <div className="relative">
           {split ? (
-            <Allotment ref={allotmentRef}>
-              <Allotment.Pane
-                preferredSize="50%"
-                visible={splitMode === "both" || splitMode === "edit"}
+            <Splitter splitterRef={splitterRef} className="h-full">
+              <Splitter.Pane
+                defaultSize={50}
+                min={20}
+                collapsible={splitMode === "preview"}
               >
                 <MdEditPart
                   className={clsx(
@@ -540,10 +552,11 @@ export function MdEditor(props: MdEditorProps) {
                     slots?.editor,
                   )}
                 />
-              </Allotment.Pane>
-              <Allotment.Pane
-                preferredSize="50%"
-                visible={splitMode === "both" || splitMode === "preview"}
+              </Splitter.Pane>
+              <Splitter.Pane
+                defaultSize={50}
+                min={20}
+                collapsible={splitMode === "edit"}
               >
                 <MdPreviewPart
                   ref={previewRef}
@@ -554,8 +567,8 @@ export function MdEditor(props: MdEditorProps) {
                     slots?.preview,
                   )}
                 />
-              </Allotment.Pane>
-            </Allotment>
+              </Splitter.Pane>
+            </Splitter>
           ) : (
             <div
               role="tablist"
