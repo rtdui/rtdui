@@ -1,12 +1,12 @@
 import { useState, useRef, type FocusEvent, useEffect } from "react";
-import { useUncontrolled } from "@rtdui/hooks";
+import { useMergedRef, useUncontrolled } from "@rtdui/hooks";
 import { Popover, TextInput, type TextInputProps } from "@rtdui/core";
 import clsx from "clsx";
 import { IconChevronDown } from "@tabler/icons-react";
 import { DataTable, type DataTableProps, getRowsByIds } from "../DataTable";
 import { useCreateAtom, useSelector } from "@tanstack/react-store";
-import { RowSelectionState } from "@tanstack/react-table";
-import { ExtraTableMeta } from "../DataTable/features/getFeatures";
+import { type RowSelectionState } from "@tanstack/react-table";
+import { type ExtraTableMeta } from "../DataTable/features/getFeatures";
 
 export interface DataTableSelectProps extends Omit<
   TextInputProps,
@@ -94,20 +94,23 @@ export function DataTableSelect(props: DataTableSelectProps) {
     <Popover withArrow opened={open} onChange={setOpen}>
       <input type="hidden" name={name} value={selectedIds} />
       <Popover.Target>
-        <TextInput
-          ref={ref}
-          readOnly
-          size="sm"
-          slots={{
-            ...slots,
-            right: clsx(slots?.right, "pointer-events-none"),
-          }}
-          rightSection={right}
-          value={displayValue}
-          className={className}
-          {...other}
-          onFocus={handleInputFocus}
-        />
+        {(ref2, events) => (
+          <TextInput
+            ref={useMergedRef(ref, ref2)}
+            readOnly
+            size="sm"
+            slots={slots}
+            rightSection={right}
+            value={displayValue}
+            className={className}
+            {...other}
+            {...events}
+            onFocus={(ev) => {
+              handleInputFocus(ev);
+              events.onFocus?.(ev);
+            }}
+          />
+        )}
       </Popover.Target>
       <Popover.Dropdown
         className={clsx("max-h-60 overflow-auto", slots?.dropdown)}

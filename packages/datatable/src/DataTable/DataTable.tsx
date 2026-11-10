@@ -47,7 +47,7 @@ import {
   type MyFeatures,
   type Changes,
   type Rule,
-  ExtraTableMeta,
+  type ExtraTableMeta,
 } from "./features/getFeatures";
 import { PointerActivationConstraints } from "@dnd-kit/dom";
 

@@ -11,9 +11,11 @@ export function ColumnsVisibility(props: { table: Table<MyFeatures, any> }) {
   return (
     <Popover>
       <Popover.Target>
-        <Button size="sm" ghost shape="circle">
-          <IconEyeCheck />
-        </Button>
+        {(ref, events) => (
+          <Button ref={ref} size="sm" ghost shape="circle" {...events}>
+            <IconEyeCheck />
+          </Button>
+        )}
       </Popover.Target>
       <Popover.Dropdown>
         <ul className="menu p-2">

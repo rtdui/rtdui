@@ -26,9 +26,11 @@ export function ExportTable(props: {
   return (
     <Popover>
       <Popover.Target>
-        <Button size="sm" ghost shape="circle">
-          <IconDownload />
-        </Button>
+        {(ref, events) => (
+          <Button ref={ref} size="sm" ghost shape="circle" {...events}>
+            <IconDownload />
+          </Button>
+        )}
       </Popover.Target>
       <Popover.Dropdown>
         <ul className="menu p-2">

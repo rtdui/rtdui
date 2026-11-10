@@ -45,17 +45,19 @@ export function FilterList(props: FilterListProps) {
   return (
     <Popover>
       <Popover.Target>
-        <button>
-          {column.getFilterValue() ? (
-            <IconFilterFilled
-              size={14}
-              color="var(--color-info)"
-              className="translate-y-0.75"
-            />
-          ) : (
-            <IconFilter size={14} className="translate-y-0.75" />
-          )}
-        </button>
+        {(ref, events) => (
+          <button ref={ref} {...events}>
+            {column.getFilterValue() ? (
+              <IconFilterFilled
+                size={14}
+                color="var(--color-info)"
+                className="translate-y-0.75"
+              />
+            ) : (
+              <IconFilter size={14} className="translate-y-0.75" />
+            )}
+          </button>
+        )}
       </Popover.Target>
       <Popover.Dropdown>
         <ul className="list w-96 max-h-80 overflow-y-auto rounded-box bg-base-100 shadow-sm relative">
@@ -82,8 +84,6 @@ export function FilterList(props: FilterListProps) {
                     />
                   )
                 }
-                rightSectionPointerEvents="auto"
-                rightSectionWidth="18px"
               />
             </div>
           </li>
