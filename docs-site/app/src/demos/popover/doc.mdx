@@ -12,49 +12,53 @@ handle:
 import Demo from "../../components/Demo";
 import PopoverBasicDemo from "./PopoverBasicDemo";
 import PopoverHoverDemo from "./PopoverHoverDemo";
-import PopoverFocusDemo from "./PopoverFocusDemo";
+import PopoverOpenOnFocusDemo from "./PopoverOpenOnFocusDemo";
 import PopoverArrowDemo from "./PopoverArrowDemo";
 import PopoverControlledDemo from "./PopoverControlledDemo";
 import PopoverFocusTrapDemo from "./PopoverFocusTrapDemo";
 import PopoverTransitionDemo from "./PopoverTransitionDemo";
 import PopoverDisabledDemo from "./PopoverDisabledDemo";
 import PopoverKeepMountedDemo from "./PopoverKeepMountedDemo";
+import PopoverNestDemo from "./PopoverNestDemo";
 
 # 使用
 
 Popover 基于 [Floating UI](https://floating-ui.com/) 实现. 可以完全自定义弹出的内容.
 
-`Tooltip`,`Combobox`等组件都是基于`Popover`实现
+`Tooltip`,`Select`等组件都是基于`Popover`实现
 
 ## 基本
 
-默认点击`target`时打开.
+在非受控模式下, 默认支持点击或触发元素在获得焦点的情况下按键盘`Enter`或`Space`键打开.
+无论是否受控模式, 默认都支持的关闭方式: 按`ESC`键、外部点击、再次点击触发元素
+
+- `closeByEsc`属性控制是否启用`ESC`键关闭. 默认启用
+- `closeByOutside`属性控制是否启用外部点击关闭功能. 默认启用
+- `toggleByTarget`属性控制是否启用重复点击触发元素时切换打开状态. 默认启用
 
 <Demo data={{ Component: PopoverBasicDemo }} />
 
 ## 鼠标覆盖时(hover)打开
 
+在非受控模式下`openByHover`属性启用鼠标覆盖时打开
+
 <Demo data={{ Component: PopoverHoverDemo }} />
 
 ## 键盘导航得到焦点(tab focus)时打开
 
-<Demo data={{ Component: PopoverFocusDemo }} />
+在非受控模式下`openByFocus`属性启用获得焦点时打开
+
+<Demo data={{ Component: PopoverOpenOnFocusDemo }} />
 
 ## 显示箭头
 
 `Popover`的`withArrow`属性控制着是否显示箭头
 
-`withArrow`为`true`时
-
-- 当`Popover`的`position`属性设置为`*-start`和`*-end`值时, 并且`arrowPosition`属性为`side`时, 箭头会被定位在目标元素的边, `arrowOffset`属性可以对其进行偏移.
-
-- 其它情况下, 箭头会被定位在目标元素的中心。`arrowOffset`属性会被忽略.
-
 <Demo data={{ Component: PopoverArrowDemo }} />
 
 ## 受控和非受控模式
 
-`opened`为受控属性, `defaultOpened`为非受控属性. 不提供`opened`属性则在非受控模式下, 此时点击Target内孩子则会打开弹出框.
+`opened`为受控属性, `defaultOpened`在非受控模式下初始时为打开状态. 不提供`opened`属性则在非受控模式下, 此时点击Target内孩子则会打开弹出框.
 当提供了`opened`属性则在受控模式下, 此时不会自动打开弹出框, 必须使用手动设置受控属性值为`true`才会打开弹出框
 
 ```tsx
@@ -66,7 +70,18 @@ export default function Demo() {
   return (
     <Popover opened={open} onChange={setOpen}>
       <Popover.Target>
-        <Button onClick={(e) => setOpen(true)}>popover</Button>
+        {(ref, events) => (
+          <Button
+            ref={ref}
+            {...events}
+            onClick={(ev) => {
+              setOpen(true);
+              events.onClick?.(ev);
+            }}
+          >
+            popover
+          </Button>
+        )}
       </Popover.Target>
       <Popover.Dropdown>
         <div className="w-80 h-40 bg-base-200 p-8 rounded-box">abcdefg</div>
@@ -107,76 +122,12 @@ export default function Demo() {
 
 `Popover`是基于[Floating UI](https://floating-ui.com/docs/middleware)实现的, `Popover`支持的Floating UI中间件:
 
-- [shift](https://floating-ui.com/docs/shift) 中间件在主轴方向移位弹出框使其保持在视口中. 该中间件默认启用.
-- [flip](https://floating-ui.com/docs/flip) 中间件改变弹出框的定位位置使其保持在视口中. 该中间件默认启用
-- [inline](https://floating-ui.com/docs/inline) 中间件改进对内联元素的定位. 该中间件默认未启用.
-- [size](https://floating-ui.com/docs/size) 中间件管理弹出框的尺寸. 默认当`Popover`的`width`属性为`target`自动启用, 否则未启用.
-
-启用或禁用中间件:
-
-```tsx
-import { Popover } from "@rtdui/core";
-
-function Demo() {
-  return (
-    <Popover
-      middlewares={{ flip: false, shift: { padding: 20 } }} // 禁用flip中间件, 设置shift中间件的自定义选项.
-      position="bottom"
-    >
-      {/* Popover content */}
-    </Popover>
-  );
-}
-```
+- [offset](https://floating-ui.com/docs/offset) 中间件在主轴方向与触发元素的偏移量. 该中间件默认启用. 用于给箭头留出空间。
+- [shift](https://floating-ui.com/docs/shift) 中间件在幅轴方向移位使其保持在视口中. 该中间件默认启用.
+- [flip](https://floating-ui.com/docs/flip) 中间件改变弹出框的主轴方向使其保持在视口中. 该中间件默认启用
+- [arrow](https://floating-ui.com/docs/arrow) 中间件为箭头组件提供定位数据. 当`withArrow`属性为`true`时启用该中间件
+- [size](https://floating-ui.com/docs/size) 中间件管理弹出框的尺寸. 该中间件默认启用, 用于设置弹出框的最小宽度为触发元素的宽度。
 
 ## 嵌套使用
 
-嵌套`Popover`要求子`Popover`必须禁用`withPortal`属性. 如果子`Portal`没有被禁用, 点击子`Popover`外部会关闭嵌套的所有`Popover`
-
-所有基于`Combobox`的组件(间接基于`Popover`), 如`AutoComplete`,`Select`,`MultiSelect`, `TagsInput`内部都使用了`Popover`, 以及直接基于`Popover`构建的组件, 如`Tooltip`组件, 这些组件用在`Popover`组件内, 必须设置它们的`withPortal`属性为`false`
-
-```tsx
-import { Button, Popover, Select } from "@rtdui/core";
-
-function Demo() {
-  return (
-    <Popover width={300} position="bottom" withArrow shadow="md">
-      <Popover.Target>
-        <Button>Toggle popover</Button>
-      </Popover.Target>
-      <Popover.Dropdown>
-        <AutoComplete
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="DatePickerInput within Popover"
-          placeholder="DatePickerInput within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <Select
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <MultiSelect
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <TagsInput
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <Tooltip
-          withinPortal={false} // 直接基于Popover的通过withinPortal禁用
-          tip="click me"
-        >
-          <button></button>
-        </Tooltip>
-      </Popover.Dropdown>
-    </Popover>
-  );
-}
-```
+<Demo data={{ Component: PopoverNestDemo }} />

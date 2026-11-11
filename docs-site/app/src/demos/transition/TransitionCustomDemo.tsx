@@ -1,8 +1,8 @@
-import React from "react";
+import { useState } from "react";
 import { Button, Transition } from "@rtdui/core";
 
 export default function Demo() {
-  const [inState, setInState] = React.useState(false);
+  const [inState, setInState] = useState(false);
   return (
     <div className="flex flex-col gap-4 rounded-lg items-center">
       <Button onClick={() => setInState(!inState)}>过渡</Button>

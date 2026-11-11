@@ -15,17 +15,21 @@ import TextareaResizeDemo from "./TextareaResizeDemo";
 
 # 使用
 
-`autoSize`属性控制着是否自动扩展高度, 默认为`false`, 此时使用原生`textarea`, 如果为true, 则使用`react-textarea-autosize`包提供的组件自动扩展高度.
+`autoSize`属性控制着是否自动扩展高度, 默认为`false`, 此时使用原生`textarea`； 如果为true, 则当用户浏览器支持CSS的`field-sizing: content`时使用纯CSS实现，否则使用`react-textarea-autosize`包提供的组件实现。
 
-- 当`autoSize`属性为`true`时, `minRows`和`maxRows`属性控制着自动增长高度的限制. `minRows`默认为2行, `maxRows`默认为无限.
+- 当`autoSize`属性为`true`时, `minRows`和`maxRows`属性控制着自动增长高度的限制. `minRows`默认为2行, `maxRows`默认为无限. 当使用纯CSS实现时会折算成`min-height`和`max-height`CSS属性。
 - 当`autoSize`属性未设置或为`false`时, `minRows`和`maxRows`属性会被忽略.
+
+> CSS的`field-sizing: content`需要：Chrome 123+, Firefox 152+, Safari on Any 26.2+
 
 <Demo data={{ Component: TextareaBasicDemo }} />
 
 ## 允许用户调整尺寸
 
-`resize`属性控制着用户是否可以手动调整元素的高度. 取值与CSS的resize相同, 默认为"none"
+`resize`属性控制用户是否可以手动调整元素的高度.
 
-下面的例子`resize`属性设置为了: "vertical", 这将调整尺寸约束到了垂直方向.
+`resize`属性是CSS的resize规则的简单映射, 因此移动端可能没有效果.
+
+下面的例子`resize`属性设置为了: `true`, 这将允许用户在垂直方向上调整尺寸(只允许调整高度).
 
 <Demo data={{ Component: TextareaResizeDemo }} />

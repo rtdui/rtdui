@@ -10,15 +10,17 @@ handle:
 ---
 
 import Demo from "../../components/Demo";
-import TooltipPositionDemo from "./TooltipPositionDemo";
+import TooltipPlacementDemo from "./TooltipPlacementDemo";
 import TooltipColorDemo from "./TooltipColorDemo";
 import TooltipTransitionDemo from "./TooltipTransitionDemo";
 
 # 使用
 
+`Tooltip`组件基于`Popover`实现, 不使用`:hover + 绝对定位`实现是因为绝对定位的元素会被祖先的"块格式化上下文(BFC)"所影响
+
 ## 气泡提示位置
 
-<Demo data={{ Component: TooltipPositionDemo }} />
+<Demo data={{ Component: TooltipPlacementDemo }} />
 
 ## 气泡提示颜色
 

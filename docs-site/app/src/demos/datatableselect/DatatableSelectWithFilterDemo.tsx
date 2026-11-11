@@ -1,9 +1,13 @@
-import React from "react";
-import { DataTableSelect, type ColumnDef } from "@rtdui/datatable";
+import { useEffect, useState } from "react";
+import {
+  DataTableSelect,
+  type ColumnDef,
+  type MyFeatures,
+} from "@rtdui/datatable";
 import { IconAt } from "@tabler/icons-react";
 import { makePersonData, type Person } from "../../demoData/makeData";
 
-const dataTableColumns: ColumnDef<Person>[] = [
+const dataTableColumns: ColumnDef<MyFeatures, Person>[] = [
   {
     id: "fullName",
     header: "姓名",
@@ -12,16 +16,18 @@ const dataTableColumns: ColumnDef<Person>[] = [
     minSize: 260,
     meta: {
       expandable: true,
+      showFilterEditor: true,
     },
+    filterFn: "includesString",
   },
 ];
 
 const getRowId = (row: any) => row.id;
 
 export default function Demo() {
-  const [data, setData] = React.useState<Person[]>([]);
-  React.useEffect(() => {
-    setData(makePersonData(20, 3));
+  const [data, setData] = useState<Person[]>([]);
+  useEffect(() => {
+    setData(makePersonData(20));
   }, []);
 
   return (
@@ -34,9 +40,7 @@ export default function Demo() {
         columns: dataTableColumns,
         data: data,
         getRowId,
-        getSubRows: (row: any) => row.subRows,
-        enableFilters: true,
-        filterFromLeafRows: true,
+        enableColumnFilters: true,
       }}
     />
   );

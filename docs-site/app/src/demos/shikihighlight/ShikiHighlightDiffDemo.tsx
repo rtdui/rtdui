@@ -2,7 +2,7 @@ import { ShikiHighlight } from "@rtdui/shiki-highlight";
 
 export default function Demo() {
   const code = `
-import React from "react";
+import {useState} from "react";
 
 function Demo(props) {
   const {className} = props; // [!code --]
@@ -17,7 +17,7 @@ function Demo(props) {
 }
 `;
   const code2 = `
-import React from "react";
+import {useState} from "react";
 
 function Demo(props) {
   // [!code --:2]

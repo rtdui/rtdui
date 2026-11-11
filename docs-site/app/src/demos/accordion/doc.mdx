@@ -19,9 +19,22 @@ import AccordionJoinItemsDemo from "./AccordionJoinItemsDemo";
 
 # 使用
 
-Accordion 每次只能展开一项
+`Accordion`是将多个可收拢项形成一个整体, 默认一次只能展开一个.
 
-### 默认,无展开/收缩指示器
+## `items`属性
+
+`items`属性是一个对象数组, 每个对象的类型定义是:
+
+```ts
+{
+  title: React.ReactNode;
+  content: React.ReactNode;
+  disabled?: boolean;
+  [key: string]: any;
+}
+```
+
+## 默认,无展开/收缩指示器
 
 <Demo
   data={{

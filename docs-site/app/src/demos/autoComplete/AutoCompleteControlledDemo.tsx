@@ -29,7 +29,7 @@ const fruits = [
 ];
 
 export default function Demo() {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState<string>("");
   return <AutoComplete data={fruits} value={value} onChange={setValue} />;
 }
 Demo.displayName = "AutoCompleteControlledDemo";

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DataTable, type ColumnDef } from "@rtdui/datatable";
+import { DataTable, type ColumnDef, type MyFeatures } from "@rtdui/datatable";
 import { makePersonData, type Person } from "../../demoData/makeData";
 
 const integerFormatter = new Intl.NumberFormat("zh-Hans-CN");
@@ -28,7 +28,7 @@ const formatNumber = (
   }
 };
 
-const columns: ColumnDef<Person>[] = [
+const columns: ColumnDef<MyFeatures, Person>[] = [
   {
     id: "id",
     header: "ID",
@@ -42,7 +42,7 @@ const columns: ColumnDef<Person>[] = [
         id: "fullName",
         header: "姓名",
         accessorKey: "fullName",
-        sortingFn: "pinyin",
+        sortFn: "pinyin",
         meta: {
           showFilterList: true,
         },
@@ -61,7 +61,7 @@ const columns: ColumnDef<Person>[] = [
         accessorKey: "gender",
         cell: (cx) => (
           <div className="text-center">
-            {cx.getValue() === "male" ? "男 👨" : "女 👩"}
+            {cx.getValue() === "男" ? "男 👨" : "女 👩"}
           </div>
         ),
         footer: (cx) => (
@@ -71,10 +71,10 @@ const columns: ColumnDef<Person>[] = [
               {formatNumber(
                 cx.table
                   .getRowModel()
-                  .rows.filter((d) => d.original.gender === "male").length /
+                  .rows.filter((d) => d.original.gender === "男").length /
                   cx.table
                     .getRowModel()
-                    .rows.filter((d) => d.original.gender === "female").length,
+                    .rows.filter((d) => d.original.gender === "女").length,
                 "decimal",
               )}
             </span>
@@ -86,7 +86,7 @@ const columns: ColumnDef<Person>[] = [
         header: () => "年龄",
         accessorKey: "age",
         cell: (cx) => {
-          const value = cx.getValue();
+          const value = cx.getValue() as any;
           return value > 30 ? (
             <span className="text-red-500">{value} ↑</span>
           ) : (
@@ -117,7 +117,7 @@ const columns: ColumnDef<Person>[] = [
         accessorKey: "deposit",
         cell: (cx) => (
           <span className="bg-clip-text text-transparent bg-linear-to-r from-pink-500 to-violet-500">
-            {formatNumber(cx.getValue(), "decimal")}
+            {formatNumber(cx.getValue() as any, "decimal")}
           </span>
         ),
         footer: (cx) => (

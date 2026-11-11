@@ -4,6 +4,7 @@ import {
   Slider,
   Switch,
   TextInput,
+  type ThemeSemanticColor,
 } from "@rtdui/core";
 import {
   DatesProvider,
@@ -25,7 +26,7 @@ const radius = ["xs", "sm", "md", "lg", "xl", "circle"];
 const size = ["xs", "sm", "md", "lg", "xl"];
 export default function Demo() {
   const [state, setState] = useState({
-    color: "default",
+    color: "default" as ThemeSemanticColor,
     variant: "outline",
     size: "sm",
     radius: "md",
@@ -50,7 +51,6 @@ export default function Demo() {
             variant={state.variant as any}
             color={state.color}
             size={state.size as any}
-            radius={state.radius as any}
             disabled={state.disabled}
             label={state.label}
             withAsterisk={state.withAsterisk}
@@ -63,7 +63,6 @@ export default function Demo() {
             variant={state.variant as any}
             color={state.color}
             size={state.size as any}
-            radius={state.radius as any}
             disabled={state.disabled}
             label={state.label}
             withAsterisk={state.withAsterisk}
@@ -76,7 +75,6 @@ export default function Demo() {
             variant={state.variant as any}
             color={state.color}
             size={state.size as any}
-            radius={state.radius as any}
             disabled={state.disabled}
             label={state.label}
             withAsterisk={state.withAsterisk}
@@ -84,12 +82,11 @@ export default function Demo() {
             error={state.error}
             placeholder="Pick date"
           />
-          <i>DateTimePicker:</i>
+          <i>DateTimePickerInput:</i>
           <DateTimePickerInput
             variant={state.variant as any}
             color={state.color}
             size={state.size as any}
-            radius={state.radius as any}
             disabled={state.disabled}
             label={state.label}
             withAsterisk={state.withAsterisk}
@@ -102,7 +99,6 @@ export default function Demo() {
             variant={state.variant as any}
             color={state.color}
             size={state.size as any}
-            radius={state.radius as any}
             disabled={state.disabled}
             label={state.label}
             withAsterisk={state.withAsterisk}
@@ -117,7 +113,6 @@ export default function Demo() {
             variant={state.variant as any}
             color={state.color}
             size={state.size as any}
-            radius={state.radius as any}
             disabled={state.disabled}
             label={state.label}
             withAsterisk={state.withAsterisk}
@@ -130,7 +125,6 @@ export default function Demo() {
             variant={state.variant as any}
             color={state.color}
             size={state.size as any}
-            radius={state.radius as any}
             disabled={state.disabled}
             label={state.label}
             withAsterisk={state.withAsterisk}
@@ -147,7 +141,9 @@ export default function Demo() {
           extraColors={["default"]}
           withPicker={false}
           value={state.color}
-          onChange={(val) => setState((prev) => ({ ...prev, color: val }))}
+          onChange={(val) =>
+            setState((prev) => ({ ...prev, color: val as ThemeSemanticColor }))
+          }
         />
         Variant:
         <FloatingSelect
@@ -183,7 +179,6 @@ export default function Demo() {
         />
         <TextInput
           label="Label"
-          radius="xs"
           value={state.label}
           onChange={(e) =>
             setState((prev) => ({ ...prev, label: e.currentTarget.value }))
@@ -199,7 +194,6 @@ export default function Demo() {
         />
         <TextInput
           label="Description"
-          radius="xs"
           value={state.description}
           onChange={(e) =>
             setState((prev) => ({
@@ -210,7 +204,6 @@ export default function Demo() {
         />
         <TextInput
           label="Error"
-          radius="xs"
           value={state.error}
           onChange={(e) =>
             setState((prev) => ({

@@ -51,7 +51,12 @@ export default function Layout() {
 
   const isComponentPage = location.pathname.includes("/components/");
 
-  const componentName = location.pathname.split("/").reverse()[0];
+  // "abc-xyz" and "abc_xyz" to abcxyz
+  const componentName = location.pathname
+    .split("/")
+    .reverse()[0]
+    .split(/[-_]/)
+    .join("");
   const componentRealName: any = Object.keys(apidocs).find(
     (d) => d.toLowerCase().split("/").at(-1)! === componentName.toLowerCase(),
   );
@@ -109,7 +114,6 @@ export default function Layout() {
           <div className="flex-1">
             {/* 搜索框 */}
             <TextInput
-              slots={{ input: "w-40" }}
               variant="ghost"
               placeholder={t("common.search")}
               leftSection={<IconSearch />}
@@ -119,7 +123,6 @@ export default function Layout() {
                   <kbd className="kbd kbd-sm opacity-50 ml-0.5">k</kbd>
                 </>
               }
-              rightSectionWidth={74}
               onMouseDown={(e) => {
                 spotlight.open();
                 e.preventDefault();
@@ -139,15 +142,22 @@ export default function Layout() {
             {/* 主题切换 */}
             <Popover opened={themeOpened} onChange={setThemeOpened}>
               <Popover.Target>
-                <Button
-                  shape="square"
-                  ghost
-                  className="gap-px"
-                  onClick={() => setThemeOpened(true)}
-                >
-                  <IconSun />
-                  <IconChevronDown size={14} stroke={2.5} color="gray" />
-                </Button>
+                {(ref, events) => (
+                  <Button
+                    ref={ref}
+                    shape="square"
+                    ghost
+                    className="gap-px"
+                    {...events}
+                    onClick={(ev) => {
+                      setThemeOpened(true);
+                      events.onClick?.(ev);
+                    }}
+                  >
+                    <IconSun />
+                    <IconChevronDown size={14} stroke={2.5} color="gray" />
+                  </Button>
+                )}
               </Popover.Target>
               <Popover.Dropdown>
                 <ul className="menu menu-sm gap-1">
@@ -184,15 +194,22 @@ export default function Layout() {
             {/* 语言切换 */}
             <Popover opened={langOpened} onChange={setLangOpened}>
               <Popover.Target>
-                <Button
-                  shape="square"
-                  ghost
-                  className="gap-0.5"
-                  onClick={() => setLangOpened(true)}
-                >
-                  <IconTranslate width="20" height="20" />
-                  <IconChevronDown size={14} stroke={2.5} color="gray" />
-                </Button>
+                {(ref, events) => (
+                  <Button
+                    ref={ref}
+                    shape="square"
+                    ghost
+                    className="gap-0.5"
+                    {...events}
+                    onClick={(ev) => {
+                      setLangOpened(true);
+                      events.onClick?.(ev);
+                    }}
+                  >
+                    <IconTranslate width="20" height="20" />
+                    <IconChevronDown size={14} stroke={2.5} color="gray" />
+                  </Button>
+                )}
               </Popover.Target>
               <Popover.Dropdown>
                 <ul className="menu menu-sm gap-1">

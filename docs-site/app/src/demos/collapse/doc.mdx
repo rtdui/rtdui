@@ -1,0 +1,29 @@
+---
+meta:
+  - title: Collapse Component
+  - description: Collapse document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/Collapse.tsx"
+  componentName: "Collapse"
+---
+
+import Demo from "../../components/Demo";
+import CollapseBasicDemo from "./CollapseBasicDemo";
+import CollapsePanelDemo from "./CollapsePanelDemo";
+
+# 使用
+
+`Collapse`是一个可伸缩的基础组件。`expanded`属性控制组件是否是展开状态。
+为防止对过渡动画产生的干扰, 不要直接对`Collapse`设置样式, 应该在孩子上设置样式.
+
+<Demo data={{ Component: CollapseBasicDemo }} />
+
+## 可伸缩面板
+
+`CollapsePanel`组件是一个带有可伸缩功能的通用面板组件。
+
+`CollapsePanel`组件的`withInnerTrigger`属性可在内容末尾附加触发按钮.
+
+<Demo data={{ Component: CollapsePanelDemo }} />

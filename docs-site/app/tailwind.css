@@ -6,7 +6,7 @@
 @plugin "daisyui" {
   themes: all;
   logs: false;
-  exclude: rootscrollgutter diff;
+  exclude: diff;
 }
 @plugin "@rtdui/tailwind-plugin";
 

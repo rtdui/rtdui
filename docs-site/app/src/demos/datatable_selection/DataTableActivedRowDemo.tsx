@@ -1,13 +1,16 @@
-import React from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   DataTable,
   type DataTableProps,
   type RowActiveState,
   type ColumnDef,
+  type MyFeatures,
+  useCreateAtom,
+  useSelector,
 } from "@rtdui/datatable";
 import { makePersonData, type Person } from "../../demoData/makeData";
 
-const columns: ColumnDef<Person>[] = [
+const columns: ColumnDef<MyFeatures, Person>[] = [
   {
     id: "id",
     header: "ID",
@@ -17,7 +20,7 @@ const columns: ColumnDef<Person>[] = [
     id: "fullName",
     header: "姓名",
     accessorKey: "fullName",
-    sortingFn: "pinyin",
+    sortFn: "pinyin",
   },
   {
     id: "age",
@@ -45,15 +48,16 @@ const tableProps: Partial<DataTableProps> = {
   enableExport: true,
 };
 export default function Demo() {
-  const [data, setData] = React.useState<Person[]>([]);
+  const [data, setData] = useState<Person[]>([]);
 
-  const [activedRowId, setActivedRowId] = React.useState<RowActiveState>(null);
+  const rowActiveAtom = useCreateAtom<RowActiveState>(null);
+  const rowActive = useSelector(rowActiveAtom);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData(makePersonData(50));
   }, []);
 
-  const ref = React.useRef<any>(null);
+  const ref = useRef<any>(null);
 
   return (
     <div className="flex flex-col gap-4">
@@ -63,14 +67,13 @@ export default function Demo() {
           data={data}
           columns={columns}
           {...tableProps}
-          state={{
-            rowActive: activedRowId,
+          atoms={{
+            rowActive: rowActiveAtom,
           }}
-          onRowActiveChange={setActivedRowId}
           className="[&&&_tbody_tr.actived_td]:bg-info/10 [&&&_tbody_tr.actived_th]:bg-info/10"
         />
       </div>
-      <output>当前激活的行id: {activedRowId}</output>
+      <output>当前激活的行id: {rowActive}</output>
     </div>
   );
 }

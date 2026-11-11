@@ -2,7 +2,7 @@ import { Tooltip, Button } from "@rtdui/core";
 
 export default function Demo() {
   return (
-    <div className="flex flex-col gap-4 pt-8 lg:flex-row ">
+    <div className="flex flex-col gap-4 lg:flex-row ">
       <Tooltip tip="fade" transition="fade">
         <Button>按钮</Button>
       </Tooltip>

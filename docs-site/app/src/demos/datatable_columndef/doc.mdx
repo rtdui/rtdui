@@ -75,6 +75,7 @@ interface ColumnDef {
   meta?: {
     align?: "left" | "center" | "right";
     showFilterList?: boolean;
+    showFilterEditor?: boolean;
     expandable?: boolean; // 树形表格时, 该列作为展开列
     pinToLeft?: boolean; // 该列初始固定到左侧
     pinToRight?: boolean; // 该列初始固定到右侧
@@ -156,9 +157,9 @@ interface ColumnDef {
 }
 ```
 
-## 列定义中关于id字段的说明
+## 列定义中关于`id`字段的说明
 
-id字段定义了列的唯一标识, 会在很多地方用到, 比如作为列的显示/隐藏下拉列表中的显示名、冻结列、排序函数等等.
+`id`字段定义了列的唯一标识, 会在很多地方用到, 比如作为列的显示/隐藏下拉列表中的显示名、冻结列、列序、排序函数等等.
 
 如果没有手动指定id字段, 如果有指定accessorKey则取accessorKey的值, 否则如果header是文本值则取header的文本. 也就是说accessorKey优先级比header高. 这就是即便在header中指定了中文, 在其它地方却没有显示中文的原因.
 

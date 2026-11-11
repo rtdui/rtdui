@@ -1,0 +1,60 @@
+---
+meta:
+  - title: QueryBuilder Component
+  - description: Query builder document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/QueryBuilder.tsx"
+  componentName: "QueryBuilder"
+---
+
+import Demo from "../../components/Demo";
+import QueryBuilderBasicDemo from "./QueryBuilderBasicDemo";
+import QueryBuilderSqlDemo from "./QueryBuilderSqlDemo";
+import QueryBuilderJsDemo from "./QueryBuilderJsDemo";
+
+# 使用
+
+QueryBuilder自由构建查询条件的构建器
+
+## 字段定义
+
+```ts
+interface Field {
+  id?: string; // The field identifier (if not provided, `name` will be used)
+  name: string; // The field name (REQUIRED)
+  label: string; // The field label (REQUIRED)
+  operators?: OptionList<Operator>[]; // Array of operators (if not provided, `getOperators()` will be used)
+  valueEditorType?: ValueEditorType; // Value editor type for this field (if not provided, `getValueEditorType()` will be used)
+  inputType?: string | null; // @type attribute for the <input /> rendered by ValueEditor, e.g. 'text', 'number', or 'date' (if not provided, `getInputType()` will be used)
+  values?: OptionList; // Array of value options, applicable when valueEditorType is 'select', 'radio', or 'multiselect' (if not provided, `getValues()` will be used)
+  defaultOperator?: string; // Default operator for this field (if not provided, `getDefaultOperator()` will be used)
+  defaultValue?: any; // Default value for this field (if not provided, `getDefaultValue()` will be used)
+  placeholder?: string; // Placeholder text for the value editor when this field is selected
+  validator?: RuleValidator; // Validation function for rules that specify this field
+  valueSources?: ValueSources | ((operator: string) => ValueSources); // List of allowed value sources (must contain "value", "field", or both)
+  comparator?: string | ((f: Field, operator: string) => boolean); // Determines which (other) fields to include in the list when the rule's valueSource is "field"
+  className?: Classname; // Assigned to rules where this field is selected
+  separator?: ReactNode; // Rendered between multiple value editors, e.g. when the operator is "between" or "notBetween"
+  [key: string]: unknown; // custom props
+}
+```
+
+<Demo data={{ Component: QueryBuilderBasicDemo }} />
+
+## 输出格式
+
+支持的输出格式："json" | "sql" | "json_without_ids" | "parameterized" | "parameterized_named" | "mongodb" | "mongodb_query" | "cel" | "jsonlogic" | "spel" | "elasticsearch" | "jsonata" | "natural_language" | "ldap" | "drizzle" | "tanstack_db" | "prisma" | "sequelize" | "cypher" | "gql" | "sparql" | "gremlin" | "diagnostics";
+
+对于"sql" | "parameterized" | "parameterized_named" 格式，可以通过`sqlPreset`属性进一步设置以最大限度地兼容特定SQL方言
+
+### sql格式的例子
+
+<Demo data={{ Component: QueryBuilderSqlDemo }} />
+
+### 将输出作为前端过滤条件使用
+
+如果想要输出结果作为JS中过滤条件使用(如作用于array.filter), 建议输出格式为: "jsonlogic", 并配合`json-logic-js`包使用
+
+<Demo data={{ Component: QueryBuilderJsDemo }} />

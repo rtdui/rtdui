@@ -1,9 +1,9 @@
-import React from "react";
+import { useState } from "react";
 import { Slider } from "@rtdui/core";
 
 export default function Demo() {
-  const [value, setValue] = React.useState(35);
-  const [endValue, setEndValue] = React.useState(35);
+  const [value, setValue] = useState(35);
+  const [endValue, setEndValue] = useState(35);
   return (
     <div className="flex flex-col gap-6 py-8">
       <Slider value={value} onChange={setValue} onChangeEnd={setEndValue} />

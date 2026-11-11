@@ -2,13 +2,17 @@ import { useState } from "react";
 import { Popover, Button, Divider, Switch } from "@rtdui/core";
 
 export default function Demo() {
-  const [disabled, setDisabled] = useState(false);
+  const [disabled, setDisabled] = useState(true);
   return (
     <div className="flex">
       <div className="flex-1">
         <Popover disabled={disabled}>
           <Popover.Target>
-            <Button>popover</Button>
+            {(ref, events) => (
+              <Button ref={ref} {...events}>
+                popover
+              </Button>
+            )}
           </Popover.Target>
           <Popover.Dropdown>
             <div className="w-56 h-30 p-8">dropdown content</div>

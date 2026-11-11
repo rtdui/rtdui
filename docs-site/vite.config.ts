@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { reactRouter } from "@react-router/dev/vite";
+import reactCompiler from "@acusti/vite-plugin-react-compiler";
 import mdx from "@mdx-js/rollup";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
@@ -80,6 +81,7 @@ export default defineConfig({
     }),
     tailwindcss(),
     reactRouter(),
+    reactCompiler(),
   ],
   resolve: {
     tsconfigPaths: true, // vite v8引入的功能, 用于解析tsconfig.json中paths配置.

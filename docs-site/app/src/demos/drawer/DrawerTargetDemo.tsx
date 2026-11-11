@@ -1,9 +1,9 @@
-import React from "react";
+import { useState } from "react";
 import { Button, Drawer } from "@rtdui/core";
 
 export default function Demo() {
-  const [leftDrawerOpen, setLeftDrawerOpen] = React.useState(false);
-  const [rightDrawerOpen, setRightDrawerOpen] = React.useState(false);
+  const [leftDrawerOpen, setLeftDrawerOpen] = useState(false);
+  const [rightDrawerOpen, setRightDrawerOpen] = useState(false);
 
   return (
     <div id="my-drawer" className="flex gap-4 relative h-56 overflow-hidden">

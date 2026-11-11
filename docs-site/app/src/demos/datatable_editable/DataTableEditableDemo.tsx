@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { DataTable, type ColumnDef, type CellContext } from "@rtdui/datatable";
+import {
+  DataTable,
+  type ColumnDef,
+  type CellContext,
+  type MyFeatures,
+  type ExtraTableMeta,
+} from "@rtdui/datatable";
 import { CloseButton, NumberInput, TextInput } from "@rtdui/core";
 import clsx from "clsx";
 import {
@@ -10,7 +16,7 @@ import {
 
 const getRowId = (row: Person) => row.id!;
 
-function FullNameEditableInputCell(props: CellContext<any, any>) {
+function FullNameEditableInputCell(props: CellContext<MyFeatures, any, any>) {
   const { table, getValue } = props;
   const initialValue = getValue();
   // We need to keep and update the state of the cell normally
@@ -40,7 +46,9 @@ function FullNameEditableInputCell(props: CellContext<any, any>) {
   );
 }
 
-function AgeEditableInputWithValidateCell(props: CellContext<any, any>) {
+function AgeEditableInputWithValidateCell(
+  props: CellContext<MyFeatures, any, any>,
+) {
   const { table, getValue } = props;
   const initialValue = getValue();
   // We need to keep and update the state of the cell normally
@@ -74,7 +82,7 @@ function AgeEditableInputWithValidateCell(props: CellContext<any, any>) {
   );
 }
 
-function GenderEditableSelectCell(props: CellContext<any, any>) {
+function GenderEditableSelectCell(props: CellContext<MyFeatures, any, any>) {
   const { table, getValue } = props;
   const initialValue = getValue();
   // We need to keep and update the state of the cell normally
@@ -85,7 +93,7 @@ function GenderEditableSelectCell(props: CellContext<any, any>) {
     setValue(newValue);
     table.options.meta?.changeRow?.({
       ...props,
-      value: newValue === "男" ? "male" : "female",
+      value: newValue,
     });
   };
 
@@ -101,13 +109,14 @@ function GenderEditableSelectCell(props: CellContext<any, any>) {
       onChange={onChange}
       onClick={(ev) => ev.stopPropagation()}
     >
+      <option value={""}>请选择</option>
       <option value={"男"}>男</option>
       <option value={"女"}>女</option>
     </select>
   );
 }
 
-const columns: ColumnDef<Person>[] = [
+const columns: ColumnDef<MyFeatures, Person, any>[] = [
   {
     id: "id",
     header: "ID",
@@ -123,7 +132,7 @@ const columns: ColumnDef<Person>[] = [
         id: "fullName",
         header: "姓名",
         accessorKey: "fullName",
-        sortingFn: "pinyin",
+        sortFn: "pinyin",
         cell: FullNameEditableInputCell,
       },
       {
@@ -136,7 +145,7 @@ const columns: ColumnDef<Person>[] = [
         aggregatedCell: ({ getValue }) => (
           <div className="flex justify-between">
             <span>平均:</span>
-            <span>{Math.round(getValue() * 100) / 100}</span>
+            <span>{Math.round((getValue() as any) * 100) / 100}</span>
           </div>
         ),
       },
@@ -146,12 +155,6 @@ const columns: ColumnDef<Person>[] = [
         size: 120,
         minSize: 120,
         accessorKey: "gender",
-        accessorFn: (row) =>
-          row.gender === "male"
-            ? "男"
-            : row.gender === "female"
-              ? "女"
-              : row.gender,
         meta: {
           showFilterList: true,
         },
@@ -190,20 +193,24 @@ export default function Demo() {
   const [data, setData] = useState<Person[]>([]);
 
   useEffect(() => {
-    // setData(makeData(50, 2));
     setData(makePersonData(10));
   }, []);
 
-  const ref = useRef<any>(null!);
+  const ref = useRef<ExtraTableMeta>(null!);
   const handleNewRowClick = () => {
-    ref.current.addRow(newEmptyPerson(--newId));
+    // ref.current.addRow?.(newEmptyPerson((--newId).toString()));
+    ref.current
+      .getTable?.()
+      .options.meta?.addRow?.(newEmptyPerson((--newId).toString()));
   };
   const handleDeleteRowClick = () => {
-    ref.current.deleteRow();
+    // ref.current.deleteRow?.();
+    ref.current.getTable?.().options.meta?.deleteRow?.();
   };
   const handleSaveClick = () => {
     try {
-      const changes = ref.current.getChanges();
+      // const changes = ref.current.getChanges?.();
+      const changes = ref.current.getTable?.().options.meta?.getChanges?.();
       outputRef.current!.innerHTML = JSON.stringify(changes, undefined, 2);
     } catch (ex: any) {
       setError(ex.message);

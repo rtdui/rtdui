@@ -11,18 +11,58 @@ handle:
 
 import Demo from "../../components/Demo";
 import ModalBasicDemo from "./ModalBasicDemo";
+import ModalActionsDemo from "./ModalActionsDemo";
 import ModalNoHeaderDemo from "./ModalNoHeaderDemo";
+import ModalPositionDemo from "./ModalPositionDemo";
 import ModalSizeDemo from "./ModalSizeDemo";
-import ModalCenteredDemo from "./ModalCenteredDemo";
-import ModalFullScreenDemo from "./ModalFullScreenDemo";
 import ModalContentScrollDemo from "./ModalContentScrollDemo";
-import ModalFormDemo from "./ModalFormDemo";
+import ModalImperativeDemo from "./ModalImperativeDemo";
+import ModalDirtyCheckDemo from "./ModalDirtyCheckDemo";
 
 # 使用
 
-`Modal`组件呈现模态框, 模态框打开时会阻止与外部元素的交互, 直到关闭模态框.
+`Modal`模态框打开时会阻止与底部元素的交互, 直到关闭模态框.
+
+`Modal`组件是HTML原生dialog元素的直接包装组件, dialog元素会在"top layer"(顶层)中呈现, 这意味着无需进行z-index管理。
+
+显示`Modal`使用原生dialog元素的`showModal()`方法实现.
+
+显示`Modal`的方式:
+
+- 通过`ref`属性, 这是最React的方式(推荐):
+
+  ```tsx
+  const ref = useRef<HTMLDialogElement>(null);
+  <Modal ref={ref}></Modal>;
+  ref.current?.showModal();
+  ```
+
+- DOM方式:
+
+  ```tsx
+  <Modal id="mydialog"><Modal>
+  const dialogEl = document.querySelector<HTMLDialogElement>("#mydialog");
+  dialogEl?.showModal();
+  ```
+
+- 带`commandfor`和`command`特性的button元素
+
+  > 注意: `commandfor`和`command`特性需 Chrome v135+, Firefox v144+, Safari v26.2+ 才支持, [检查浏览器兼容性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#browser_compatibility)
+
+  ```tsx
+  <Modal id="mydialog"><Modal>
+  <button commandfor="mydialog" command="show-modal"></button>
+  ```
+
+## 基本使用
 
 <Demo data={{ Component: ModalBasicDemo }} />
+
+## action bar中添加自定义actions
+
+`actions`属性可以添加自定义的动作.
+
+<Demo data={{ Component: ModalActionsDemo }} />
 
 ## 移除头部
 
@@ -30,19 +70,11 @@ import ModalFormDemo from "./ModalFormDemo";
 
 <Demo data={{ Component: ModalNoHeaderDemo }} />
 
-## 尺寸
+## 位置
 
-`size`属性可以设置模态框的宽度大小. 可以是预定义的: "xs","sm","md","lg","xl", 也可以是任意CSS的长度.
+`position`属性设置模态框的位置.
 
-特殊的, `size`="auto", 模态框的宽度会适应它的内容.
-
-<Demo data={{ Component: ModalSizeDemo }} />
-
-## 垂直居中
-
-`centered`属性设置模态框垂直居中.
-
-<Demo data={{ Component: ModalCenteredDemo }} />
+<Demo data={{ Component: ModalPositionDemo }} />
 
 ## 长内容滚动
 
@@ -50,14 +82,27 @@ import ModalFormDemo from "./ModalFormDemo";
 
 <Demo data={{ Component: ModalContentScrollDemo }} />
 
-## 全屏
+## 尺寸
 
-`fullScreen`属性可以全屏模式显示模态框
+`size`属性支持标准: "xs", "sm", "md", "lg", "xl"外, 还支持两个特殊的尺寸: "auto"和"fullScreen"
 
-<Demo data={{ Component: ModalFullScreenDemo }} />
+<Demo data={{ Component: ModalSizeDemo }} />
 
-## 模态框中的表单
+## 命令方式打开模态框
 
-模态框中可以放置任何内容, 下面的例子演示了在模态框中使用表单控件.
+`showModal`方法可以以命令方式打开模态框.
 
-<Demo data={{ Component: ModalFormDemo }} />
+<Demo data={{ Component: ModalImperativeDemo }} />
+
+## 脏数据关闭确认
+
+"脏数据关闭确认"是指: 如果`Modal`中放置了表单, 当你希望用户修改了表单字段时给用户弹出一个确认框, 防止意外关闭.
+
+实现"脏数据关闭确认"功能, 给`isDirty`属性指定一个函数, 在请求关闭时会自动执行该函数, 当该函数返回为true时会呈现一个确认框. 在传递给`isDirty`属性的函数中实现脏数据检查逻辑.
+
+> 注意: 当指定了`isDirty`属性进行脏数据检查, 如果需要通过非内置方式(内置方式: 按ESC,外部点击,关闭按钮)关闭`Modal`时, 必须要调用`requestClose()`, 不要调用`close()`方法, 两者的区别:
+>
+> - `requestClose()`可取消, 如果存在`isDirty`属性, 则会调用`isDirty`函数属性.
+> - `close()`不可取消, 也不会调用`isDirty`函数属性, 无论其是否指定.
+
+<Demo data={{ Component: ModalDirtyCheckDemo }} />

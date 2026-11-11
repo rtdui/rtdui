@@ -1,4 +1,4 @@
-import React from "react";
+import { useRef } from "react";
 import { Steps, Button } from "@rtdui/core";
 
 const steps = [
@@ -12,7 +12,7 @@ const steps = [
 ];
 
 export default function Demo() {
-  const ref = React.useRef(null!);
+  const ref = useRef(null!);
   return (
     <>
       <Steps ref={ref} steps={steps} sequential={true} />

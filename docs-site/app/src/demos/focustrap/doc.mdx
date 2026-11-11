@@ -1,0 +1,45 @@
+---
+meta:
+  - title: Focustrap Component
+  - description: Focustrap document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/Focustrap.tsx"
+  componentName: "Focustrap"
+---
+
+import Demo from "../../components/Demo";
+import FocustrapBasicDemo from "./FocustrapBasicDemo";
+import FocustrapInModalDemo from "./FocustrapInModalDemo";
+import FocustrapInPopoverDemo from "./FocustrapInPopoverDemo";
+
+# 使用
+
+`Focustrap`组件可将键盘焦点切换范围限定在组件内(焦点围栏).
+
+## `Focustrap`组件的`children`只能是单个元素
+
+`Focustrap`组件的`children`只能是单个元素, 否则不会起效.
+
+焦点捕获逻辑:
+
+- 如果active属性为true,焦点会被捕获到孩子元素中
+- 当FocusTrap组件被挂载或当active属性由false变为true时,第一个带有data-autofocus特性的元素将被聚焦
+- 如果没有data-autofocus特性的元素,则第一个支持键盘导航的元素被聚焦
+- 如果目标元素没有可聚焦元素或不支持ref,那么焦点围栏将不起作用
+- 当FocusTrap孩子元素之外的元素被聚焦时,焦点围栏停止工作
+
+## 基本使用
+
+`active`属性可控制组件是否生效.
+
+<Demo data={{ Component: FocustrapBasicDemo }} />
+
+## 在模态框中的焦点围栏
+
+<Demo data={{ Component: FocustrapInModalDemo }} />
+
+## 在弹出框中的焦点围栏
+
+<Demo data={{ Component: FocustrapInPopoverDemo }} />

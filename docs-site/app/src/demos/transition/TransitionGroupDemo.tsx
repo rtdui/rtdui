@@ -1,9 +1,9 @@
-import React from "react";
+import { useState } from "react";
 import { Button, TransitionGroup, Transition } from "@rtdui/core";
 
 let count = 100;
 export default function Demo() {
-  const [items, setItems] = React.useState(["Item 1", "Item 2", "Item 3"]);
+  const [items, setItems] = useState(["Item 1", "Item 2", "Item 3"]);
 
   return (
     <div className="flex flex-col items-start gap-4">

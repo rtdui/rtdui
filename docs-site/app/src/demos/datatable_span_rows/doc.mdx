@@ -1,0 +1,21 @@
+---
+meta:
+  - title: DataTable Component
+  - description: DataTable document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/dataTable/DataTable.tsx"
+  componentName: "DataTable"
+---
+
+import Demo from "../../components/Demo";
+import DataTableSpanRowsDemo from "./DataTableSpanRowsDemo";
+
+# 跨行自动合并单元格
+
+在列定义中, 一旦`enableCellSpanning`为`true`(默认), 且`spanRows`为`true`时便启用"跨行自动合并单元格": 会将该列下值相同的相邻单元格进行合并.
+
+为了显示效果最优, 建议将`DataTable`的`showBorder`属性开启.
+
+<Demo data={{ Component: DataTableSpanRowsDemo }} />

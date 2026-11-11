@@ -4,6 +4,7 @@ import {
   type CellContext,
   type ColumnDef,
   type HeaderContext,
+  type MyFeatures,
 } from "@rtdui/datatable";
 import { makeDatumData, type Datum } from "../../demoData/makeData";
 
@@ -66,7 +67,7 @@ const formatDate = (date: Date, style: "date" | "time" | "datetime") => {
   }
 };
 
-const DefaultFooterSumCell = (props: HeaderContext<Datum, any>) => (
+const DefaultFooterSumCell = (props: HeaderContext<MyFeatures, Datum, any>) => (
   <div className="flex justify-between">
     <span>总计:</span>
     <span>
@@ -82,14 +83,14 @@ const DefaultFooterSumCell = (props: HeaderContext<Datum, any>) => (
   </div>
 );
 
-const DefaultAggregatedCell = (props: CellContext<Datum, any>) => (
+const DefaultAggregatedCell = (props: CellContext<MyFeatures, Datum, any>) => (
   <div className="flex justify-between">
     <span>小计:</span>
     {decimalFormatter.format(props.getValue())}
   </div>
 );
 
-const columns: ColumnDef<Datum>[] = [
+const columns: ColumnDef<MyFeatures, Datum, any>[] = [
   {
     id: "id",
     header: "ID",
@@ -158,7 +159,7 @@ const columns: ColumnDef<Datum>[] = [
         meta: { align: "right" },
         size: 250,
         accessorKey: "int",
-        cell: (cx) => formatNumber(cx.getValue(), "integer"),
+        cell: (cx) => formatNumber(cx.getValue() as any, "integer"),
         aggregatedCell: DefaultAggregatedCell,
         footer: DefaultFooterSumCell,
       },
@@ -167,14 +168,14 @@ const columns: ColumnDef<Datum>[] = [
         header: (cx) => <span className="text-secondary">数字百分比</span>,
         accessorKey: "percent",
         meta: { align: "right" },
-        cell: (cx) => formatNumber(cx.getValue(), "percent"),
+        cell: (cx) => formatNumber(cx.getValue() as any, "percent"),
       },
       {
         id: "float",
         header: (cx) => <span className="text-secondary">数字</span>,
         accessorKey: "float",
         meta: { align: "right" },
-        cell: (cx) => formatNumber(cx.getValue(), "decimal"),
+        cell: (cx) => formatNumber(cx.getValue() as any, "decimal"),
         aggregatedCell: DefaultAggregatedCell,
       },
       {
@@ -193,7 +194,9 @@ const columns: ColumnDef<Datum>[] = [
         accessorKey: "date",
         size: 250,
         cell: (cx) => (
-          <div className="text-center">{formatDate(cx.getValue(), "time")}</div>
+          <div className="text-center">
+            {formatDate(cx.getValue() as any, "time")}
+          </div>
         ),
       },
       {

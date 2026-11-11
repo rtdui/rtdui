@@ -1,10 +1,10 @@
-import React from "react";
+import { useId, useState } from "react";
 import { QRCode } from "@rtdui/qr-code";
 import { Button, TextInput } from "@rtdui/core";
 
 export default function Demo() {
-  const [value, setValue] = React.useState("https://example.com/?query=1");
-  const id = React.useId();
+  const [value, setValue] = useState("https://example.com/?query=1");
+  const id = useId();
   const downloadQRCode = () => {
     const canvas = document
       .getElementById(id)!

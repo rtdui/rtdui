@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { QRCode } from "@rtdui/qr-code";
 import { TextInput } from "@rtdui/core";
 
@@ -10,7 +10,7 @@ function randomString(length: number, chars = "abcdefghijklmnopqrstuvwxyz") {
 }
 
 export default function Demo() {
-  const [value, setValue] = React.useState("https://example.com/?query=1");
+  const [value, setValue] = useState("https://example.com/?query=1");
   const noise = randomString(6);
   return (
     <div className="flex flex-col gap-2">

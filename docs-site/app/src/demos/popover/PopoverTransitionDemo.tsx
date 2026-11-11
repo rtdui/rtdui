@@ -1,4 +1,3 @@
-import React from "react";
 import { Popover, Button } from "@rtdui/core";
 
 export default function Demo() {
@@ -7,26 +6,34 @@ export default function Demo() {
       <Popover
         withArrow
         transitionProps={{ transition: "slide-up" }}
-        dropdownColor="primary"
+        dropdownBgColor="primary"
       >
         <Popover.Target>
-          <Button>popover</Button>
+          {(ref, events) => (
+            <Button ref={ref} {...events}>
+              popover
+            </Button>
+          )}
         </Popover.Target>
         <Popover.Dropdown>
-          <div className="w-56 h-30 p-8">slide-up</div>
+          <div className="w-40 h-20 p-8">slide-up</div>
         </Popover.Dropdown>
       </Popover>
 
       <Popover
         withArrow
         transitionProps={{ transition: "scale" }}
-        dropdownColor="primary"
+        dropdownBgColor="primary"
       >
         <Popover.Target>
-          <Button>popover</Button>
+          {(ref, events) => (
+            <Button ref={ref} {...events}>
+              popover
+            </Button>
+          )}
         </Popover.Target>
         <Popover.Dropdown>
-          <div className="w-56 h-30 p-8">scale</div>
+          <div className="w-40 h-20 p-8">scale</div>
         </Popover.Dropdown>
       </Popover>
     </div>

@@ -1,0 +1,56 @@
+---
+meta:
+  - title: ChipsInput Component
+  - description: ChipsInput document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/ChipsInput.tsx"
+  componentName: "ChipsInput"
+---
+
+import Demo from "../../components/Demo";
+import ChipsInputBasicDemo from "./ChipsInputBasicDemo";
+import ChipsInputInFormDemo from "./ChipsInputInFormDemo";
+
+# 使用
+
+`ChipsInput`用于将用户的输入分段呈现.
+
+## 分片字符
+
+`ChipsInput`默认使用英文逗号键(`,`)作为分片字符, 可通过`splitChars`属性修改.
+
+> 注意: `splitChars`属性中的字符将不可作为最终的输入值, 因此需谨慎选择.
+
+`splitChars`同时支持输入和粘贴操作, 输入时作为分片确认键, 粘贴时会根据`splitChars`属性进行分片.
+
+> tips: 输入时键盘的回车键(`Enter`)也可作为分片确认键.
+
+```tsx
+import { ChipsInput } from "@rtdui/core";
+
+function Demo() {
+  return (
+    <ChipsInput
+      label="Press Enter to submit a tag"
+      placeholder="Enter tag"
+      splitChars={[",", ";"]} //回车键(`Enter`)无需设置, 它永远有效.
+    />
+  );
+}
+```
+
+<Demo data={{ Component: ChipsInputBasicDemo }} />
+
+## 受控和非受控模式
+
+和React原生的`input`组件类似, `value`和`onChange`用于组件受控模式. 注意: `ChipsInput`的`value`的值和`onChange`的参数是一个字符串数组.
+类似的, `defaultValue`是非受控属性, 其值也为字符串数组.
+
+额外的,`inputValue`和`onInputChange`用于输入字段的受控模式, 它俩是值和参数是用户的输入字符串值.
+类似的, `defaultInputValue`是输入字段的非受控属性, 其值也为字符串.
+
+## 在 form 中使用 ChipsInput
+
+<Demo data={{ Component: ChipsInputInFormDemo }} />

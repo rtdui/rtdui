@@ -1,12 +1,16 @@
-import React from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   DataTable,
   type DataTableProps,
   type ColumnDef,
+  type MyFeatures,
+  useCreateAtom,
+  type RowSelectionState,
+  useSelector,
 } from "@rtdui/datatable";
 import { makePersonData, type Person } from "../../demoData/makeData";
 
-const columns: ColumnDef<Person>[] = [
+const columns: ColumnDef<MyFeatures, Person>[] = [
   {
     id: "id",
     header: "ID",
@@ -16,7 +20,7 @@ const columns: ColumnDef<Person>[] = [
     id: "fullName",
     header: "姓名",
     accessorKey: "fullName",
-    sortingFn: "pinyin",
+    sortFn: "pinyin",
   },
   {
     id: "age",
@@ -44,15 +48,16 @@ const tableProps: Partial<DataTableProps> = {
   enableExport: true,
 };
 export default function Demo() {
-  const [data, setData] = React.useState<Person[]>([]);
+  const [data, setData] = useState<Person[]>([]);
 
-  const [rowSelection, setRowSelection] = React.useState({});
+  const rowSelectionAtom = useCreateAtom<RowSelectionState>({});
+  const rowSelection = useSelector(rowSelectionAtom);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData(makePersonData(50));
   }, []);
 
-  const ref = React.useRef<any>(null);
+  const ref = useRef<any>(null);
 
   return (
     <div className="flex flex-col gap-4">
@@ -62,10 +67,10 @@ export default function Demo() {
           data={data}
           columns={columns}
           {...tableProps}
-          onRowSelectionChange={setRowSelection}
-          state={{
-            rowSelection,
+          atoms={{
+            rowSelection: rowSelectionAtom,
           }}
+          className="[&_tbody_tr.selected_td]:bg-warning/10 [&_tbody_tr.selected_th]:bg-warning/10"
         />
       </div>
       <output>当前的选择: {JSON.stringify(rowSelection, undefined, 2)}</output>

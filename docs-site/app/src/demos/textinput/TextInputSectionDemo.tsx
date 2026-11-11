@@ -16,7 +16,6 @@ export default function Demo() {
           <IconSend size="16" />
         </Button>
       }
-      rightSectionPointerEvents="auto"
     />
   );
 }

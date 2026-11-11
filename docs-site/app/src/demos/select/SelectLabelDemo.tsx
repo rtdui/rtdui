@@ -143,6 +143,7 @@ export default function Demo() {
       label="这是标签"
       // helperText="(这是帮助文本)"
       description="(这是帮助文本)"
+      placeholder="请选择"
       data={fruits}
     />
   );

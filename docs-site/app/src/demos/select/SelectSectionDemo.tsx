@@ -149,10 +149,11 @@ export default function Demo() {
       data={fruits}
       leftSection={<IconAt strokeWidth={1} size="1.2rem" />}
       rightSection={
-        <Button color="primary" size="sm" shape="square">
+        <Button color="primary" size="xs" shape="circle">
           <IconSend size="1rem" />
         </Button>
       }
+      rightSectionPointerEvents="auto"
     />
   );
 }

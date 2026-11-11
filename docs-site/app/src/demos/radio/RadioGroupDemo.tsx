@@ -1,10 +1,8 @@
-import React from "react";
+import { useState } from "react";
 import { RadioGroup, Radio } from "@rtdui/core";
 
 export default function Demo() {
-  const [radioGroupValue, setRadioGroupValue] = React.useState<string | number>(
-    1,
-  );
+  const [radioGroupValue, setRadioGroupValue] = useState<string | number>(1);
   return (
     <RadioGroup
       color="primary"

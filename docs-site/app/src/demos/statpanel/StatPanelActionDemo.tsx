@@ -1,4 +1,4 @@
-import React from "react";
+import { useRef } from "react";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { StatPanel, Button } from "@rtdui/core";
 
@@ -45,7 +45,7 @@ export default function Demo() {
     },
   ];
 
-  const ref = React.useRef<HTMLSpanElement>(null!);
+  const ref = useRef<HTMLSpanElement>(null!);
 
   return (
     <>

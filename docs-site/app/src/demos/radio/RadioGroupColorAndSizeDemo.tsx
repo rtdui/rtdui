@@ -1,4 +1,3 @@
-import React from "react";
 import { RadioGroup, Radio, Divider } from "@rtdui/core";
 
 export default function Demo() {

@@ -11,99 +11,112 @@ handle:
 
 import Demo from "../../components/Demo";
 import GridBasicDemo from "./GridBasicDemo";
-import GridGrowDemo from "./GridGrowDemo";
-import GridOffsetDemo from "./GridOffsetDemo";
 import GridWrapDemo from "./GridWrapDemo";
-import GridAutoDemo from "./GridAutoDemo";
-import GridResponsiveSpanDemo from "./GridResponsiveSpanDemo";
-import GridResponsiveGutterDemo from "./GridResponsiveGutterDemo";
+import GridMediaModeDemo from "./GridMediaModeDemo";
+import GridContainterModeDemo from "./GridContainterModeDemo";
 
 # Grid
 
-Grid 组件实现了栅格布局,类似于`Bootstrap`中栅格布局系统. 默认分为`12`列
+`Grid`组件是用CSS的grid实现的n列(默认12列)栅格布局系统, 类似于`Bootstrap`中栅格布局系统. 支持媒介查询（mode="media"）与容器查询（mode="container"）两种响应式方式。
 
 ## 基本
 
+栅格列数
+
+`Grid`组件的`columns`属性可以自定义栅格的列数. 默认为 12 列
+
 <Demo data={{ Component: GridBasicDemo }} />
 
-## gutter 属性(间隙)
+## `colGap`/`rowGap` 属性(间距)
 
-Grid 的`gutter`属性控制着各行/各列之间的间隙. `gutter`属性同样支持响应式值
-
-## grow 属性
-
-Grid 的`grow`属性控制着如果行没有被完全分配给列, 是否将剩余空间均分给各列.
-
-<Demo data={{ Component: GridGrowDemo }} />
+`Grid`组件的`colGap`/`rowGap`属性控制着各列/各行之间的间距. `colGap`/`rowGap`属性支持响应式值
 
 ## 换行
 
-一旦列的`span` 和 `offset`的值加起来超出了 Grid 的`columns`属性 (默认为 12), 列会被移动到下一行.
+一行中的单元格的`span`值加起来超出了 Grid 的`columns`属性值(默认为 12), 单元格会被移到下一行.
 
 <Demo data={{ Component: GridWrapDemo }} />
 
 ---
 
-# Column
+# Grid.Col
+
+`Grid.Col`组件用作`Grid`组件的孩子, 代表网格中的一个单元格.
 
 ## span
 
-`Grid.Col`的`span`属性控制着列宽占行宽的份数. 因此`span`属性值可以是 1 至 12 之间的任意值
+`Grid.Col`的`span`属性控制着单元格所占列数. 取值是 1 至 12 之间的任意整数. 默认为 12, 即占满整行.
 
 比如:
 
 - `<Grid.Col span={3} />`
 
-  3 / 12 = 25% 行宽
+  占3列, 3 / 12 = 25% 行宽
 
 - `<Grid.Col span={4} />`
 
-  4 / 12 = 33% 行宽
+  占4列, 4 / 12 = 33% 行宽
 
 - `<Grid.Col span={6} />`
 
-  6 / 12 = 50% 行宽
+  占6列, 6 / 12 = 50% 行宽
 
 - `<Grid.Col span={12} />`
 
-  12 / 12 = 100% 行宽
-
-### 列自动尺寸
-
-列的 span 属性值为"auto"时, 该列会增长直到充满行.
-
-<Demo data={{ Component: GridAutoDemo }} />
-
-## offset
-
-Grid 的`offset`属性控制着列的偏移, 取值和`span`相同.
-
-<Demo data={{ Component: GridOffsetDemo }} />
+  占12列, 12 / 12 = 100% 行宽
 
 ---
 
 # 响应式支持
 
-Grid 的`gutter`属性以及 Column 的`span`,`offset`,`order`属性支持响应式.
+`Grid`组件的`colGap`和`rowGap`属性以及`Grid.Col`组件的`span`属性支持响应式.
 
-| 断点 | 最小宽度 | css 属性                             |
-| ---- | -------- | ------------------------------------ |
-| sm   | 640px    | `@media (min-width: 640px) { ... }`  |
-| md   | 768px    | `@media (min-width: 768px) { ... }`  |
-| lg   | 1024px   | `@media (min-width: 1024px) { ... }` |
-| xl   | 1280px   | `@media (min-width: 1280px) { ... }` |
-| 2xl  | 1536px   | `@media (min-width: 1536px) { ... }` |
+响应式支持媒介查询和容器查询两种响应式方式。通过`Grid`组件的`mode`属性切换(media / container), 默认为`media`
+
+- 媒介查询模式(mode="media")的断点与Tailwind预定义的媒介查询断点相同:
+
+  | 断点 | 最小宽度       | css 属性                          |
+  | ---- | -------------- | --------------------------------- |
+  | sm   | 40rem (640px)  | `@media (width >= 40rem) { ... }` |
+  | md   | 48rem (768px)  | `@media (width >= 48rem) { ... }` |
+  | lg   | 64rem (1024px) | `@media (width >= 64rem) { ... }` |
+  | xl   | 80rem (1280px) | `@media (width >= 80rem) { ... }` |
+  | 2xl  | 96rem (1536px) | `@media (width >= 96rem) { ... }` |
+
+- 容器查询模式(mode="container")的断点与Tailwind预定义的容器查询断点相同:
+
+  | 断点 | 最小宽度       | css 属性                            |
+  | ---- | -------------- | ----------------------------------- |
+  | 3xs  | 16rem (256px)  | `@container (width >= 16rem) { … }` |
+  | 2xs  | 18rem (288px)  | `@container (width >= 18rem) { … }` |
+  | xs   | 20rem (320px)  | `@container (width >= 20rem) { … }` |
+  | sm   | 24rem (384px)  | `@container (width >= 24rem) { … }` |
+  | md   | 28rem (448px)  | `@container (width >= 28rem) { … }` |
+  | lg   | 32rem (512px)  | `@container (width >= 32rem) { … }` |
+  | xl   | 36rem (576px)  | `@container (width >= 36rem) { … }` |
+  | 2xl  | 42rem (672px)  | `@container (width >= 42rem) { … }` |
+  | 3xl  | 48rem (768px)  | `@container (width >= 48rem) { … }` |
+  | 4xl  | 56rem (896px)  | `@container (width >= 56rem) { … }` |
+  | 5xl  | 64rem (1024px) | `@container (width >= 64rem) { … }` |
+  | 6xl  | 72rem (1152px) | `@container (width >= 72rem) { … }` |
+  | 7xl  | 80rem (1280px) | `@container (width >= 80rem) { … }` |
+
+## 响应式值
+
+响应式值采用移动优先模式.
 
 比如`span={{ base: 12, md: 6, lg: 3 }}`:
 
-- base - 12 / 12 = 100% 行宽, 当视口的宽度小于 md 时
-- md - 6 / 12 = 50% 行宽, 当视口的宽度在 md 和 lg 之间时
-- lg - 3 / 12 = 25% 行宽, 当视口的宽度在大于 lg 时(在没有指定更大的 xl 和 2xl 断点的情况下)
+- base 是基础值, 当不满足其它条件时, 则采用该基础值.
+- md, 当视口的宽度超过 md 时生效
+- lg, 当视口的宽度超过 lg 时生效
 
-改变浏览器窗口的大小查看下面例子中列变化:
+> 提示: `Grid`组件的`colGap`和`rowGap`属性以及`Grid.Col`组件的`span`属性如果传递了一个数值, 则该数值被认为是base的值.
 
-<Demo data={{ Component: GridResponsiveSpanDemo }} />
+媒介查询模式(mode="media"):
 
-改变浏览器窗口的大小查看下面例子中列间隙大小变化:
+<Demo data={{ Component: GridMediaModeDemo }} />
 
-<Demo data={{ Component: GridResponsiveGutterDemo }} />
+容器查询模式(mode="container"):
+
+<Demo data={{ Component: GridContainterModeDemo }} />

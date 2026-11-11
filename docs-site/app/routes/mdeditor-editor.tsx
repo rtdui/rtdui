@@ -6,7 +6,6 @@ import {
 } from "@rtdui/md-editor";
 import { useState } from "react";
 import { Checkbox, Divider, Radio, RadioGroup } from "@rtdui/core";
-import "allotment/dist/style.css";
 import "katex/dist/katex.min.css";
 
 const handleImageUpload = async (files: File[]) => {

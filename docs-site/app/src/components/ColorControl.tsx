@@ -46,21 +46,27 @@ export default function ColorControl(props: ColorControlProps) {
           color={d}
           onClick={() => onChange?.(d)}
         >
-          {d === value && <IconCheck size="20" color="white" />}
+          {d === value && (
+            <IconCheck size="20" color={d === "default" ? "black" : "white"} />
+          )}
         </ColorSwatch>
       ))}
       {withPicker && (
         <Popover>
           <Popover.Target>
-            <ColorSwatch
-              withShadow
-              size="28px"
-              radius="sm"
-              color="white"
-              title="custom"
-            >
-              <IconPalette className="stroke-amber-500" />
-            </ColorSwatch>
+            {(ref, events) => (
+              <ColorSwatch
+                ref={ref}
+                withShadow
+                size="28px"
+                radius="sm"
+                color="white"
+                title="custom"
+                {...events}
+              >
+                <IconPalette className="stroke-amber-500" />
+              </ColorSwatch>
+            )}
           </Popover.Target>
           <Popover.Dropdown>
             <div className="flex flex-col gap-2 bg-base-100 p-4 border border-base-300 rounded-sm shadow-sm">

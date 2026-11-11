@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
-import { DataTable, type ColumnDef, type CellContext } from "@rtdui/datatable";
+import {
+  DataTable,
+  type ColumnDef,
+  type CellContext,
+  type MyFeatures,
+} from "@rtdui/datatable";
 import { makePersonData, type Person } from "../../demoData/makeData";
 
-const DepositAggregatedCell = (props: CellContext<Person, any>) => (
+const DepositAggregatedCell = (props: CellContext<MyFeatures, Person, any>) => (
   <div className="flex justify-between">
     <span>范围:</span>[{props.getValue()[0]}, {props.getValue()[1]}]
   </div>
 );
 
-const columns: ColumnDef<Person>[] = [
+const columns: ColumnDef<MyFeatures, Person>[] = [
   {
     id: "id",
     header: "ID",
@@ -22,7 +27,7 @@ const columns: ColumnDef<Person>[] = [
         id: "fullName",
         header: "姓名",
         accessorKey: "fullName",
-        sortingFn: "pinyin",
+        sortFn: "pinyin",
       },
       {
         id: "年龄",

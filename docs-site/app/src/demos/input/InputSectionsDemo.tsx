@@ -6,7 +6,9 @@ export default function Demo() {
     <div className="flex flex-col items-center gap-4">
       <Input leftSection={<IconAt className="stroke-gray-400" size={18} />} />
       <Input
-        rightSection={<CloseButton size="xs" />}
+        rightSection={
+          <CloseButton size="xs" onClick={(ev) => ev.stopPropagation()} />
+        }
         rightSectionPointerEvents="auto"
       />
     </div>

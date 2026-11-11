@@ -1,4 +1,3 @@
-import React from "react";
 import { JsonInput } from "@rtdui/core";
 
 export default function Demo() {

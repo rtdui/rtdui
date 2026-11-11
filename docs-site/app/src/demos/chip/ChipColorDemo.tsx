@@ -11,6 +11,7 @@ export default function Demo() {
       <Chip color="success" label="success" />
       <Chip color="warning" label="warning" />
       <Chip color="error" label="error" />
+      <Chip color="neutral" label="neutral" />
     </div>
   );
 }

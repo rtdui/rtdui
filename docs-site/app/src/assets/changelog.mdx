@@ -1,3 +1,43 @@
+# Version 7.0.0 (2026-10-12)
+
+## New package
+
+- @rtdui/query-builder
+  free query build for sql or js filter
+
+## **Breaking change**
+
+- [@rtdui/datatable] update @tanstack/react-table dependency to v9 for better performance
+- [@rtdui/datatable] use atoms instead of `state + on*Change`, remove `state`, `onStateChange` and `on*Change` props, and add `atoms` prop
+- [@rtdui/datatable] Most generic types now require a TFeatures as first parameter:
+
+  ```ts
+  type Column<TFeatures, TData, TValue>
+  type ColumnDef<TFeatures, TData, TValue>
+  type Table<TFeatures, TData>
+  type Row<TFeatures, TData>
+  type Cell<TFeatures, TData, TValue>
+  ```
+
+  TFeatures generic parameter use `MyFeature` type that export from `DataTable`:
+
+  ```ts
+  import { DataTable, type ColumnDef, type MyFeatures } from "@rtdui/datatable";
+  const columns: ColumnDef<MyFeature, Person, any> = [];
+  ```
+
+- [@rtdui/datatable] Drag and drop internal implementation using @dnd-kit instead of react-dnd
+- [@rtdui/core]
+  - `Popover` rename `position` prop to `placement`
+  - `Input` has been reconstructed, therefore props `leftSectionWidth`, `leftSectionPointerEvents`, `rightSectionWidth`, `rightSectionPointerEvents` and `slots.{left,right}` have been removed as they are no longer necessary, it also change `color` and `size` props type to theme semantic color and size for better adaptability when switch themes
+  - `Select` add `multiple` prop, `MultiSelect` component is no longer necessary, remove it
+
+## Components changed
+
+- [@rtdui/datatable] New cell spanning feature.
+- [@rtdui/datatable] Column filter is divided into filter list and filter editor.
+- [@rtdui/datatable] New `rowHighlightOnHover` prop(default `true`), whether to highlight row on row hover.
+
 # Version 6.1.0 (2026-6-26)
 
 ## New Components

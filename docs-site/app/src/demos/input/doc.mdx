@@ -16,14 +16,15 @@ import InputAsDemo from "./InputAsDemo";
 import InputErrorDemo from "./InputErrorDemo";
 import InputBaseBasicDemo from "./InputBaseBasicDemo";
 import InputCustomDemo from "./InputCustomDemo";
+import InputFieldLayoutDemo from "./InputFieldLayoutDemo";
 
 # 声明
 
-**!重要提醒:** 在绝大多数情况下在应用程序中都不应该直接使用`Input`组件, 而应使用`TextInput`等其它封装好组件. `Input`组件存在的目的是用于创建自定义的输入组件, 它提供共享的样式和功能. 它没有被设计用于直接使用.
+**!重要提醒:** 在绝大多数情况下不应该直接使用`Input`组件, 而应使用`TextInput`等其它封装好组件. 只有在特殊情况下才直接使用(比如用在表格的单元格里). `Input`组件存在的目的是用于创建自定义的输入组件, 它提供了共享的样式和功能.
 
-`Input`组件是一个多态组件, 因此并不一定渲染为`input`元素(虽然大多数情况下如此). 它可以渲染为任意元素, 同时具有输入的外观.
+`Input`组件是一个多态组件, 因此并不一定渲染为`input`元素(虽然大多数情况下如此). 它可以渲染为任意元素, 但具有输入框的外观.
 
-`@rtdui/*`中的 TextInput,NumberInput, Textarea, JsonInput, Select等等具有输入外观的组件都是基于`Input`组件构建的.
+`@rtdui/*`中的 TextInput,NumberInput, Textarea, JsonInput, Select等具有输入框外观的组件都是基于`Input`组件构建的.
 
 # 功能
 
@@ -31,18 +32,16 @@ import InputCustomDemo from "./InputCustomDemo";
 
 <Demo data={{ Component: InputBasicDemo }} />
 
-## 左侧和右侧节
+## 左侧和右侧组件
 
 `Input`组件支持 `leftSection` 和 `rightSection` 属性. 可以在输入框左右两侧自定义的渲染任意内容. 两侧的内容会被绝对定位分别放置到包裹容器的两侧.
 
 - `leftSection` / `rightSection`属性
-  React.ReactNode 类型, 渲染自定义内容
-- `leftSectionWidth` / `rightSectionWidth`属性
-  输入元素会使用`paddingLeft`和`paddingRight`为左右两侧的留出空间. 由于左右两侧是自定义的内容, 输入元素的`padding`大小未知. 因此需要使用`leftSectionWidth`和`rightSectionWidth`属性指明宽度.
+  React.ReactNode 类型, 渲染自定义内容, 宽度为`Input`的高度.
 - `leftSectionPointerEvents` / `rightSectionPointerEvents`属性
   控制CSS的`pointer-events`值.
   大多数情况, 你只想在左或右侧渲染一个图标, 这种情况下应该忽略左或右侧元素的指针事件, 防止干扰到输入元素. 这是默认设置.
-  如果左或右侧是一个按钮, 则不应该忽略指针事件, 此时可以设置`leftSectionPointerEvents`/`rightSectionPointerEvents`为"auto"
+  如果左侧/右侧是可交互控件(如按钮), 则不应该忽略指针事件, 此时可以设置`leftSectionPointerEvents`/`rightSectionPointerEvents`为"auto".
 
 <Demo data={{ Component: InputSectionsDemo }} />
 
@@ -71,7 +70,7 @@ import InputCustomDemo from "./InputCustomDemo";
 Input附带了一组子组件:
 
 - `Input.Wrapper` 封装组件
-  `Input.Wrapper`内部已经包含了Input.Label,Input.Error,Input.Description组件.
+  `Input.Wrapper`内部已经包含了Input.Label, Input.Error, Input.Description组件.
   `Input.Wrapper`使用垂直布局模式, 这种布局模式适用于绝大多数场景, 无论是移动端还是PC端.
 - `Input.Placeholder` 当输入不是input或原生不支持placeholder属性时, 用于模拟原生占位内容
   `Input.Placeholder`应当作为`Input`的孩子元素
@@ -106,7 +105,7 @@ function Correct() {
 
 `InputBase`组件是用`Input.Wrapper`和`Input`正确封装好了的组件, 所有高层的输入组件(如:TextInput,NumberInput,JsonInput,Textarea,Select等)都基于`InputBase`构建的.
 
-`InputBase`组件也是一个多态组件.
+`InputBase`组件也是一个多态组件, 它的多态性会传递给内部的`Input`组件.
 
 你可以基于`InputBase`组件构建自己的输入组件.
 
@@ -125,3 +124,25 @@ function Correct() {
 比如下面的例子使用按钮作为输入, 标签和输入使用水平布局模式, 由于按钮不支持placeholder特性, 因此还使用了`Input.Placeholder`模拟占位内容:
 
 <Demo data={{ Component: InputCustomDemo }} />
+
+## 在表单布局中的综合应用
+
+字段的标签和输入水平排版, 响应式的显示多组字段. 这种需求通常用CSS的grid布局实现.
+
+RtdUI为这类表单字段的排版有专门的布局组件: `FieldLayout`, `FieldLayout.Field`, `FieldLayout.Label`组件
+
+- `FieldLayout`组件是布局容器.
+  - `mode`属性决定采用水平布局还是垂直布局,
+  - `rowGap`/`colGap`属性设置列/行间距.
+- `FieldLayout.Field`组件是字段内容的容器. 字段内容: 标签, 输入框和描述或错误说明.
+  `FieldLayout.Field`采用基于移动优先的容器查询响应式模式, 小尺寸容器1列, 3xl-5xl2列, 5xl以上3列. 断点为tailwind预定义的容器断点.
+  `FieldLayout.Field`的`spanFull`属性为`true`时, 会忽略响应式, 常常占据整行.
+- `FieldLayout.Label`组件对于`mode`为"horizontal"时才需要. 对于`mode`为"vertical"时是可选的.
+
+`FieldLayout.Field`内的组件的`InputBase`组件:
+
+- 当`mode`为"horizontal"时, `InputBase`应添加`display:contents`样式, 这将使组件的根元素不生成盒模型. 换句话说, 从CSS的盒模型角度上讲, 根元素的孩子元素是根元素的父元素的孩子. 这样,可以让`InputBase`内的label, description, error元素直接参与内层grid的布局.
+  当`mode`为"vertical"时则是不必要的.
+- `InputBase`如果没有描述或错误说明时, 推荐设置空白字符作为描述, 这使得同行中有字段包含描述或错误说明时不会导致不对齐.
+
+<Demo data={{ Component: InputFieldLayoutDemo }} />

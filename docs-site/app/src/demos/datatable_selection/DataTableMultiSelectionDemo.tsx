@@ -3,10 +3,15 @@ import {
   DataTable,
   type DataTableProps,
   type ColumnDef,
+  type MyFeatures,
+  useCreateAtom,
+  useSelector,
+  type RowSelectionState,
+  type RowActiveState,
 } from "@rtdui/datatable";
 import { makePersonData, type Person } from "../../demoData/makeData";
 
-const columns: ColumnDef<Person>[] = [
+const columns: ColumnDef<MyFeatures, Person>[] = [
   {
     id: "id",
     header: "ID",
@@ -16,7 +21,7 @@ const columns: ColumnDef<Person>[] = [
     id: "fullName",
     header: "姓名",
     accessorKey: "fullName",
-    sortingFn: "pinyin",
+    sortFn: "pinyin",
   },
   {
     id: "age",
@@ -52,8 +57,10 @@ export default function Demo() {
 
   const ref = useRef<any>(null);
 
-  const [rowSelection, setRowSelection] = useState({});
-  const [activedRowId, setActivedRowId] = useState<string | number>("");
+  const rowSelectionAtom = useCreateAtom<RowSelectionState>({});
+  const rowSelection = useSelector(rowSelectionAtom);
+  const rowActiveAtom = useCreateAtom<RowActiveState>(null);
+  const rowActive = useSelector(rowActiveAtom);
 
   return (
     <div className="flex flex-col gap-4">
@@ -63,21 +70,15 @@ export default function Demo() {
           data={data}
           columns={columns}
           {...tableProps}
-          onRowSelectionChange={setRowSelection}
-          state={{
-            rowSelection,
+          atoms={{
+            rowSelection: rowSelectionAtom,
+            rowActive: rowActiveAtom,
           }}
-          onRowClick={(e, row) => {
-            setActivedRowId(row.id);
-          }}
-          onRowDoubleClick={(e, row) => {
-            console.log("双击事件触发", row.id);
-          }}
-          className="[&&&_tbody_tr.actived_td]:bg-info/10 [&&&_tbody_tr.actived_th]:bg-info/10"
+          className="[&_tbody_tr.actived_td]:bg-info/10 [&_tbody_tr.actived_th]:bg-info/10"
         />
       </div>
       <output>当前选择: {JSON.stringify(rowSelection, undefined, 2)}</output>
-      <output>当前激活行: {activedRowId}</output>
+      <output>当前激活行: {rowActive}</output>
     </div>
   );
 }

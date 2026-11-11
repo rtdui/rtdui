@@ -1,0 +1,46 @@
+---
+meta:
+  - title: Splitter Component
+  - description: Splitter document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/Splitter.tsx"
+  componentName: "Splitter"
+---
+
+import Demo from "../../components/Demo";
+import SplitterBasicDemo from "./SplitterBasicDemo";
+import SplitterNestDemo from "./SplitterNestDemo";
+import SplitterRedistributeDemo from "./SplitterRedistributeDemo";
+
+# 使用
+
+<Demo
+  data={{
+    Component: SplitterBasicDemo,
+  }}
+/>
+
+## 嵌套
+
+<Demo
+  data={{
+    Component: SplitterNestDemo,
+  }}
+/>
+
+## 重分配
+
+档使用3个及以上pane时，设置`Splitter`组件的`redistribute`属性控制"在一次来回拖动过程中"(鼠标按住不放开的拖动)当相邻面板达到最小/最大尺寸时, 如何从非相邻面板的借用/归还空间
+
+支持两种重分配模式:
+
+- "nearest" 从非相邻面板依次逐个借用/归还
+- "equal" 同时从所有非相邻面板中均等借用/归还.
+
+<Demo
+  data={{
+    Component: SplitterRedistributeDemo,
+  }}
+/>

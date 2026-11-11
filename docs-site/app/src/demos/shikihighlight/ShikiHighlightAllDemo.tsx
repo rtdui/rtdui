@@ -3,7 +3,7 @@ import { ShikiHighlight } from "@rtdui/shiki-highlight";
 export default function Demo() {
   const code = `
 // [!code word:react:1]
-import React from "react";
+import {useState} from "react";
 
 // [!code highlight:1]
 function Demo(props) {

@@ -1,20 +1,25 @@
+import { useRef } from "react";
 import { Button, Modal } from "@rtdui/core";
-import { useDisclosure } from "@rtdui/hooks";
 
 export default function Demo() {
-  const [opened, { open, close }] = useDisclosure(false);
+  const ref = useRef<HTMLDialogElement>(null);
 
   const content = Array(100)
     .fill(0)
     .map((_, index) => <p key={index}>Modal with scroll</p>);
 
+  const actions = (
+    <>
+      <Button onClick={() => ref.current?.requestClose()}>关闭</Button>
+    </>
+  );
   return (
     <>
-      <Modal opened={opened} onClose={close} title="Title">
+      <Modal ref={ref} title="Title" actions={actions}>
         {content}
       </Modal>
 
-      <Button color="primary" onClick={open}>
+      <Button color="primary" onClick={() => ref.current?.showModal()}>
         Open modal
       </Button>
     </>

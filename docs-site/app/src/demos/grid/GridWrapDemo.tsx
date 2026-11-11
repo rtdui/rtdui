@@ -1,19 +1,20 @@
 import { Grid } from "@rtdui/core";
+import { Cell } from "./Cell";
 
 export default function Demo() {
   return (
     <Grid>
       <Grid.Col span={4}>
-        <div className="bg-sky-100 text-sky-600 text-center p-4">1</div>
+        <Cell tone={0}>span 4</Cell>
       </Grid.Col>
       <Grid.Col span={4}>
-        <div className="bg-sky-100 text-sky-600 text-center p-4">2</div>
+        <Cell tone={1}>span 4</Cell>
       </Grid.Col>
       <Grid.Col span={4}>
-        <div className="bg-sky-100 text-sky-600 text-center p-4">3</div>
+        <Cell tone={2}>span 4</Cell>
       </Grid.Col>
       <Grid.Col span={4}>
-        <div className="bg-sky-100 text-sky-600 text-center p-4">4</div>
+        <Cell tone={3}>span 4</Cell>
       </Grid.Col>
     </Grid>
   );

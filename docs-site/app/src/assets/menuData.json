@@ -18,7 +18,8 @@
       { "label": "drawer", "url": "/components/drawer" },
       { "label": "indicator", "url": "/components/indicator" },
       { "label": "joinGroup", "url": "/components/joingroup" },
-      { "label": "divider", "url": "/components/divider" }
+      { "label": "divider", "url": "/components/divider" },
+      { "label": "splitter", "url": "/components/splitter", "flag": "v7 new" }
     ]
   },
   {
@@ -58,6 +59,7 @@
         "url": "/components/numberinput",
         "flag": "v4 update"
       },
+      { "label": "chipsInput", "url": "/components/chips_input" },
       { "label": "slider", "url": "/components/slider" },
       { "label": "swap", "url": "/components/swap" },
       { "label": "switch", "url": "/components/switch" },
@@ -66,6 +68,11 @@
         "label": "floatingSelect",
         "url": "/components/floatingselect",
         "flag": "v3 new"
+      },
+      {
+        "label": "filterSelect",
+        "url": "/components/filter_select",
+        "flag": "v7.0 new"
       },
       { "label": "rating", "url": "/components/rating" },
       {
@@ -79,36 +86,29 @@
         "flag": "v3 new"
       },
       {
-        "label": "nativeSelect",
-        "url": "/components/nativeselect",
-        "flag": "v6.1 updated"
-      },
-      {
         "label": "otpInput",
         "url": "/components/otpInput",
         "flag": "v6.1 new"
-      }
-    ]
-  },
-  {
-    "group": "comboBox",
-    "items": [
-      { "label": "combobox", "url": "/components/combobox", "flag": "v4 new" },
+      },
       {
         "label": "autoComplete",
         "url": "/components/autocomplete",
-        "flag": "v4 rewrite"
+        "flag": "v7.0 rewrite"
       },
-      { "label": "select", "url": "/components/select", "flag": "v4 rewrite" },
       {
-        "label": "multiSelect",
-        "url": "/components/multiselect",
-        "flag": "v4 new"
+        "label": "nativeSelect",
+        "url": "/components/native_select",
+        "flag": "v6.1 updated"
+      },
+      {
+        "label": "select",
+        "url": "/components/select",
+        "flag": "v7.0 rewrite"
       },
       {
         "label": "tagsInput",
         "url": "/components/tagsinput",
-        "flag": "v4 new"
+        "flag": "v7.0 rewrite"
       }
     ]
   },
@@ -144,22 +144,31 @@
     "group": "misc",
     "items": [
       { "label": "affix", "url": "/components/affix" },
-      { "label": "popover", "url": "/components/popover" },
-      { "label": "portal", "url": "/components/portal" },
-      { "label": "skeleton", "url": "/components/skeleton" },
-      { "label": "transition", "url": "/components/transition" },
-      { "label": "modal", "url": "/components/modal" },
       {
         "label": "aura",
         "url": "/components/aura",
         "flag": "v6.1 new"
-      }
+      },
+      {
+        "label": "collapse",
+        "url": "/components/collapse"
+      },
+      {
+        "label": "focustrap",
+        "url": "/components/focustrap"
+      },
+      { "label": "popover", "url": "/components/popover" },
+      { "label": "nativePopover", "url": "/components/native_popover" },
+      { "label": "modal", "url": "/components/modal" },
+      { "label": "portal", "url": "/components/portal" },
+      { "label": "skeleton", "url": "/components/skeleton" },
+      { "label": "transition", "url": "/components/transition" }
     ]
   },
   {
     "group": "otherPackages",
     "items": [
-      { "label": "dialogs", "url": "/components/dialog" },
+      { "label": "dialogs", "url": "/components/dialogs" },
       { "label": "notifications", "url": "/components/notification" },
       { "label": "codeHighlight", "url": "/components/shikihighlight" },
       { "label": "editor", "url": "/components/editor" },
@@ -169,6 +178,11 @@
         "label": "signaturePad",
         "url": "/components/signaturepad",
         "flag": "v4.5 new"
+      },
+      {
+        "label": "queryBuilder",
+        "url": "/components/querybuilder",
+        "flag": "v7.0 new"
       }
     ]
   },
@@ -237,6 +251,14 @@
         "url": "/components/datatable_columndef"
       },
       {
+        "label": "dataTable.columnPin",
+        "url": "/components/datatable_column_pin"
+      },
+      {
+        "label": "dataTable.columnSpanRows",
+        "url": "/components/datatable_span_rows"
+      },
+      {
         "label": "dataTable.format",
         "url": "/components/datatable_format"
       },
@@ -249,8 +271,8 @@
         "url": "/components/datatable_grouping"
       },
       {
-        "label": "dataTable.filterList",
-        "url": "/components/datatable_filterList"
+        "label": "dataTable.filter",
+        "url": "/components/datatable_filter"
       },
       {
         "label": "dataTable.pagination",

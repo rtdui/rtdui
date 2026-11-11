@@ -1,17 +1,17 @@
-import React from "react";
+import { useState } from "react";
 import { Swap } from "@rtdui/core";
 
 export default function Demo() {
   // 作为Swap的受控属性
-  const [swapChecked, setSwapChecked] = React.useState(false);
+  const [swapChecked, setSwapChecked] = useState(false);
 
-  const [output, setOutput] = React.useState("");
+  const [output, setOutput] = useState("");
 
   const handleSwapChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSwapChecked(e.currentTarget.checked);
   };
 
-  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const jsonObj = Object.fromEntries(formData.entries());

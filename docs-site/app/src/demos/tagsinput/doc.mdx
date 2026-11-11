@@ -12,31 +12,35 @@ handle:
 import Demo from "../../components/Demo";
 import TagsInputBasicDemo from "./TagsInputBasicDemo";
 import TagsInputSuggestionsDemo from "./TagsInputSuggestionsDemo";
-import TagsInputRenderOptionDemo from "./TagsInputRenderOptionDemo";
+import TagsInputInFormDemo from "./TagsInputInFormDemo";
 
 # 基本
 
-`TagsInput`组件基于`ChipsInput`(基于`InputBase`)和`Combobox`构建, 功能上就像是`AutoComponent`和`MultiSelect`的混合体, 既能提供下列建议列表和自由输入, 也渲染为一个个的Chip.
+`TagsInput`组件基于`ChipsInput`(其又基于`InputBase`)和`Popover`构建, 功能上就像是多选但又允许自由输入, 最终都以分段呈现.
 
-`TagsInput`组件继承了`InputBase`和`Combobox`的功能, 本文档没有包含所有用例, 详细请查看`Input`和`Combobox`文档
+`TagsInput`组件继承了`ChipsInput`的功能和属性, 本文档没有包含所有用例, 详细请查看`ChipsInput`和`InputBase`文档
 
 # 使用
 
+当没有指定`data`属性时, 它与`ChipsInput`几乎没有什么差别.
+
 <Demo data={{ Component: TagsInputBasicDemo }} />
+
+## 分片字符
+
+参考`ChipsInput`
 
 ## 受控与非受控模式
 
-`TagsInput`的 `value`属性为受控属性, `defaultValue`属性为非受控属性. `onChange`是回调属性.
-
-> 注意: `value`属性必须是字符串数组, 其它类型不受支持. `onChange`函数的参数也是字符串数组.
+参考`ChipsInput`
 
 ## 下拉建议列表
 
-和`AutoComplete`组件一样, 使用`TagsInput`的`data`属性可以实现带下拉建议列表, 同时可以自由输入.
+和`AutoComplete`组件类似, `TagsInput`的`data`属性可以实现带下拉建议列表, 同时可以自由输入.
 
 <Demo data={{ Component: TagsInputSuggestionsDemo }} />
 
-## Data 格式
+### Data 格式
 
 `TagsInput`的`data`属性与`AutoComplete`的`data`属性相同, 支持下列格式:
 
@@ -67,84 +71,6 @@ function Demo() {
 }
 ```
 
-## 分片字符
+## 在 form 中使用 TagsInput
 
-默认的, `TagsInput`使用逗号(`,`)作为分片字符, 可以通过`splitChars`属性修改.
-
-> 注意: `splitChars`属性中的字符将不可作为最终的输入值, 因此需谨慎选择.
-
-`splitChars`同时支持输入和粘贴操作, 输入时作为分片确认键, 粘贴时会根据`splitChars`属性进行分片.
-
-> tips: 输入时键盘的Enter键也可作为分片确认键.
-
-```tsx
-import { TagsInput } from "@rtdui/core";
-
-function Demo() {
-  return (
-    <TagsInput
-      label="Press Enter to submit a tag"
-      placeholder="Enter tag"
-      splitChars={[",", ";"]}
-    />
-  );
-}
-```
-
-## renderOption
-
-`renderOption`回调属性允许你自定义option的渲染. 它会被传递一个对象, 包含解析后的option对象. 这个函数必须返回一个React node.
-
-<Demo data={{ Component: TagsInputRenderOptionDemo }} />
-
-## 用在`Popover`内
-
-嵌套`Popover`要求子`Popover`必须禁用`withPortal`属性. 如果`Portal`没有被禁用, 点击子`Popover`外部会关闭嵌套的所有`Popover`
-
-所有基于`Combobox`的组件(间接基于`Popover`), 如`AutoComplete`,`Select`,`MultiSelect`, `TagsInput`内部都使用了`Popover`, 以及直接基于`Popover`构建的组件, 如`Tooltip`组件, 这些组件用在`Popover`组件内, 必须设置它们的`withPortal`属性为`false`
-
-```tsx
-import { Button, Popover, Select } from "@rtdui/core";
-
-function Demo() {
-  return (
-    <Popover width={300} position="bottom" withArrow shadow="md">
-      <Popover.Target>
-        <Button>Toggle popover</Button>
-      </Popover.Target>
-      <Popover.Dropdown>
-        <AutoComplete
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="DatePickerInput within Popover"
-          placeholder="DatePickerInput within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <Select
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <MultiSelect
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <TagsInput
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <Tooltip
-          withinPortal={false} // 直接基于Popover的通过withinPortal禁用
-          tip="click me"
-        >
-          <button></button>
-        </Tooltip>
-      </Popover.Dropdown>
-    </Popover>
-  );
-}
-```
+<Demo data={{ Component: TagsInputInFormDemo }} />

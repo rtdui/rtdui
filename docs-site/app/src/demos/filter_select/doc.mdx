@@ -1,0 +1,30 @@
+---
+meta:
+  - title: Filter Component
+  - description: Filter document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/Filter.tsx"
+  componentName: "Filter"
+---
+
+import Demo from "../../components/Demo";
+import FilterBasicDemo from "./FilterBasicDemo";
+import FilterMultipleDemo from "./FilterMultipleDemo";
+import FilterControlledDemo from "./FilterControlledDemo";
+
+# 介绍
+
+`Filter`从功能上来说和`RadioGroup`是同一类组件. 但无论从视觉效果上还是易用性上都推荐使用`Filter`替代`RadioGroup`
+
+## 使用
+
+<Demo data={{ Component: FilterBasicDemo }} />
+
+## 受控模式
+
+<Demo data={{ Component: FilterControlledDemo }} />
+## 多选
+
+<Demo data={{ Component: FilterMultipleDemo }} />

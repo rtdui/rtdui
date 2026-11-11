@@ -1,8 +1,8 @@
-import React from "react";
+import { useState } from "react";
 import { Button, Transition } from "@rtdui/core";
 
 export default function Demo() {
-  const [state, setState] = React.useState(false);
+  const [state, setState] = useState(false);
   return (
     <div className="flex flex-col items-center">
       <Button

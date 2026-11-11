@@ -1,0 +1,23 @@
+---
+meta:
+  - title: DataTable Component
+  - description: DataTable document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/dataTable/DataTable.tsx"
+  componentName: "DataTable"
+---
+
+import Demo from "../../components/Demo";
+import DataTableColumnPinDemo from "./DataTableColumnPinDemo";
+
+# 冻结列(固钉)
+
+列可以固定在左侧或右侧. 固定后的列不会随滚动而滚动.
+
+冻结列功能默认是启用的, 这使得用户可以通过列头上固钉图标按钮使列固定在左侧或解除固定.
+
+如果开发者想要列初始被固定在左侧或右侧, 可以通过列定义中的`meta`中的`pinToLeft`或`pinToRight`设为`true`
+
+<Demo data={{ Component: DataTableColumnPinDemo }} />

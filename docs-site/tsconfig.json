@@ -5,32 +5,10 @@
     "**/.client/**/*",
     ".react-router/types/**/*"
   ],
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "types": ["vite/client"],
-    "target": "ES2025",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
-
-    "esModuleInterop": true,
-    "verbatimModuleSyntax": true, // 要求导入类型必须有type关键字
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "strict": true,
-
-    "isolatedModules": true,
-    "allowJs": true,
-    "forceConsistentCasingInFileNames": true,
-
-    "rootDirs": [".", "./.react-router/types"], // 一组源目录创建了一个"virtual"目录
-    "paths": {
-      "~/*": ["./app/*"],
-      "@rtdui/*": ["../packages/*/src"]
-    },
-
-    // Remix takes care of building everything in `remix build`.
-    "noEmit": true
+    "types": ["node", "bun", "vite/client"],
+    "rootDirs": [".", "./.react-router/types"]
   },
   "references": [
     { "path": "../packages/shiki-highlight" },

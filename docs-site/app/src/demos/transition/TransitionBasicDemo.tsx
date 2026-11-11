@@ -1,4 +1,4 @@
-import React from "react";
+import { useReducer } from "react";
 import { Button, Transition } from "@rtdui/core";
 
 const transitions = {
@@ -52,7 +52,7 @@ function reducer(state: typeof initial, action: Record<string, any>) {
 }
 
 export default function Demo() {
-  const [state, dispatch] = React.useReducer(reducer, initial);
+  const [state, dispatch] = useReducer(reducer, initial);
   return (
     <div className="flex flex-wrap gap-4 items-center">
       {Object.entries(transitions).map((d) => {

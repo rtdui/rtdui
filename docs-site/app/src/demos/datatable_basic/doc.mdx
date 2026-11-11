@@ -20,11 +20,37 @@ import DataTableBasicDemo from "./DataTableBasicDemo";
 
 默认情况下, `number`类型的列被分组时会自动计算各组的汇总值, 但默认不渲染, 如果想要显示分组列的组汇总值必须在列定义中通过`aggregatedCell`属性设置渲染组件.
 
-DataTable 组件只有两个必须的属性: `data`, `columns`
+`DataTable`组件只有两个必须的属性: `data`, `columns`
+
+## 状态管理
+
+`DataTable`不再使用React传统的`state + on*Change`方式, 替代的使用`Atom`方式, 使用`Atom`共分三步:
+
+1. 创建Atom
+2. 订阅Atom并获取状态值. 无论何时这个Atom被改变, 当前组件都会重新渲染, 在重渲染时会获取到最新的状态值
+3. 将创建的Atom赋值给`DataTable`的`atoms`属性中的对应分片
+
+```tsx
+import { DataTable, useCreateAtom, useSelector } from "@rtdui/datatable";
+
+// 1. 创建一个Atom
+const rowSelectionAtom = useCreateAtom<RowSelectionState>({});
+// 2. 订阅Atom并获取状态值. 无论何时这个Atom被改变, 当前组件都会重新渲染, 在重渲染时会获取到最新的状态值
+const rowSelection = useSelector(rowSelectionAtom);
+
+<DataTable
+  data={data}
+  columns={columns}
+  atoms={{ rowSelection: rowSelectionAtom }} // 将创建的Atom赋值给`DataTable`的`atoms`属性中的对应分片.
+/>;
+
+// 在组件中的任意位置使用`rowSelection`状态
+<output>当前的选择: {JSON.stringify(rowSelection, undefined, 2)}</output>;
+```
 
 ## 基本功能
 
-DataTable 基本功能默认启用: 固定表头行, 多列排序, 显示边框, 隐藏/显示列, 列宽调整(用户可以拖拉列头调整列宽), 列序调整(用户可以拖放调整列顺序)
+`DataTable` 基本功能默认启用: 固定表头行, 多列排序, 显示边框, 隐藏/显示列, 列宽调整(用户可以拖拉列头调整列宽), 列序调整(用户可以拖放调整列顺序), 固定列.
 
 所有的功能都可以通过`enable*`属性开启或关闭. 比如关闭列序调整: `<DataTable enableColumnReorder={false} />`
 
@@ -32,9 +58,11 @@ DataTable 基本功能默认启用: 固定表头行, 多列排序, 显示边框,
 
 > tips: 下面的例子可以尝试一下:
 
-- 点击列头会进行排序;
-- 鼠标移动到列边界处会显示调整列宽指示器,按住指示器可以调整列的宽度;
-- 拖动列头可以调整列的顺序;
+- 点击列头上的排序图标进行排序;
+- 点击列头上的固钉图标固定列;
+- 鼠标移动到列头边界处会显示调整列宽指示器,按住指示器可以调整列的宽度;
+- 拖动列头可以调整列的顺序
+  > 为了不影响像行全选等功能, 启动拖拉需要200ms的延时.
 - 点击工具栏的眼睛图标可以选择显示或隐藏指定列.
 
 <Demo data={{ Component: DataTableBasicDemo }} />

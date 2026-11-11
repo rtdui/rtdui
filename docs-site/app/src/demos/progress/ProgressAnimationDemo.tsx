@@ -1,4 +1,3 @@
-import React from "react";
 import { Progress } from "@rtdui/core";
 
 export default function Demo() {

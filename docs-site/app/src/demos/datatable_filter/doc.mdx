@@ -1,0 +1,61 @@
+---
+meta:
+  - title: DataTable Component
+  - description: DataTable document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/dataTable/DataTable.tsx"
+  componentName: "DataTable"
+---
+
+import Demo from "../../components/Demo";
+import DataTableFilterListDemo from "./DataTableFilterListDemo";
+import DataTableFilterEditorDemo from "./DataTableFilterEditorDemo";
+
+# 列过滤
+
+`DataTable`的`enableColumnFilters`为`true`(默认为false)时, 支持两种列过滤模式: 过滤列表和过滤编辑器
+
+- 过滤列表类似于Excel中的过滤功能, DataTable 会自动根据数据源中该列的唯一值生成过滤列表.
+- 过滤编辑器允许用户输入过滤值
+
+## 过滤列表
+
+要想启用列的过滤列表功能:
+
+1. `DataTable`的`enableColumnFilters`为`true`(默认为false)
+2. 在列定义中:
+   1. `meta`元属性中启用`showFilterList`,
+   2. `filterFn`应使用`arrNot`
+
+```ts
+const columns = [
+  //...,
+  {
+    // ...
+    accessorKey: "fullName",
+    meta: {
+      showFilterList: true,
+    }
+    filterFn: "arrNot",
+  },
+]
+```
+
+下面的例子为`姓名`列和`性别`列启用了过滤列表功能:
+
+> 留意排序图标旁边的过滤图标按钮
+
+<Demo data={{ Component: DataTableFilterListDemo }} />
+
+## 过滤编辑器
+
+要想启用过滤编辑器功能:
+
+1. `DataTable`的`enableColumnFilters`为`true`(默认为false)
+2. 在列定义中:
+   1. `meta`元属性中启用`showFilterEditor`,
+   2. `filterFn`应使用`includesString`或其它合适的过滤函数
+
+<Demo data={{ Component: DataTableFilterEditorDemo }} />

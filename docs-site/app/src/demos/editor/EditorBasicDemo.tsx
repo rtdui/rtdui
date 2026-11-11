@@ -1,10 +1,10 @@
+import { useRef } from "react";
 import { RichTextEditor } from "@rtdui/editor";
 import { Button } from "@rtdui/core";
-import React from "react";
 
 export default function Demo() {
-  const ref = React.useRef<any>(null!);
-  const refTarget = React.useRef<any>(null!);
+  const ref = useRef<any>(null!);
+  const refTarget = useRef<any>(null!);
 
   const handleBtnClick = () =>
     refTarget.current.setContent(ref.current.getJSON());

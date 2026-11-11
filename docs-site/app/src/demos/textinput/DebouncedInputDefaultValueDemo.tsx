@@ -1,8 +1,8 @@
-import React from "react";
+import { useState } from "react";
 import { DebouncedInput } from "@rtdui/core";
 
 export default function Demo() {
-  const [output, setOutput] = React.useState("");
+  const [output, setOutput] = useState("");
   return (
     <>
       <DebouncedInput

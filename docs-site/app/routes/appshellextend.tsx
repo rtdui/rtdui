@@ -163,7 +163,6 @@ export default function AppShellExtendDemo() {
             <TextInput
               variant="ghost"
               leftSection={<IconSearch />}
-              rightSectionWidth={72}
               rightSection={
                 <>
                   <Kbd size="sm">Ctrl</Kbd>

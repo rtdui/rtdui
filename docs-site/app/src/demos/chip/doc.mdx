@@ -13,8 +13,11 @@ import Demo from "../../components/Demo";
 import ChipSizeDemo from "./ChipSizeDemo";
 import ChipColorDemo from "./ChipColorDemo";
 import ChipActionDemo from "./ChipActionDemo";
+import ChipDisabledAndReadOnlyDemo from "./ChipDisabledAndReadOnlyDemo";
 
 # 使用
+
+`Chip`基于`Badge`, 额外添加了`onClick`和`onDelete`属性.
 
 ## 尺寸
 
@@ -30,3 +33,7 @@ import ChipActionDemo from "./ChipActionDemo";
 - 如果设置了`onDelete`属性则自动显示删除按钮并且响应删除按钮的点击事件
 
 <Demo data={{ Component: ChipActionDemo }} />
+
+### disabled 和 readOnly
+
+<Demo data={{ Component: ChipDisabledAndReadOnlyDemo }} />

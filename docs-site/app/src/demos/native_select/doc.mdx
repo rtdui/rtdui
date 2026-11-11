@@ -1,0 +1,114 @@
+---
+meta:
+  - title: NativeSelect Component
+  - description: NativeSelect document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/NativeSelect.tsx"
+  componentName: "NativeSelect"
+---
+
+import Demo from "../../components/Demo";
+import NativeSelectDataDemo from "./NativeSelectDataDemo";
+import NativeSelectChildrenDemo from "./NativeSelectChildrenDemo";
+import NativeSelectSizeDemo from "./NativeSelectSizeDemo";
+import NativeSelectColorDemo from "./NativeSelectColorDemo";
+import NativeSelectFieldsetDemo from "./NativeSelectFieldsetDemo";
+import NativeSelectMultipleComboboxDemo from "./NativeSelectMultipleComboboxDemo";
+import NativeSelectMultipleListboxDemo from "./NativeSelectMultipleListboxDemo";
+import NativeSelectOSStyleDemo from "./NativeSelectOSStyleDemo";
+
+# 使用
+
+在有些情况下, 尤其只针对移动端的应用(如小程序), 你可能倾向于使用原生的下拉选择. 这种场景下可以使用`NativeSelect`组件. 它使用原生的`<select>`且使用`<option>`元素作为下拉选项, 但提供了额外的功能.
+
+`NativeSelect`支持两种形式提供选项:
+
+- 通过`data`属性传递数组
+- 原生option作为children
+
+注意: 如果`children`被使用, 则`data`属性会被忽略
+
+## 选项1: `data`属性设置选项
+
+`NativeSelect`的`data`属性支持[`Select`组件相同的数据格式](/components/select)
+
+<Demo data={{ Component: NativeSelectDataDemo }} />
+
+## 选项2: 原生option作为children
+
+这种方式最接近原生`select`的使用方式:
+
+```tsx
+import { NativeSelect } from "@rtdui/core";
+
+function Demo() {
+  return (
+    <NativeSelect label="With children options">
+      <optgroup label="Frontend libraries">
+        <option value="react">React</option>
+        <option value="angular">Angular</option>
+        <option value="vue" disabled>
+          Vue
+        </option>
+      </optgroup>
+      <optgroup label="Backend libraries">
+        <option value="express">Express</option>
+        <option value="koa">Koa</option>
+        <option value="django">Django</option>
+      </optgroup>
+    </NativeSelect>
+  );
+}
+```
+
+<Demo data={{ Component: NativeSelectChildrenDemo }} />
+
+## 语义化尺寸
+
+<Demo data={{ Component: NativeSelectSizeDemo }} />
+
+## 语义化颜色
+
+<Demo data={{ Component: NativeSelectColorDemo }} />
+
+## fieldset 和 labels
+
+<Demo data={{ Component: NativeSelectFieldsetDemo }} />
+
+## 使用OS原生样式
+
+`NativeSelect`组件对于支持`appearance: base-select`CSS的浏览器默认为`<select>`元素应用`appearance: base-select`CSS样式以便自定义外观：
+
+> 注意：一旦应用了 `appearance: base-select` 样式, 会产生以下几个副作用：
+>
+> 1. 可定制下拉框容器和option的样式
+> 2. 对于选中项左侧自动附加"✓"符(Unicode图标字符)
+> 3. 键盘上/下方向键按住不放会导致整个页面滚动(滚动逃逸)。
+> 4. 焦点的 `<option>` 不会再自动作为 `<select>` 选择值。必须手动点击或取得焦点时按Space或Enter键。
+
+如果不想应用`appearance: base-select`CSS样式可以将`NativeSelect`组件的样式覆盖为`appearance: none`：
+
+```tsx
+<NativeSelect className="appearance-none">
+// 或者
+<NativeSelect style={{ appearance: "none"}}>
+```
+
+<Demo data={{ Component: NativeSelectOSStyleDemo }} />
+
+## 原生多选
+
+`<select>`元素的`multiple`原生属性控制是否可以多选,`NativeSelect`组件额外提供了`multipleMode`属性控制多选的呈现模式:
+
+- "combobox" 模式, 与单选一样呈现下拉式的可多选列表, 但它的局限性是无法呈现已选择的项, 只能呈现当前选择了多少项.
+- "listbox" 模式, 直接呈现列表框, 它的局限性是选项多了占用页面高度, 已选择项也并不直观.
+
+### combobox多选模式
+
+<Demo data={{ Component: NativeSelectMultipleComboboxDemo }} />
+
+### listbox多选模式
+
+<Demo data={{ Component: NativeSelectMultipleListboxDemo }} />

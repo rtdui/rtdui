@@ -1,4 +1,3 @@
-import React from "react";
 import { Transition } from "@rtdui/core";
 
 export default function Demo() {

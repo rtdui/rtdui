@@ -13,18 +13,20 @@ export default function Demo() {
   });
   return (
     <div className="flex">
-      <TagsInput
-        inputWrapperOrder={["label", "input", "description"]}
-        label="tags input"
-        description="输入值然后按回车键或逗号键试试"
-        placeholder="请输入"
-        className="flex-1"
-        clearable={state.clearable}
-        allowDuplicates={state.allowDuplicates}
-        maxTags={state.maxTags}
-        disabled={state.disabled}
-        readOnly={state.readOnly}
-      />
+      <div className="flex-1">
+        <TagsInput
+          inputWrapperOrder={["label", "input", "description"]}
+          label="tags input"
+          description="输入值然后按回车键或逗号键试试"
+          placeholder="请输入"
+          className="flex-1"
+          clearable={state.clearable}
+          allowDuplicates={state.allowDuplicates}
+          maxTags={state.maxTags}
+          disabled={state.disabled}
+          readOnly={state.readOnly}
+        />
+      </div>
       <Divider direction="horizontal" />
       <div className="flex flex-col gap-6 p-4 bg-base-100 w-56">
         <Switch

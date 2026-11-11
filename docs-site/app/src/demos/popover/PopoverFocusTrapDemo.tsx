@@ -1,11 +1,14 @@
-import React from "react";
 import { Popover, Button, TextInput } from "@rtdui/core";
 
 export default function Demo() {
   return (
-    <Popover trapFocus dropdownColor="base2">
+    <Popover trapFocus dropdownBgColor="base2">
       <Popover.Target>
-        <Button>popover</Button>
+        {(ref, events) => (
+          <Button ref={ref} {...events}>
+            popover
+          </Button>
+        )}
       </Popover.Target>
       <Popover.Dropdown>
         <form className="flex flex-col gap-0 w-64 p-5">

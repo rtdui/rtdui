@@ -19,44 +19,24 @@ import DataTableShowBorderDemo from "./DataTableShowBorderDemo";
 
 <Demo data={{ Component: DataTableShowBorderDemo }} />
 
-## 绘制表格边框的注意事项
+## 边框的绘制
 
-表格和单元格边框绘制相同粗细边框的主流方式:
+绘制表格边框的最佳方式, 该方式兼容sticky header, sticky column:
 
-方式一:
+```css
+table {
+  border-collapse: separate; /*单元格独立边框*/
+  border-spacing: 0; /*单元格边框距离*/
 
-1. 设置table的border-collapse: separate, border-spacing: 0;
-2. 为table的border-left和border-top设置边框
-3. 为th,td的border-bottom和border-right设置边框
+  /*除最后一行外绘制单元格下边框*/
+  thead tr :is(td, th),
+  tbody tr:not(:last-child) :is(td, th) {
+    border-bottom: 1px solid red;
+  }
 
-该方式存在的问题:
-
-1. 由于table有边框, 滚动时table的边框会被滚走, 因此会发生布局抖动问题.
-   即便在left和top中加上了table边框的宽度, 还是无法解决table的边框会被滚走的问题
-2. 反方向设置时, sticky的单元格由于没有右边框, 因此水平滚动时sticky的单元格的右边框会消失.
-
-方式二:
-
-1. 设置table的border-collapse: collapse, border-spacing: 0;
-2. 为table的border设置为无
-3. 为th,td的border设置边框
-
-该方式存在的问题:
-
-1. sticky的单元格的边框会被滚走, 因此sticky的单元格的边框会消失且原边框处有漏空问题.
-
-方式三:
-
-1. 设置table的border-collapse: collapse, border-spacing: 0;
-2. 为table的border设置为无
-3. 为th,td的border设置轮廓框(outline)
-
-该方式存在的问题:
-
-1. 无法独立设置上下左右轮廓的样式
-2. 外框粗细不一
-3. 但当有其它情况需要用outline时就没有办法了(比如,当单元格有错误时显示额外错误框)
-
-最佳方式:
-
-在单元格的上层用一个铺满的伪元素或独立元素来模拟边框.
+  /*除最后一列外绘制单元格右边框*/
+  :is(td, th):not(:last-child) {
+    border-right: 1px solid red;
+  }
+}
+```

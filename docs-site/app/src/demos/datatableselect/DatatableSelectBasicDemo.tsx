@@ -1,9 +1,13 @@
-import React from "react";
-import { DataTableSelect, type ColumnDef } from "@rtdui/datatable";
+import {
+  DataTableSelect,
+  type ColumnDef,
+  type MyFeatures,
+} from "@rtdui/datatable";
 import { IconAt } from "@tabler/icons-react";
 import { makePersonData, type Person } from "../../demoData/makeData";
+import { useEffect, useState } from "react";
 
-const dataTableColumns: ColumnDef<Person>[] = [
+const dataTableColumns: ColumnDef<MyFeatures, Person>[] = [
   {
     id: "fullName",
     header: "姓名",
@@ -19,8 +23,8 @@ const dataTableColumns: ColumnDef<Person>[] = [
 const getRowId = (row: any) => row.id;
 
 export default function Demo() {
-  const [data, setData] = React.useState<Person[]>([]);
-  React.useEffect(() => {
+  const [data, setData] = useState<Person[]>([]);
+  useEffect(() => {
     setData(makePersonData(20, 3));
   }, []);
 

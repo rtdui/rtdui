@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { Button, RangeSlider } from "@rtdui/core";
 
 const marks = [
@@ -9,7 +9,7 @@ const marks = [
 
 const outline = "outline! outline-2! outline-offset-1! outline-red-500!";
 export default function Demo() {
-  const [slots, setSlots] = React.useState({});
+  const [slots, setSlots] = useState({});
   return (
     <div className="flex flex-col gap-12 py-4">
       <div className="flex flex-wrap gap-4 bg-base-100 rounded-box p-4">

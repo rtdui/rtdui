@@ -53,7 +53,6 @@ export default function Index() {
                   <kbd className="kbd kbd-sm opacity-50 ml-0.5">k</kbd>
                 </>
               }
-              rightSectionWidth={74}
               onMouseDown={(e) => {
                 spotlight.open();
                 e.preventDefault();
@@ -73,21 +72,28 @@ export default function Index() {
             {/* 语言切换 */}
             <Popover opened={langOpen} onChange={setLangOpen}>
               <Popover.Target>
-                <Button
-                  ghost
-                  shape="square"
-                  className="gap-0.5"
-                  onClick={() => setLangOpen(true)}
-                >
-                  <IconTranslate
-                    viewBox="0 0 512 512"
-                    fill="currentColor"
-                    stroke="1"
-                    width={20}
-                    height={20}
-                  />
-                  <IconChevronDown size={14} stroke={2.5} color="gray" />
-                </Button>
+                {(ref, events) => (
+                  <Button
+                    ref={ref}
+                    ghost
+                    shape="square"
+                    className="gap-0.5"
+                    {...events}
+                    onClick={(ev) => {
+                      setLangOpen(true);
+                      events.onClick?.(ev);
+                    }}
+                  >
+                    <IconTranslate
+                      viewBox="0 0 512 512"
+                      fill="currentColor"
+                      stroke="1"
+                      width={20}
+                      height={20}
+                    />
+                    <IconChevronDown size={14} stroke={2.5} color="gray" />
+                  </Button>
+                )}
               </Popover.Target>
               <Popover.Dropdown>
                 <ul className="menu menu-sm gap-1">

@@ -1,14 +1,12 @@
 import { Divider, FloatingSelect, Input, Slider, Switch } from "@rtdui/core";
 import { useState } from "react";
 
-const variant = ["outline", "default", "ghost"];
-const radius = ["xs", "sm", "md", "lg", "xl", "circle"];
+const variant = ["default", "ghost"];
 const size = ["xs", "sm", "md", "lg", "xl"];
 export default function Demo() {
   const [state, setState] = useState({
-    variant: "outline",
+    variant: "default",
     size: "sm",
-    radius: "md",
     disabled: false,
     pointer: false,
   });
@@ -19,7 +17,6 @@ export default function Demo() {
         placeholder="input"
         variant={state.variant as any}
         size={state.size as any}
-        radius={state.radius}
         pointer={state.pointer}
         disabled={state.disabled}
       />
@@ -40,17 +37,6 @@ export default function Demo() {
           value={size.indexOf(state.size) + 1}
           onChange={(val) =>
             setState((prev) => ({ ...prev, size: size[val - 1] }))
-          }
-        />
-        Radius:
-        <Slider
-          min={1}
-          max={6}
-          label={(val) => radius[val - 1]}
-          labelAlwaysOn
-          value={radius.indexOf(state.radius) + 1}
-          onChange={(val) =>
-            setState((prev) => ({ ...prev, radius: radius[val - 1] }))
           }
         />
         <Switch

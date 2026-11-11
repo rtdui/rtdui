@@ -1,30 +1,23 @@
-import React from "react";
-import { JoinGroup, Button, TextInput, Select, Indicator } from "@rtdui/core";
+import { JoinGroup, Button, TextInput } from "@rtdui/core";
+import { IconSend } from "@tabler/icons-react";
+import clsx from "clsx";
 
 export default function Demo() {
   return (
     <JoinGroup>
-      <TextInput
-        slots={{
-          input:
-            "join-item focus:outline-offset-[-1px] focus:outline-1 focus:outline-info",
-        }}
-      />
-      <TextInput
-        slots={{
-          input:
-            "join-item focus:outline-offset-[-1px] focus:outline-1 focus:outline-info [&]:w-56",
-        }}
-      />
-      <Indicator badgeText="new">
-        <Button
-          size="sm"
-          outline
-          className="join-item [--tw-border-opacity:.2] border-base-content bg-base-100"
-        >
-          search
-        </Button>
-      </Indicator>
+      {(cssClass) => (
+        <>
+          <TextInput
+            size="sm"
+            slots={{
+              input: clsx(cssClass),
+            }}
+          />
+          <Button size="sm" shape="square" className={clsx(cssClass)}>
+            <IconSend size={18} />
+          </Button>
+        </>
+      )}
     </JoinGroup>
   );
 }

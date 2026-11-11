@@ -19,46 +19,19 @@ import AutoCompleteInFormDemo from "./AutoCompleteInFormDemo";
 
 # 基本
 
-`AutoComplete`组件由`TextInput`和`Combobox`构建.
+`AutoComplete`组件由`TextInput`和`Popover`构建. 选择的项以分片呈现.
+
+## 功能
+
+1. 在 `AutoComplete`获得焦点后, 可以按键盘的上/下箭头键手动显示下拉列表
+2. 在 `AutoComplete`开始输入时, 会自动显示下拉列表, 列表项会随用户输入自动过滤列表项.
+3. 在 `AutoComplete`在输入时, 可通过键盘的上/下方向键或鼠标移动导航列表项, 鼠标点击或键盘回车键均可选定列表项, 与此同时焦点保持在输入框中。
+4. 键盘上/下箭头键导航列表项时, 当超过边界会自动循环。
+5. 禁用的列表项会自动跳过导航。
 
 ## Data 格式
 
-`data`属性支持下列格式:
-
-字符串数组:
-
-```tsx
-import { AutoComplete } from "@rtdui/core";
-
-function Demo() {
-  return <AutoComplete data={["React", "Angular"]} />;
-}
-```
-
-分组对象数组, 分组对象包含group, items键, items的值为字符串数组:
-
-```tsx
-import { AutoComplete } from "@rtdui/core";
-
-function Demo() {
-  return (
-    <AutoComplete
-      data={[
-        { group: "Frontend", items: ["React", "Angular"] },
-        { group: "Backend", items: ["Express", "Django"] },
-      ]}
-    />
-  );
-}
-```
-
-# 使用
-
-AutoComplete 支持键盘导航:
-
-- 在 AutoComplete 得到焦点时, 下拉列表会立即显示(可以按键盘的上/下箭头键滚动下拉列表), 一旦用户输入会随着输入自动过滤列表项.
-
-- 当下拉列表的某一项被键盘导航激活时, 按下键盘的回车键(`Enter`)则会自动将其作为输入值
+`data`属性虽然支持[`Select`组件相同的数据格式](/components/select), 但对象形式只有`label`字段起作用.
 
 ## 基本例子
 
@@ -85,55 +58,3 @@ AutoComplete 支持键盘导航:
 AutoComplete 可以作为`<from>`表单控件使用, 使用方式与`input`元素一样:
 
 <Demo data={{ Component: AutoCompleteInFormDemo }} />
-
-## 用在`Popover`内
-
-嵌套`Popover`要求子`Popover`必须禁用`withPortal`属性. 如果`Portal`没有被禁用, 点击子`Popover`外部会关闭嵌套的所有`Popover`
-
-所有基于`Combobox`的组件(间接基于`Popover`), 如`AutoComplete`,`Select`,`MultiSelect`, `TagsInput`内部都使用了`Popover`, 以及直接基于`Popover`构建的组件, 如`Tooltip`组件, 这些组件用在`Popover`组件内, 必须设置它们的`withPortal`属性为`false`
-
-```tsx
-import { Button, Popover, Select } from "@rtdui/core";
-
-function Demo() {
-  return (
-    <Popover width={300} position="bottom" withArrow shadow="md">
-      <Popover.Target>
-        <Button>Toggle popover</Button>
-      </Popover.Target>
-      <Popover.Dropdown>
-        <AutoComplete
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="DatePickerInput within Popover"
-          placeholder="DatePickerInput within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <Select
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <MultiSelect
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <TagsInput
-          comboboxProps={{ withinPortal: false }} // 基于Combobox的通过comboboxProps.withinPortal禁用
-          label="Select within Popover"
-          placeholder="Select within Popover"
-          data={["React", "Angular", "Svelte", "Vue"]}
-        />
-        <Tooltip
-          withinPortal={false} // 直接基于Popover的通过withinPortal禁用
-          tip="click me"
-        >
-          <button></button>
-        </Tooltip>
-      </Popover.Dropdown>
-    </Popover>
-  );
-}
-```

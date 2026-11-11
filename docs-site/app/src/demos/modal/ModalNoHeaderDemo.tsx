@@ -1,15 +1,16 @@
 import { Button, Modal } from "@rtdui/core";
-import { useDisclosure } from "@rtdui/hooks";
+import { useRef } from "react";
 
 export default function Demo() {
-  const [opened, { open, close }] = useDisclosure(false);
+  const ref = useRef<HTMLDialogElement>(null);
+
   return (
     <>
-      <Modal opened={opened} onClose={close} withCloseButton={false}>
+      <Modal ref={ref} withCloseButton={false} closeByOutsideClick closeByEsc>
         Modal without header, press escape or click on overlay to close
       </Modal>
 
-      <Button color="primary" onClick={open}>
+      <Button color="primary" onClick={() => ref.current?.showModal()}>
         Open modal
       </Button>
     </>

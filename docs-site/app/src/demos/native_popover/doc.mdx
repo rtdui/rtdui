@@ -1,0 +1,101 @@
+---
+meta:
+  - title: NativePopover Component
+  - description: NativePopover document, demo and API
+headers:
+  Cache-Control: no-cache
+handle:
+  source: "app/src/components/core/NativePopover.tsx"
+  componentName: "NativePopover"
+---
+
+import Demo from "../../components/Demo";
+import PopoverBasicDemo from "./PopoverBasicDemo";
+import PopoverInitShowDemo from "./PopoverInitShowDemo";
+import PopoverHoverDemo from "./PopoverHoverDemo";
+import PopoverDisabledDemo from "./PopoverDisabledDemo";
+import PopoverCommandDemo from "./PopoverCommandDemo";
+import PopoverAnyTargetDemo from "./PopoverAnyTargetDemo";
+
+# 使用
+
+`NativePopover`组件基于HTML Popover API实现. 它封装了定位锚点和popover元素.
+
+- `NativePopover.Target`组件是不仅作为popover的定位锚点, 同时也是一个触发器按钮.
+
+  > `NativePopover.Target`虽然是多态组件, 但建议为 `<button>` 或其包装组件, 这会有两个好处:
+  >
+  > 1. 可以使用 `<button>` 的 `popoverTarget` 属性将按钮转变为popover控制器, 而 `popoverTarget` 特性仅支持 `<buton>` 或 `<input type="button">` 以及它俩的直接包装组件(如: `Button`), 赋予了点击默认行为: 会自动创建隐式锚关系, 因此对于不支持最新`position-*`的浏览器也能正确定位到锚点. 其它方式触发都不会建立隐式锚关系(需要最新CSS的`position-*`), 这确保对于不支持最新CSS的`position-*`的浏览器也能正确定位到锚点.
+  > 2. 还可以使用`<button>`的 `commandFor + command` 属性和 `interestFor` 属性控制popover, 但这些属性较新, 需要注意浏览器的兼容性
+
+- `NativePopover.Dropdown`组件也是一个多态组件, 它指定了`popover`属性, HTML Popover API 会将`popover`属性的元素呈现在"top layer"(顶层)中，这意味着也无需`Portal`, 无需进行z-index管理, 也不受父元素position或overflow限制, 也不会出现溢出问题。配合CSS的`position-*`, 可以实现自动调整位置等功能.
+
+> HTML Popover API 需要 Chrome 114+, Safari 17+, Safari on iOS 18.3+
+> CSS`position-*` 需要 Chrome 144+, Safari 26+, Firefox 148+
+> `<button>`的 `commandFor + command` 属性需要Chrome 135+, Safari 26.2+, Safari on iOS 26.2+
+> `<button>`的 `interestFor` 属性需要Chrome 142+, Firefox 和 Safari 暂不支持
+
+## 基本
+
+`NativePopover`组件或`NativePopover.Dropdown`的`popover`属性与[HTML的popover全局特性相同](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover#value)
+
+如果同时指定则`NativePopover.Dropdown`中的`popover`属性优先.
+
+<Demo data={{ Component: PopoverBasicDemo }} />
+
+## 初始时显示
+
+<Demo data={{ Component: PopoverInitShowDemo }} />
+
+## 鼠标覆盖时(hover)打开
+
+<Demo data={{ Component: PopoverHoverDemo }} />
+
+## 禁用
+
+`NativePopover.Target`内的按钮组件的`disabled`属性控制着是否禁用内部的触发机制.
+
+> 提示: 仍然可以通过外部触发机制触发. [查看外部触发节](#外部触发)
+
+<Demo data={{ Component: PopoverDisabledDemo }} />
+
+## target为任意元素
+
+`NativePopover.Target`包裹的元素可以时任意元素.
+
+> 注意: 非按钮元素作为Target需要考虑浏览器对于CSS`position-*`的兼容性
+
+<Demo data={{ Component: PopoverAnyTargetDemo }} />
+
+## 外部触发
+
+- 通过`NativePopover.Target`的`ref`调用`click()`方法, 这是最React的方式(推荐):
+
+  ```tsx
+  const ref = useRef<HTMLButtonElement>(null);
+
+  <NativePopover>
+    <NativePopover.Target ref={ref}>...</NativePopover.Target>
+    <NativePopover.Dropdown>...</NativePopover.Dropdown>
+  </NativePopover>;
+
+  ref.current?.click();
+  ```
+
+- 通过DOM找到Target包装的元素, 调用该元素的click()方法
+  此方法需要为`NativePopover.Target`设置id属性.
+  此方法适用于非React环境下, 在React环境下优选Ref方式.
+
+  ```tsx
+  <NativePopover>
+    <NativePopover.Target id="myPopoverAnchorButton">...</NativePopover.Target>
+    <NativePopover.Dropdown>...</NativePopover.Dropdown>
+  </NativePopover>;
+
+  const popoverElement = document.querySelector<HTMLElement>(
+    "#myPopoverAnchorButton",
+  );
+  popoverElement?.click();
+  ```
+
+  <Demo data={{ Component: PopoverCommandDemo }} />

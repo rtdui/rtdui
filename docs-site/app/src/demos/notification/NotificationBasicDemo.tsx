@@ -1,4 +1,3 @@
-import React from "react";
 import { Button } from "@rtdui/core";
 import { IconX, IconCheck } from "@tabler/icons-react";
 import { notifications } from "@rtdui/notifications";

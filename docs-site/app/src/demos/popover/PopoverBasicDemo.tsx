@@ -1,4 +1,3 @@
-import React from "react";
 import { Popover, Button } from "@rtdui/core";
 import { IconBell } from "@tabler/icons-react";
 
@@ -7,7 +6,11 @@ export default function Demo() {
     <div className="flex gap-8 items-center">
       <Popover>
         <Popover.Target>
-          <Button>popover</Button>
+          {(ref, events) => (
+            <Button ref={ref} {...events}>
+              popover
+            </Button>
+          )}
         </Popover.Target>
         <Popover.Dropdown>
           <div className="w-72 h-40 p-8">dropdown content</div>
@@ -16,9 +19,11 @@ export default function Demo() {
 
       <Popover>
         <Popover.Target>
-          <Button ghost shape="circle">
-            <IconBell />
-          </Button>
+          {(ref, events) => (
+            <Button ref={ref} ghost shape="circle" {...events}>
+              <IconBell />
+            </Button>
+          )}
         </Popover.Target>
         <Popover.Dropdown>
           <div className="w-72 h-40 p-8">dropdown content</div>

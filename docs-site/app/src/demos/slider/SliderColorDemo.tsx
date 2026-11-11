@@ -1,8 +1,8 @@
-import React from "react";
+import { useState } from "react";
 import { Slider, RangeSlider } from "@rtdui/core";
 
 export default function Demo() {
-  const [color, setColor] = React.useState("#0000ff");
+  const [color, setColor] = useState("#0000ff");
   return (
     <div className="flex flex-col gap-10 py-8">
       <input

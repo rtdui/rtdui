@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { Tree, Button, Switch, Tooltip } from "@rtdui/core";
 import { IconSettings, IconFolder, IconFile } from "@tabler/icons-react";
 
@@ -12,7 +12,7 @@ const MenuItemIcon = (props: any) => {
 };
 const MenuItemActions = (props: any) => {
   const { item } = props;
-  const [, setUpdate] = React.useState({});
+  const [, setUpdate] = useState({});
   return (
     <>
       <Tooltip tip="配置">

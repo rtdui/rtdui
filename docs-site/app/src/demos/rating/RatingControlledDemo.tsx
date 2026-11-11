@@ -1,8 +1,8 @@
-import React from "react";
+import { useState } from "react";
 import { Rating } from "@rtdui/core";
 
 export default function Demo() {
-  const [value, setValue] = React.useState(2);
+  const [value, setValue] = useState(2);
   return (
     <>
       <Rating half value={value} onChange={setValue} />
