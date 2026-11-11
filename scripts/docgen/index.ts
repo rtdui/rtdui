@@ -2,10 +2,7 @@ import path from "node:path";
 import fs from "fs-extra";
 import { generateDeclarations } from "./generate-declarations";
 
-const EXTRA_FILES_PATHS: string[] = [
-  // Input
-  // "packages/core/src/InlineStyles/InlineStyles.tsx",
-];
+const EXTRA_FILES_PATHS: string[] = [];
 
 const PATHS = ["packages/*/src/**/*.tsx", ...EXTRA_FILES_PATHS];
 

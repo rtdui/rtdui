@@ -1,4 +1,5 @@
 import path from "node:path";
+import reactCompiler from "@acusti/vite-plugin-react-compiler";
 import mdx from "@mdx-js/rollup";
 import remarkGfm from "remark-gfm";
 import remarkFrontmatter from "remark-frontmatter";
@@ -77,10 +78,8 @@ export async function createPackageConfig(
     input: [path.join(packagePath, "/src/index.ts")],
     // All bare module IDs (not starting with `.` or `/`, or `~` or `C:\`)
     external: /^[^./~](?!:[/\\])/,
-    transform: {
-      // reactCompiler: true, // 体验功能
-    },
     plugins: [
+      reactCompiler(),
       mdx({
         remarkPlugins: [
           [remarkToc as any, { heading: "toc|table[ -]of[ -]contents|目录?" }], // 指定特定的标题文本: toc或Table of contents或目录

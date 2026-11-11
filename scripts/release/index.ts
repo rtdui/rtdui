@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "fs-extra";
 import chalk from "chalk";
-import simpleGit from "simple-git";
+import { simpleGit } from "simple-git";
 import yargs from "yargs/yargs";
 import { hideBin } from "yargs/helpers";
 import { getNextVersion } from "version-next";

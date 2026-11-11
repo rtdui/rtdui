@@ -5,7 +5,7 @@ import fs from "fs-extra";
 import path from "node:path";
 import yargs from "yargs/yargs";
 import { hideBin } from "yargs/helpers";
-import simpleGit from "simple-git";
+import { simpleGit } from "simple-git";
 import chalk from "chalk";
 import type { PackageJson } from "type-fest";
 import { getNextVersion } from "version-next";

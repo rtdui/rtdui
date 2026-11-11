@@ -1,4 +1,4 @@
-import simpleGit from "simple-git";
+import { simpleGit } from "simple-git";
 import fs from "fs-extra";
 import path from "node:path";
 import chalk from "chalk";
