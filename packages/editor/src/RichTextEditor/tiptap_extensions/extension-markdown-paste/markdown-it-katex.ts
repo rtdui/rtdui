@@ -1,4 +1,4 @@
-import type MarkdownIt from "markdown-it";
+import { type MarkdownIt } from "markdown-it";
 
 function isWhitespace(char: string): boolean {
   return /^\s$/u.test(char);
@@ -189,7 +189,7 @@ function blockMath(
     found = true;
   }
 
-  for (next = start; !found; ) {
+  for (next = start; !found;) {
     next += 1;
 
     if (next >= end) {

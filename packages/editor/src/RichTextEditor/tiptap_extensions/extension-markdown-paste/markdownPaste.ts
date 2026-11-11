@@ -1,7 +1,7 @@
 import { Extension, elementFromString } from "@tiptap/core";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
-import MarkdownIt from "markdown-it";
 import { DOMParser as ProseMirrorDOMParser } from "@tiptap/pm/model";
+import MarkdownIt from "markdown-it";
 import markdownItKatex from "./markdown-it-katex";
 
 export const MarkdownPaste = Extension.create({
@@ -23,7 +23,7 @@ export const MarkdownPaste = Extension.create({
               highlight: (str, lang) => "", // 返回空字符串表示不需要进行语法处理. 在外部由CodeBlockLowlight扩展处理, 只需要使用默认的<pre><code class="language-xxx">包裹即可
               linkify: true, // 自动识别超链接
               breaks: true, // 启用软换行, 即行尾的回车即会创建<br/>. 标准的markdown规范需要在行尾两个空格加一个回车才会创建<br/>.
-            }).use(markdownItKatex);
+            }).use(markdownItKatex, undefined);
             const html = markdownit.render(
               event.clipboardData?.getData("text") || "",
             );
