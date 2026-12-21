@@ -49,9 +49,9 @@ export async function createPackageConfig(
   packagePath: string,
 ): Promise<RolldownOptions> {
   const baseOutputOptions: OutputOptions = {
-    preserveModules: true,
-    preserveModulesRoot: "src",
-    externalLiveBindings: false,
+    preserveModules: true, // 每个模块单独生成一个输出文件，而不是打包成一个文件。
+    preserveModulesRoot: "src", // 当preserveModules: true时，输出时会自动剥离 src/ 前缀。例如，src/utils/helper.js 会被输出为 dist/utils/helper.js，从而与源码结构完全一致。
+    externalLiveBindings: false, // 无需为外部导入(external imports)生成支持实时绑定(live bindings)的代码
     minify: false,
     sourcemap: false,
     // 支持React v19

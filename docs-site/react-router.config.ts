@@ -15,4 +15,8 @@ export default {
   */
   ssr: false, // 默认为true
   prerender: true,
+  future: {
+    unstable_enableNodeReadableStream: true,
+    unstable_optimizeDeps: true,
+  },
 } satisfies Config;
