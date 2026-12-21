@@ -129,6 +129,6 @@
   "overrides": {
     "react": "catalog:",
     "react-dom": "catalog:",
-    "typescript": "6.0.3"
+    "typescript": "catalog:"
   }
 }
