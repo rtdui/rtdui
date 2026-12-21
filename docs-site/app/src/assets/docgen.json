@@ -1031,6 +1031,21 @@
               "value": "\"gremlin\""
             },
             {
+              "value": "\"pinecone\""
+            },
+            {
+              "value": "\"chroma\""
+            },
+            {
+              "value": "\"qdrant\""
+            },
+            {
+              "value": "\"weaviate\""
+            },
+            {
+              "value": "\"milvus\""
+            },
+            {
               "value": "\"diagnostics\""
             }
           ]
@@ -1156,12 +1171,6 @@
     "displayName": "RtduiValueSelector",
     "props": {}
   },
-  "QueryBuilderStateProvider": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Context provider for the `{@link QueryBuilder}` state store.",
-    "displayName": "QueryBuilderStateProvider",
-    "props": {}
-  },
   "ActionProps": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
     "description": "Props passed to every action component (rendered as `<button>` by default).",
@@ -1284,7 +1293,7 @@
   },
   "RuleGroupBodyComponents": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Renders a `React.Fragment` containing an array of either (1) {@link Rule} and\n{@link RuleGroup}, or (2) {@link Rule}, {@link RuleGroup}, and {@link InlineCombinator}.",
+    "description": "Renders a `React.Fragment` containing an array of either (1) {@link Rule } and\n{@link RuleGroup}, or (2) {@link Rule }, {@link RuleGroup}, and {@link InlineCombinator }.",
     "displayName": "RuleGroupBodyComponents",
     "props": {}
   },
@@ -1296,13 +1305,13 @@
   },
   "RuleGroupProps": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "{@link RuleGroup} props.",
+    "description": "{@link RuleGroup } props.",
     "displayName": "RuleGroupProps",
     "props": {}
   },
   "RuleProps": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "{@link Rule} props.",
+    "description": "{@link Rule } props.",
     "displayName": "RuleProps",
     "props": {}
   },
@@ -1578,7 +1587,7 @@
   },
   "useQueryBuilderSchema": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "For given {@link QueryBuilderProps} and setup values from {@link useQueryBuilderSetup},\nprepares and returns all values required to render a query builder.",
+    "description": "For given {@link QueryBuilderProps} and setup values from {@link useQueryBuilderSetup },\nprepares and returns all values required to render a query builder.",
     "displayName": "useQueryBuilderSchema",
     "props": {}
   },
@@ -1766,7 +1775,7 @@
       },
       "format": {
         "defaultValue": null,
-        "description": "Generates a JSON string from the current query.\nGenerates a result based on the provided rule group processor.\nGenerates a {@link ParameterizedSQL} object from the current query.\nGenerates a {@link ParameterizedNamedSQL} object from the current query.\nGenerates a JsonLogic object from the current query.\nGenerates an ElasticSearch query object from the current query.\nGenerates a MongoDB query object from the current query.\nGenerates a Prisma ORM query object from the current query.\nGenerates a Drizzle ORM query object from the current query.\nGenerates a TanStack DB query object from the current query.\nGenerates a Sequelize ORM query object from the current query.\nGenerates a diagnostics result from the current query.\nGenerates a query string in the requested format.",
+        "description": "Generates a JSON string from the current query.\nGenerates a result based on the provided rule group processor.\nGenerates a {@link ParameterizedSQL} object from the current query.\nGenerates a {@link ParameterizedNamedSQL} object from the current query.\nGenerates a JsonLogic object from the current query.\nGenerates an ElasticSearch query object from the current query.\nGenerates a Pinecone metadata filter object from the current query.\nGenerates a Chroma <code>where</code> filter object from the current query.\nGenerates a Weaviate <code>where</code> filter object from the current query.\nGenerates a Milvus boolean filter expression from the current query.\nGenerates a Qdrant <code>Filter</code> object from the current query.\nGenerates a MongoDB query object from the current query.\nGenerates a Prisma ORM query object from the current query.\nGenerates a Drizzle ORM query object from the current query.\nGenerates a TanStack DB query object from the current query.\nGenerates a Sequelize ORM query object from the current query.\nGenerates a diagnostics result from the current query.\nGenerates a query string in the requested format.",
         "name": "format",
         "required": true,
         "type": {
@@ -1824,7 +1833,7 @@
         "name": "getFieldMap",
         "required": true,
         "type": {
-          "name": "() => Partial<FullOptionRecord<F, GetOptionIdentifierType<F>>>"
+          "name": "() => Partial<FullOptionRecord<F>>"
         }
       },
       "getFields": {
@@ -2126,7 +2135,7 @@
       },
       "reconfigure": {
         "defaultValue": null,
-        "description": "Updates the manager's configuration in place, keeping the current query, the undo/redo\nhistory, and every subscriber. Use this to propagate new <code>translations</code>, <code>fields</code>,\n<code>operators</code>, and so on without discarding state:\n\n``<code>ts\nq.reconfigure({ translations: { fields: { placeholderLabel: 'Choisir un champ' } } });\n</code>`<code>\n\nThe incoming options are shallow-merged over the current ones, so keys left out are\npreserved. Passing a key explicitly as </code>undefined<code> resets it to its default. Object-valued\noptions like </code>translations<code> are replaced wholesale rather than deep-merged — spread the\ncurrent value in yourself to patch one key. Pass </code>{ replace: true }<code> to discard the\nexisting options entirely and start from the incoming set.\n\nThe query is never rewritten, even when the new options no longer describe it: a rule whose\n</code>field<code> is not in the new </code>fields<code> list is left as-is. Call\n{@link QueryManager.validatevalidate} to detect that, or </code>setQuery(getQuery())<code> to\nre-normalize.\n\nHistory options are honored immediately: lowering </code>maxHistory<code> trims the undo stack, and\nturning history off clears both stacks.\n\nA call that resolves to the configuration already in effect is a **no-op**: nothing is\nre-derived, {@link QueryManager.getConfigVersion} does not change, and subscribers are not\nnotified. Equality is structural for data and by identity for functions\n({@link optionsEqual}), so a caller that rebuilds its options object on every render — which\nevery framework adapter does — does not force a reconfigure as long as the data is the same.\nRebuilding a callback per render _does_ count as a change; memoize it to avoid that.\n\nOtherwise subscribers are notified once and </code>getConfigVersion` is incremented. Inside a\n{@link QueryManager.batchbatch} the options are still applied immediately — configuration\nis not part of a batch's rollback — but the notification is deferred and merged into the\nbatch's single notification.",
+        "description": "Updates the manager's configuration in place, keeping the current query, the undo/redo\nhistory, and every subscriber. Use this to propagate new <code>translations</code>, <code>fields</code>,\n<code>operators</code>, and so on without discarding state:\n\n``<code>ts\nq.reconfigure({ translations: { fields: { placeholderLabel: 'Choisir un champ' } } });\n</code>`<code>\n\nThe incoming options are shallow-merged over the current ones, so keys left out are\npreserved. Passing a key explicitly as </code>undefined<code> resets it to its default. Object-valued\noptions like </code>translations<code> are replaced wholesale rather than deep-merged — spread the\ncurrent value in yourself to patch one key. Pass </code>{ replace: true }<code> to discard the\nexisting options entirely and start from the incoming set.\n\nThe query is never rewritten, even when the new options no longer describe it: a rule whose\n</code>field<code> is not in the new </code>fields<code> list is left as-is. Call\n{@link QueryManager.validatevalidate} to detect that, or </code>setQuery(getQuery())<code> to\nre-normalize.\n\nHistory options are honored immediately: lowering </code>maxHistory<code> trims the undo stack, and\nturning history off clears both stacks.\n\nA call that resolves to the configuration already in effect is a **no-op**: nothing is\nre-derived, {@link QueryManager.getConfigVersion} does not change, and subscribers are not\nnotified. Equality is structural for data and by identity for functions\n({@link optionsEqual }), so a caller that rebuilds its options object on every render — which\nevery framework adapter does — does not force a reconfigure as long as the data is the same.\nRebuilding a callback per render _does_ count as a change; memoize it to avoid that.\n\nOtherwise subscribers are notified once and </code>getConfigVersion` is incremented. Inside a\n{@link QueryManager.batchbatch} the options are still applied immediately — configuration\nis not part of a batch's rollback — but the notification is deferred and merged into the\nbatch's single notification.",
         "name": "reconfigure",
         "required": true,
         "type": {
@@ -2184,7 +2193,7 @@
         "name": "signatureOf",
         "required": true,
         "type": {
-          "name": "(other: RuleGroupTypeAny<RuleType<string, string, any, string, Record<string, any>>, string>) => string"
+          "name": "(other: RuleGroupTypeAny) => string"
         }
       },
       "state": {
@@ -2243,7 +2252,7 @@
       },
       "transform": {
         "defaultValue": null,
-        "description": "Runs {@link transformQuery} against the current query and returns its result.\n\nUnlike {@link QueryManager.toIC}/{@link QueryManager.fromIC}, this returns the raw\ntransformed value rather than a new manager, since <code>transformQuery</code> can produce arbitrary\nshapes that are no longer valid queries. This manager is never modified.",
+        "description": "Runs {@link transformQuery } against the current query and returns its result.\n\nUnlike {@link QueryManager.toIC}/{@link QueryManager.fromIC}, this returns the raw\ntransformed value rather than a new manager, since <code>transformQuery</code> can produce arbitrary\nshapes that are no longer valid queries. This manager is never modified.",
         "name": "transform",
         "required": true,
         "type": {
@@ -2342,10 +2351,1160 @@
       }
     }
   },
+  "AbortInfo": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Details about an aborted query tool operation.",
+    "displayName": "AbortInfo",
+    "props": {}
+  },
+  "AbortOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for reporting aborted query tool operations.",
+    "displayName": "AbortOptions",
+    "props": {}
+  },
+  "AbortReason": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Why a query tool returned the query unmodified. Query tools never throw; when they cannot\ncarry out an operation they return the original query and report the reason through\n{@link AbortOptions.onAbort}.\n\n`\"same-location\"` and `\"no-change\"` describe operations that were valid but had nothing to\ndo, so they are not errors. Every other reason indicates a target that could not be used.",
+    "displayName": "AbortReason",
+    "props": {}
+  },
+  "AccessibleDescriptionGenerator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Signature of `accessibleDescriptionGenerator` prop, used by {@link react-querybuilder !QueryBuilder QueryBuilder} to generate\naccessible descriptions for each {@link react-querybuilder !RuleGroup RuleGroup}.",
+    "displayName": "AccessibleDescriptionGenerator",
+    "props": {}
+  },
+  "AddOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link add}.",
+    "displayName": "AddOptions",
+    "props": {}
+  },
+  "Arity": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Allowed values of the {@link FullOperator} property `arity`. A value of `\"unary\"` or\na number less than two will cause the default {@link react-querybuilder !ValueEditor ValueEditor} to render `null`.",
+    "displayName": "Arity",
+    "props": {}
+  },
+  "BaseFullOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "This type is identical to {@link FullOption} but without the `unknown` index\nproperty. Extend from this type instead of {@link FullOption} directly.",
+    "displayName": "BaseFullOption",
+    "props": {}
+  },
+  "BaseOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Do not use this type directly; use {@link Option}, {@link ValueOption},\nor {@link FullOption} instead. For specific option types, you can use\n{@link FullField }, {@link FullOperator }, or {@link FullCombinator },\nall of which extend {@link FullOption}.",
+    "displayName": "BaseOption",
+    "props": {}
+  },
+  "BaseOptionMap": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Map of option identifiers to their respective {@link Option}.",
+    "displayName": "BaseOptionMap",
+    "props": {}
+  },
+  "BaseTranslation": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A translation for a component with `title` only.",
+    "displayName": "BaseTranslation",
+    "props": {}
+  },
+  "BaseTranslationWithLabel": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A translation for a component with `title` and `label`.",
+    "displayName": "BaseTranslationWithLabel",
+    "props": {}
+  },
+  "BaseTranslationWithPlaceholders": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A translation for a component with `title` and a placeholder.",
+    "displayName": "BaseTranslationWithPlaceholders",
+    "props": {}
+  },
+  "BaseTranslations": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The shape of the `translations` prop.",
+    "displayName": "BaseTranslations",
+    "props": {}
+  },
+  "BaseTranslationsFull": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The full `translations` interface with all properties required.",
+    "displayName": "BaseTranslationsFull",
+    "props": {}
+  },
+  "Classname": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "String of classnames, array of classname strings, or object where the\nkeys are classnames and those with truthy values will be included.\nSuitable for passing to the `clsx` package.",
+    "displayName": "Classname",
+    "props": {}
+  },
+  "ClassnameCondition": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A classname applied only when `when` returns true for the current state.\n\n`key` is used to look up both the standard classname and the corresponding `controlClassnames`\nentry. Set `standardOnly` when the standard class is conditional but no custom class\ncorresponds to it.",
+    "displayName": "ClassnameCondition",
+    "props": {}
+  },
+  "ClassnameSpec": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "How one derived classname is composed: the `controlClassnames` keys that contribute to it (in\napplication order, after the standard classname), plus any state-dependent classes.",
+    "displayName": "ClassnameSpec",
+    "props": {}
+  },
+  "Classnames": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Classnames applied to each component.",
+    "displayName": "Classnames",
+    "props": {}
+  },
+  "Combinator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Combinator definition used in the `combinators` prop of {@link react-querybuilder !QueryBuilder QueryBuilder}.\nThis type is an extension of {@link FullCombinator} where only `name` and\n`label` are required.\n\nThe `name`/`value` properties of this interface can be narrowed with generics.",
+    "displayName": "Combinator",
+    "props": {}
+  },
+  "CombinatorByValue": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Combinator definition used in the `combinators` prop of {@link react-querybuilder !QueryBuilder QueryBuilder}.\nThis type is an extension of {@link FullCombinator} where only `value` and\n`label` are required.\n\nThe `name`/`value` properties of this interface can be narrowed with generics.",
+    "displayName": "CombinatorByValue",
+    "props": {}
+  },
+  "CommonRuleAndGroupProperties": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Properties common to both rules and groups.",
+    "displayName": "CommonRuleAndGroupProperties",
+    "props": {}
+  },
+  "CommonRuleSubComponentProps": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Base interface for all rule subcomponents.",
+    "displayName": "CommonRuleSubComponentProps",
+    "props": {}
+  },
+  "ConstituentWordOrder": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Constituent word order (as array) for the \"natural_language\" format.\n\n- S (subject) = field\n- V (verb) = operator\n- O (object) = value",
+    "displayName": "ConstituentWordOrder",
+    "props": {}
+  },
+  "ConstituentWordOrderString": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Constituent word order (as string) for the \"natural_language\" format.\n\n- S (subject) = field\n- V (verb) = operator\n- O (object) = value",
+    "displayName": "ConstituentWordOrderString",
+    "props": {}
+  },
+  "ControlKey": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The name of a query builder control.",
+    "displayName": "ControlKey",
+    "props": {}
+  },
+  "CreateRuleGroupOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Everything {@link createRuleGroup} needs to produce a new group.",
+    "displayName": "CreateRuleGroupOptions",
+    "props": {}
+  },
+  "CreateRuleOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Everything {@link createRule} needs to produce a new rule. Each member corresponds to the\n`QueryBuilder` prop (or `useQueryBuilderSetup` output) of the same name.",
+    "displayName": "CreateRuleOptions",
+    "props": {}
+  },
+  "DefaultCombinator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A {@link FullCombinator} definition with a {@link DefaultCombinatorName} `name` property.",
+    "displayName": "DefaultCombinator",
+    "props": {}
+  },
+  "DefaultCombinatorExtended": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A {@link FullCombinator} definition with a {@link DefaultCombinatorNameExtended} `name` property.",
+    "displayName": "DefaultCombinatorExtended",
+    "props": {}
+  },
+  "DefaultCombinatorName": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default allowed values for the `combinator` property.",
+    "displayName": "DefaultCombinatorName",
+    "props": {}
+  },
+  "DefaultCombinatorNameExtended": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default allowed values for the `combinator` property, plus `\"xor\"`.",
+    "displayName": "DefaultCombinatorNameExtended",
+    "props": {}
+  },
+  "DefaultFieldProp": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The `getDefaultField` option: either a field name or a function that picks one.\n\nNamed separately from {@link QueryManagerOptions} so callers building the option value\nconditionally can annotate the intermediate. TypeScript cannot reconcile the two arms of a\nternary against an inline union, which otherwise forces a cast.",
+    "displayName": "DefaultFieldProp",
+    "props": {}
+  },
+  "DefaultOperator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "An {@link FullOperator} definition with a {@link DefaultOperatorName} `name` property.",
+    "displayName": "DefaultOperator",
+    "props": {}
+  },
+  "DefaultOperatorName": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default values for the `operator` property.",
+    "displayName": "DefaultOperatorName",
+    "props": {}
+  },
+  "DefaultOperatorProp": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The `getDefaultOperator` option: either an operator name or a function that picks one.\n\nNamed separately from {@link QueryManagerOptions} for the same reason as\n{@link DefaultFieldProp}.",
+    "displayName": "DefaultOperatorProp",
+    "props": {}
+  },
+  "DefaultRuleGroupArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The type of the `rules` array in a {@link DefaultRuleGroupType}.",
+    "displayName": "DefaultRuleGroupArray",
+    "props": {}
+  },
+  "DefaultRuleGroupICArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The type of the `rules` array in a {@link DefaultRuleGroupTypeIC}.",
+    "displayName": "DefaultRuleGroupICArray",
+    "props": {}
+  },
+  "DefaultRuleGroupType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "{@link RuleGroupType} with the `combinator` property limited to\n{@link DefaultCombinatorNameExtended} and `rules` limited to {@link DefaultRuleType}.",
+    "displayName": "DefaultRuleGroupType",
+    "props": {}
+  },
+  "DefaultRuleGroupTypeAny": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Shorthand for \"either {@link DefaultRuleGroupType} or {@link DefaultRuleGroupTypeIC}\".",
+    "displayName": "DefaultRuleGroupTypeAny",
+    "props": {}
+  },
+  "DefaultRuleGroupTypeIC": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "{@link RuleGroupTypeIC} with combinators limited to\n{@link DefaultCombinatorName} and rules limited to {@link DefaultRuleType}.",
+    "displayName": "DefaultRuleGroupTypeIC",
+    "props": {}
+  },
+  "DefaultRuleOrGroupArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Shorthand for \"either {@link DefaultRuleGroupArray} or {@link DefaultRuleGroupICArray}\".",
+    "displayName": "DefaultRuleOrGroupArray",
+    "props": {}
+  },
+  "DefaultRuleType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "{@link RuleType} with the `operator` property limited to {@link DefaultOperatorName}.",
+    "displayName": "DefaultRuleType",
+    "props": {}
+  },
+  "DeriveClassNamesOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options common to every classname derivation.",
+    "displayName": "DeriveClassNamesOptions",
+    "props": {}
+  },
+  "DiagnosticEntry": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A single diagnostic entry produced by the `\"diagnostics\"` format.",
+    "displayName": "DiagnosticEntry",
+    "props": {}
+  },
+  "DiagnosticsFieldSummaryEntry": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Per-field summary entry for the `\"diagnostics\"` format.",
+    "displayName": "DiagnosticsFieldSummaryEntry",
+    "props": {}
+  },
+  "DiagnosticsResult": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Top-level result of {@link formatQuery } for the `\"diagnostics\"` format.",
+    "displayName": "DiagnosticsResult",
+    "props": {}
+  },
+  "DiagnosticsStats": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Aggregate statistics for the `\"diagnostics\"` format.",
+    "displayName": "DiagnosticsStats",
+    "props": {}
+  },
+  "DndClassNameState": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Drag-and-drop state that can contribute conditional classnames.",
+    "displayName": "DndClassNameState",
+    "props": {}
+  },
+  "DrizzleOperatorsLike": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Minimal structural shape of Drizzle's `Operators` object. Declared locally so the public type\nsurface of this package never references `drizzle-orm`, which is an optional peer dependency.\n(Referencing it would force consumers to install it to typecheck without `skipLibCheck`.)",
+    "displayName": "DrizzleOperatorsLike",
+    "props": {}
+  },
+  "DrizzleWhereCallback": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Return type of {@link defaultRuleGroupProcessorDrizzle}—the function assignable to the `where`\nproperty in the Drizzle relational queries API. The Drizzle `SQL` result type is inferred from\nthe caller's own operators object, so it stays exact without importing `drizzle-orm` here.",
+    "displayName": "DrizzleWhereCallback",
+    "props": {}
+  },
+  "ExportFormat": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Available export formats for {@link formatQuery }.",
+    "displayName": "ExportFormat",
+    "props": {}
+  },
+  "ExportObjectFormats": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Export formats for {@link formatQuery } that produce objects instead of strings.",
+    "displayName": "ExportObjectFormats",
+    "props": {}
+  },
+  "ExportOperatorMap": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A map of operators to strings to be used in the output of {@link formatQuery }. If the\nresult can differ based on the `valueSource`, the key should map to an array where the\nsecond element represents the string to be used when `valueSource` is \"field\". The first\nelement will be used in all other cases.",
+    "displayName": "ExportOperatorMap",
+    "props": {}
+  },
+  "ExpressionNode": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A single node in an expression tree. Expressions are recursive: a `func` node's\narguments are themselves {@link ExpressionNode}s, enabling arbitrary nesting.\n\nUsed by `@react-querybuilder/expr` for arithmetic/function expressions on a rule's\nleft- and right-hand sides. The core library preserves these nodes (on\n{@link RuleType.lhs } and, for the right-hand side, in `value` when `valueSource` is\n`\"expression\"`) but does not interpret them.",
+    "displayName": "ExpressionNode",
+    "props": {}
+  },
+  "Field": {
+    "filePath": "D:/sources/github/rtdui/packages/core/src/FieldLayout/Field.tsx",
+    "description": "",
+    "displayName": "Field",
+    "props": {
+      "spanFull": {
+        "defaultValue": null,
+        "description": "",
+        "name": "spanFull",
+        "required": false,
+        "type": {
+          "name": "boolean | undefined"
+        }
+      }
+    }
+  },
+  "FieldByValue": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Field definition used in the `fields` prop of {@link react-querybuilder !QueryBuilder QueryBuilder}.\nThis type is an extension of {@link FullField} where only `value` and\n`label` are required.\n\nThe `name`/`value`, `operators`, and `values` properties of this interface\ncan be narrowed with generics.",
+    "displayName": "FieldByValue",
+    "props": {}
+  },
+  "FindPathReturnType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Return type for {@link findPath}.",
+    "displayName": "FindPathReturnType",
+    "props": {}
+  },
+  "FlexibleOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A generic {@link Option} with either a `name` or `value` as its primary identifier.\n{@link OptionList}-type props on the {@link react-querybuilder !QueryBuilder QueryBuilder} component accept this type,\nbut corresponding props passed down to subcomponents will always be augmented\nto {@link FullOption} first.",
+    "displayName": "FlexibleOption",
+    "props": {}
+  },
+  "FlexibleOptionGroup": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A group of {@link BaseOption}s, usually within a {@link FlexibleOptionList}.",
+    "displayName": "FlexibleOptionGroup",
+    "props": {}
+  },
+  "FlexibleOptionList": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "An array of options or option groups, like {@link OptionList} but the option type\nmay use either `name` or `value` as the primary identifier.",
+    "displayName": "FlexibleOptionList",
+    "props": {}
+  },
+  "FlexibleOptionListProp": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "An array of options or option groups, like {@link OptionList} but the option type\nmay use either `name` or `value` as the primary identifier.",
+    "displayName": "FlexibleOptionListProp",
+    "props": {}
+  },
+  "FormatCapabilities": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Describes what an export format can express. Used by default rule processors to decide\nwhether to skip a rule and by the \"diagnostics\" format (`diagnosticsTargetFormat`) to\nreport rules that would be skipped.",
+    "displayName": "FormatCapabilities",
+    "props": {}
+  },
+  "FormatQueryFinalOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options object curated by {@link formatQuery } and passed to a {@link RuleGroupProcessor}.",
+    "displayName": "FormatQueryFinalOptions",
+    "props": {}
+  },
+  "FormatQueryOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options object shape for {@link formatQuery }.",
+    "displayName": "FormatQueryOptions",
+    "props": {}
+  },
+  "FormatQueryValidateRule": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Rule validator for {@link formatQuery }.",
+    "displayName": "FormatQueryValidateRule",
+    "props": {}
+  },
+  "FullCombinator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Full combinator definition used in the `combinators` prop of {@link react-querybuilder !QueryBuilder QueryBuilder}.\nThis type requires both `name` and `value`, but the `combinators` prop itself\ncan use a {@link FlexibleOption} where only one of `name` or `value` is required,\nor {@link Combinator} where only `name` is required.\n\nThe `name`/`value` properties of this interface can be narrowed with generics.",
+    "displayName": "FullCombinator",
+    "props": {}
+  },
+  "FullField": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Full field definition used in the `fields` prop of {@link react-querybuilder !QueryBuilder QueryBuilder}.\nThis type requires both `name` and `value`, but the `fields` prop itself\ncan use a {@link FlexibleOption} where only one of `name` or `value` is\nrequired (along with `label`), or {@link Field} where only `name` and\n`label` are required.\n\nThe `name`/`value`, `operators`, and `values` properties of this interface\ncan be narrowed with generics.",
+    "displayName": "FullField",
+    "props": {}
+  },
+  "FullOperator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Full operator definition used in the `operators`/`getOperators` props of\n{@link react-querybuilder !QueryBuilder QueryBuilder}. This type requires both `name` and `value`, but the\n`operators`/`getOperators` props themselves can use a {@link FlexibleOption}\nwhere only one of `name` or `value` is required, or {@link FullOperator} where\nonly `name` is required.\n\nThe `name`/`value` properties of this interface can be narrowed with generics.",
+    "displayName": "FullOperator",
+    "props": {}
+  },
+  "FullOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A generic {@link Option} requiring both `name` _and_ `value` properties.\nProps that extend {@link OptionList} accept {@link BaseOption}, but\ncorresponding props sent to subcomponents will always be augmented to this\ntype first to ensure both `name` and `value` are available.\n\nNOTE: Do not extend from this type directly. Use {@link BaseFullOption}\n(optionally wrapped in {@link WithUnknownIndex}) instead, otherwise\nthe `unknown` index property will cause issues. See {@link Option} and\n{@link ValueOption} for examples.",
+    "displayName": "FullOption",
+    "props": {}
+  },
+  "FullOptionList": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "An array of options or option groups, like {@link OptionList}, but using\n{@link FullOption} instead of {@link Option}. This means that every member is\nguaranteed to have both `name` and `value`.",
+    "displayName": "FullOptionList",
+    "props": {}
+  },
+  "FullOptionMap": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Map of option identifiers to their respective {@link FullOption}.",
+    "displayName": "FullOptionMap",
+    "props": {}
+  },
+  "FullOptionRecord": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Map of option identifiers to their respective {@link FullOption}.\nMust include all possible strings from the identifier type.",
+    "displayName": "FullOptionRecord",
+    "props": {}
+  },
+  "GenericizeRuleGroupType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Converts a narrowed rule group type to its most generic form.",
+    "displayName": "GenericizeRuleGroupType",
+    "props": {}
+  },
+  "GetOptionIdentifierType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Extracts the type of the identifying property from a {@link Option},\n{@link ValueOption}, or {@link FullOption}.",
+    "displayName": "GetOptionIdentifierType",
+    "props": {}
+  },
+  "GetOptionType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Extracts the {@link Option} type from a {@link FlexibleOptionList}.",
+    "displayName": "GetOptionType",
+    "props": {}
+  },
+  "GetQueryJsonSchemaOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link getQueryJsonSchema}.",
+    "displayName": "GetQueryJsonSchemaOptions",
+    "props": {}
+  },
+  "GetRuleDefaultValueOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link getRuleDefaultValue}.",
+    "displayName": "GetRuleDefaultValueOptions",
+    "props": {}
+  },
+  "GetRuleGroupType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Determines if a type extending {@link RuleGroupTypeAny} is actually\n{@link RuleGroupType} or {@link RuleGroupTypeIC}.",
+    "displayName": "GetRuleGroupType",
+    "props": {}
+  },
+  "GetRuleTypeFromGroupWithFieldAndOperator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Determines the {@link RuleType} of a given {@link RuleGroupType}\nor {@link RuleGroupTypeIC}. If the field and operator name types of\nthe rule type extend the identifier types of the provided Field and\nOperator types, the given rule type is returned as is. Otherwise,\nthe rule type has its field and operator types narrowed to the\nidentifier types of the provided Field and Operator types.",
+    "displayName": "GetRuleTypeFromGroupWithFieldAndOperator",
+    "props": {}
+  },
+  "GroupOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link group}.",
+    "displayName": "GroupOptions",
+    "props": {}
+  },
+  "GroupVariantCondition": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Rule group condition identifier for the \"natural_language\" format.",
+    "displayName": "GroupVariantCondition",
+    "props": {}
+  },
+  "GuardOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options that block a mutation before it is attempted.\n\n`disabled` is a property of the query itself, so honoring it is a matter of data integrity\nrather than presentation: a query saved with a locked rule should stay locked when it is\nloaded again. It is opt-in here only to preserve the existing behavior of the standalone\nquery tools; {@link QueryManager } enables it by default.",
+    "displayName": "GuardOptions",
+    "props": {}
+  },
+  "InputType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "HTML5 input types",
+    "displayName": "InputType",
+    "props": {}
+  },
+  "InsertOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link insert}.",
+    "displayName": "InsertOptions",
+    "props": {}
+  },
+  "JSONSchema": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Minimal JSON Schema type covering only the keyword subset emitted by\n{@link getQueryJsonSchema } (valid under both draft-07 and 2020-12).",
+    "displayName": "JSONSchema",
+    "props": {}
+  },
+  "JSONSchemaTypeName": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "JSON Schema primitive type names.",
+    "displayName": "JSONSchemaTypeName",
+    "props": {}
+  },
+  "MatchConfig": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Quantification mode describing how many elements of the value array must pass\nthe filter for the rule itself to pass.\n\nFor \"atLeast\", \"atMost\", and \"exactly\", the threshold value will be converted to\na percentage if the number is less than 1. Non-numeric values and numbers less\nthan 0 will be ignored.",
+    "displayName": "MatchConfig",
+    "props": {}
+  },
+  "MoveOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link move}.",
+    "displayName": "MoveOptions",
+    "props": {}
+  },
+  "NLTranslationKey": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Keys for the `translations` config object used by the \"natural_language\" format.",
+    "displayName": "NLTranslationKey",
+    "props": {}
+  },
+  "NLTranslations": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "`translations` config object for \"natural_language\" format.",
+    "displayName": "NLTranslations",
+    "props": {}
+  },
+  "Operator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Operator definition used in the `operators`/`getOperators` props of\n{@link react-querybuilder !QueryBuilder QueryBuilder}. This type is an extension of {@link FullOperator}\nwhere only `name` and `label` are required.\n\nThe `name`/`value` properties of this interface can be narrowed with generics.",
+    "displayName": "Operator",
+    "props": {}
+  },
+  "OperatorByValue": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Operator definition used in the `operators`/`getOperators` props of\n{@link react-querybuilder !QueryBuilder QueryBuilder}. This type is an extension of {@link FullOperator}\nwhere only `value` and `label` are required.\n\nThe `name`/`value` properties of this interface can be narrowed with generics.",
+    "displayName": "OperatorByValue",
+    "props": {}
+  },
+  "Option": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A generic option. Used directly in {@link OptionList} or\nas the child element of an {@link OptionGroup}.",
+    "displayName": "Option",
+    "props": {}
+  },
+  "OptionGroup": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A group of {@link Option}s, usually within an {@link OptionList}.",
+    "displayName": "OptionGroup",
+    "props": {}
+  },
+  "OptionList": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Either an array of {@link Option}s or an array of {@link OptionGroup}s.",
+    "displayName": "OptionList",
+    "props": {}
+  },
+  "OuterClassNameOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Inputs to {@link deriveRuleOuterClassName} and {@link deriveRuleGroupOuterClassName}.",
+    "displayName": "OuterClassNameOptions",
+    "props": {}
+  },
+  "OuterClassNameOptionsBase": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Inputs common to every outer (wrapper) classname derivation.",
+    "displayName": "OuterClassNameOptionsBase",
+    "props": {}
+  },
+  "ParameterizedNamedSQL": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Object produced by {@link formatQuery } for the `\"parameterized_named\"` format.",
+    "displayName": "ParameterizedNamedSQL",
+    "props": {}
+  },
+  "ParameterizedSQL": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Object produced by {@link formatQuery } for the `\"parameterized\"` format.",
+    "displayName": "ParameterizedSQL",
+    "props": {}
+  },
+  "ParseNumberMethod": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Parsing algorithms used by {@link parseNumber }.",
+    "displayName": "ParseNumberMethod",
+    "props": {}
+  },
+  "ParseNumberOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options object for {@link parseNumber}.",
+    "displayName": "ParseNumberOptions",
+    "props": {}
+  },
+  "ParseNumbersPropConfig": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for the `parseNumbers` prop of {@link react-querybuilder !QueryBuilder QueryBuilder}.",
+    "displayName": "ParseNumbersPropConfig",
+    "props": {}
+  },
+  "Placeholder": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Placeholder strings for option lists.",
+    "displayName": "Placeholder",
+    "props": {}
+  },
+  "PrepareOptionListParams": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Parameters for {@link prepareOptionList}.",
+    "displayName": "PrepareOptionListParams",
+    "props": {}
+  },
+  "PreparedOptionList": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Result of {@link prepareOptionList}.",
+    "displayName": "PreparedOptionList",
+    "props": {}
+  },
+  "PreparerOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link prepareRule}/{@link prepareRuleGroup}.",
+    "displayName": "PreparerOptions",
+    "props": {}
+  },
+  "QueryActionCallbacks": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Confirmation callbacks invoked before a mutation is applied. Their return values are\ninterpreted differently depending on the operation:\n\n- `onAddRule`/`onAddGroup` may return `true` to proceed, a falsy value to cancel, or a\n  _replacement rule/group_ to add instead of the one provided.\n- `onMoveRule`/`onMoveGroup`/`onGroupRule`/`onGroupGroup` may return `true` to proceed, a\n  falsy value to cancel, or a _replacement query_ to apply instead of the computed one.\n- `onUngroup` may return `true` to proceed, a falsy value to cancel, or a _replacement query_\n  to apply instead of the computed one.\n- `onRemove` is boolean only.",
+    "displayName": "QueryActionCallbacks",
+    "props": {}
+  },
+  "QueryActionHandlers": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The seven mutations a query builder performs. Each takes the current query and returns the next\none, or `undefined` when the mutation was aborted—because the target is disabled, a\nconfirmation callback declined, or a depth limit was reached.",
+    "displayName": "QueryActionHandlers",
+    "props": {}
+  },
+  "QueryActions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Functions included in the `actions` prop passed to every subcomponent.",
+    "displayName": "QueryActions",
+    "props": {}
+  },
+  "QueryActionsConfig": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Configuration for {@link createQueryActions}.",
+    "displayName": "QueryActionsConfig",
+    "props": {}
+  },
+  "QueryBuilderClassNameState": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "State that contributes conditional classnames to the query builder's wrapper element.",
+    "displayName": "QueryBuilderClassNameState",
+    "props": {}
+  },
+  "QueryHistoryOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options controlling how query changes are recorded for undo/redo.\n\nShared by the `react-querybuilder/history` entry point and the\n{@link index !QueryManager QueryManager} utility.",
+    "displayName": "QueryHistoryOptions",
+    "props": {}
+  },
+  "QueryManager": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Stateful wrapper around the {@link add}/{@link remove}/{@link update}/{@link move}/\n{@link insert}/{@link group} query tools, plus rule/group factories, {@link defaultValidator * validation}, and {@link formatQuery formatting}.\n\nThe query is held internally, so each method takes the same arguments as its `queryTools`\ncounterpart minus the leading `query` parameter, and returns the manager itself for chaining.\nMutations use the non-`InPlace` tools, so a query previously handed out by\n{@link QueryManager.getQuery} is never modified. Under `freeze: false` that remains true, but\nas a convention rather than a runtime-enforced guarantee.\n\n```ts\nconst q = new QueryManager(undefined, { fields });\nq.add(q.createRule()).add({ field: 'firstName', operator: '=', value: 'Steve' });\nq.format('sql');\n```\n\nLike the underlying query tools, methods are a no-op when the target path or `id` can't be\nresolved (including attempts to remove the root group). By default nothing is thrown; pass\n`strict: true` to raise a {@link QueryManagerError} instead, or `onInvalidTarget` to observe\naborted operations without changing control flow.",
+    "displayName": "QueryManager",
+    "props": {}
+  },
+  "QueryManagerError": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Thrown by {@link QueryManager} methods in `strict` mode when an operation cannot be carried\nout because its target could not be used.",
+    "displayName": "QueryManagerError",
+    "props": {}
+  },
+  "QueryManagerOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link QueryManager}. Mirrors the subset of\n{@link react-querybuilder !QueryBuilder QueryBuilder} props that affect query\n_structure_ rather than rendering, so the same configuration objects can drive both.",
+    "displayName": "QueryManagerOptions",
+    "props": {}
+  },
+  "QueryNode": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A single rule or group encountered by {@link QueryManager.walk}, along with where it was found.",
+    "displayName": "QueryNode",
+    "props": {}
+  },
+  "QueryToolOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options shared by every query tool.",
+    "displayName": "QueryToolOptions",
+    "props": {}
+  },
+  "QueryValidator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Function that validates a query.",
+    "displayName": "QueryValidator",
+    "props": {}
+  },
+  "RQBJsonLogic": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "JsonLogic rule object with additional operators generated by {@link formatQuery }\nand accepted by {@link parseJsonLogic !parseJsonLogic}.",
+    "displayName": "RQBJsonLogic",
+    "props": {}
+  },
+  "RegenerateIdOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options object for {@link regenerateID}/{@link regenerateIDs}.",
+    "displayName": "RegenerateIdOptions",
+    "props": {}
+  },
+  "RemoveNullability": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Utility type to make all properties non-nullable.",
+    "displayName": "RemoveNullability",
+    "props": {}
+  },
+  "RemoveOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link remove}.",
+    "displayName": "RemoveOptions",
+    "props": {}
+  },
+  "ResolveOptionListOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options shared by the resolvers below that produce a normalized option list.",
+    "displayName": "ResolveOptionListOptions",
+    "props": {}
+  },
+  "RuleClassNameState": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "State that contributes conditional classnames to a rule's wrapper element.",
+    "displayName": "RuleClassNameState",
+    "props": {}
+  },
+  "RuleClassnameKey": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Keys of the `classNames` object returned for a rule.",
+    "displayName": "RuleClassnameKey",
+    "props": {}
+  },
+  "RuleContext": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Everything {@link deriveRuleContext} resolves for a single rule.",
+    "displayName": "RuleContext",
+    "props": {}
+  },
+  "RuleContextResolvers": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Functions used by {@link deriveRuleContext} to resolve a rule's configuration. Each corresponds\nto the `QueryBuilder` prop (or `useQueryBuilderSetup` output) of the same name.",
+    "displayName": "RuleContextResolvers",
+    "props": {}
+  },
+  "RuleDiagnosticsResult": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A {@link RuleType} annotated with diagnostics results, as produced\nby {@link formatQuery } for the `\"diagnostics\"` format.\n\nThe generics mirror those of {@link RuleType}.",
+    "displayName": "RuleDiagnosticsResult",
+    "props": {}
+  },
+  "RuleFacet": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The subset of a rule that determines its configuration. Accepting only these properties (rather\nthan the whole rule) lets React callers keep granular memoization dependencies, so editing a\nrule's `value` doesn't recompute its operators, value sources, or option lists.",
+    "displayName": "RuleFacet",
+    "props": {}
+  },
+  "RuleGroupArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The type of the `rules` array in a {@link RuleGroupType}.",
+    "displayName": "RuleGroupArray",
+    "props": {}
+  },
+  "RuleGroupClassnameKey": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Keys of the `classNames` object returned for a rule group.",
+    "displayName": "RuleGroupClassnameKey",
+    "props": {}
+  },
+  "RuleGroupContext": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Everything {@link deriveRuleGroupContext} resolves for a single rule group.",
+    "displayName": "RuleGroupContext",
+    "props": {}
+  },
+  "RuleGroupDiagnosticsArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The type of the `rules` array in a {@link RuleGroupDiagnosticsResult}.",
+    "displayName": "RuleGroupDiagnosticsArray",
+    "props": {}
+  },
+  "RuleGroupDiagnosticsResult": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A {@link RuleGroupType} annotated with diagnostics results, as produced\nby {@link formatQuery } for the `\"diagnostics\"` format.\n\nThe generics mirror those of {@link RuleGroupType}.",
+    "displayName": "RuleGroupDiagnosticsResult",
+    "props": {}
+  },
+  "RuleGroupICArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The type of the `rules` array in a {@link RuleGroupTypeIC}.",
+    "displayName": "RuleGroupICArray",
+    "props": {}
+  },
+  "RuleGroupICDiagnosticsArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The type of the `rules` array in a {@link RuleGroupICDiagnosticsResult}.\n\nMirrors {@link RuleGroupICArray} but with diagnostics-annotated node types.",
+    "displayName": "RuleGroupICDiagnosticsArray",
+    "props": {}
+  },
+  "RuleGroupICDiagnosticsResult": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A {@link RuleGroupTypeIC} annotated with diagnostics results, as produced\nby {@link formatQuery } for the `\"diagnostics\"` format (independent combinators).\n\nThe generics mirror those of {@link RuleGroupTypeIC}.",
+    "displayName": "RuleGroupICDiagnosticsResult",
+    "props": {}
+  },
+  "RuleGroupProcessor": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Function to produce a result that {@link formatQuery } uses when processing a\n{@link RuleGroupType} or {@link RuleGroupTypeIC} object.\n\nSee the default rule group processor for each format to know what type to return.\n| Format                   | Default rule group processor                   |\n| ------------------------ | ---------------------------------------------- |\n| `sql`                    | {@link defaultRuleGroupProcessorSQL }           |\n| `parameterized`          | {@link defaultRuleGroupProcessorParameterized } |\n| `parameterized_named`    | {@link defaultRuleGroupProcessorParameterized } |\n| `mongodb` _(deprecated)_ | {@link defaultRuleGroupProcessorMongoDB }       |\n| `mongodb_query`          | {@link defaultRuleGroupProcessorMongoDBQuery }  |\n| `cel`                    | {@link defaultRuleGroupProcessorCEL }           |\n| `spel`                   | {@link defaultRuleGroupProcessorSpEL }          |\n| `jsonlogic`              | {@link defaultRuleGroupProcessorJsonLogic }     |\n| `elasticsearch`          | {@link defaultRuleGroupProcessorElasticSearch } |\n| `jsonata`                | {@link defaultRuleGroupProcessorJSONata }       |\n| `natural_language`       | {@link defaultRuleGroupProcessorNL }            |\n| `ldap`                   | {@link defaultRuleGroupProcessorLDAP }          |\n| `drizzle`                | {@link defaultRuleGroupProcessorDrizzle }       |\n| `tanstack_db`            | {@link defaultRuleGroupProcessorTanStackDB }    |\n| `prisma`                 | {@link defaultRuleGroupProcessorPrisma }        |\n| `sequelize`              | {@link defaultRuleGroupProcessorSequelize }     |\n| `cypher`                 | {@link defaultRuleGroupProcessorCypher }        |\n| `sparql`                 | {@link defaultRuleGroupProcessorSPARQL }        |\n| `gremlin`                | {@link defaultRuleGroupProcessorGremlin }       |\n| `pinecone`               | {@link defaultRuleGroupProcessorPinecone }      |\n| `chroma`                 | {@link defaultRuleGroupProcessorChroma }        |\n| `qdrant`                 | {@link defaultRuleGroupProcessorQdrant }        |\n| `weaviate`               | {@link defaultRuleGroupProcessorWeaviate }      |\n| `milvus`                 | {@link defaultRuleGroupProcessorMilvus }        |\n| `diagnostics`            | {@link defaultRuleGroupProcessorDiagnostics }   |",
+    "displayName": "RuleGroupProcessor",
+    "props": {}
+  },
+  "RuleGroupType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The main rule group type. This type is used for query definitions as well as\nall sub-groups of queries.",
+    "displayName": "RuleGroupType",
+    "props": {}
+  },
+  "RuleGroupTypeAny": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Shorthand for \"either {@link RuleGroupType} or {@link RuleGroupTypeIC}\".",
+    "displayName": "RuleGroupTypeAny",
+    "props": {}
+  },
+  "RuleGroupTypeIC": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The main rule group interface when using independent combinators. This type is used\nfor query definitions as well as all sub-groups of queries.",
+    "displayName": "RuleGroupTypeIC",
+    "props": {}
+  },
+  "RuleOrGroupArray": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Shorthand for \"either {@link RuleGroupArray} or {@link RuleGroupICArray}\".",
+    "displayName": "RuleOrGroupArray",
+    "props": {}
+  },
+  "RuleProcessor": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Function to produce a result that {@link formatQuery } uses when processing a\n{@link RuleType} object.\n\nSee the default rule processor for each format to know what type to return.\n| Format                   | Default rule processor                    |\n| ------------------------ | ----------------------------------------- |\n| `sql`                    | {@link defaultRuleProcessorSQL }           |\n| `parameterized`          | {@link defaultRuleProcessorParameterized } |\n| `parameterized_named`    | {@link defaultRuleProcessorParameterized } |\n| `mongodb` _(deprecated)_ | {@link defaultRuleProcessorMongoDB }       |\n| `mongodb_query`          | {@link defaultRuleProcessorMongoDBQuery }  |\n| `cel`                    | {@link defaultRuleProcessorCEL }           |\n| `spel`                   | {@link defaultRuleProcessorSpEL }          |\n| `jsonlogic`              | {@link defaultRuleProcessorJsonLogic }     |\n| `elasticsearch`          | {@link defaultRuleProcessorElasticSearch } |\n| `jsonata`                | {@link defaultRuleProcessorJSONata }       |\n| `natural_language`       | {@link defaultRuleProcessorNL }            |\n| `ldap`                   | {@link defaultRuleProcessorLDAP }          |\n| `drizzle`                | {@link defaultRuleProcessorDrizzle }       |\n| `tanstack_db`            | {@link defaultRuleProcessorTanStackDB }    |\n| `prisma`                 | {@link defaultRuleProcessorPrisma }        |\n| `sequelize`              | {@link defaultRuleProcessorSequelize }     |\n| `cypher`                 | {@link defaultRuleProcessorCypher }        |\n| `sparql`                 | {@link defaultRuleProcessorSPARQL }        |\n| `gremlin`                | {@link defaultRuleProcessorGremlin }       |\n| `pinecone`               | {@link defaultRuleProcessorPinecone }      |\n| `chroma`                 | {@link defaultRuleProcessorChroma }        |\n| `qdrant`                 | {@link defaultRuleProcessorQdrant }        |\n| `weaviate`               | {@link defaultRuleProcessorWeaviate }      |\n| `milvus`                 | {@link defaultRuleProcessorMilvus }        |",
+    "displayName": "RuleProcessor",
+    "props": {}
+  },
+  "RuleType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The main rule type. The `field`, `operator`, and `value` properties\ncan be narrowed with generics.",
+    "displayName": "RuleType",
+    "props": {}
+  },
+  "RuleValidator": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Function that validates a rule.",
+    "displayName": "RuleValidator",
+    "props": {}
+  },
+  "SQLPreset": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Available presets for the \"sql\" export format.",
+    "displayName": "SQLPreset",
+    "props": {}
+  },
+  "SequelizeWhereOptionsLike": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Structural stand-in for Sequelize's `WhereOptions`. Declared locally so the public type surface\nof this package never references `sequelize`, which is an optional peer dependency.\n(Referencing it would force consumers to install it to typecheck without `skipLibCheck`.)\nAssignable to `WhereOptions` at the call site, e.g. `Model.findAll({ where })`.",
+    "displayName": "SequelizeWhereOptionsLike",
+    "props": {}
+  },
+  "StrictOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Per-call overrides for {@link QueryManager}'s abort handling. Every mutating method accepts\nthese alongside the options of the query tool it delegates to.",
+    "displayName": "StrictOptions",
+    "props": {}
+  },
+  "SubscriptionChange": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "What changed in the notification a {@link QueryManager.subscribe} listener is receiving.\n\nThe two flags are independent, and at least one is always `true`. A single notification can\nreport both: a {@link QueryManager.batchbatch} containing a\n{@link QueryManager.reconfigurereconfigure} and a mutation emits one\n`{ query: true, config: true }`.\n\nListeners that ignore their argument keep working exactly as before — this exists so that a\nframework adapter can skip the work a change does not affect (re-deriving option lists on a\nquery-only change, say) without diffing the manager's output to find out.",
+    "displayName": "SubscriptionChange",
+    "props": {}
+  },
+  "ToFlexibleOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Utility type to turn an {@link Option}, {@link ValueOption}, or {@link BaseOption}\ninto a {@link FlexibleOption}.",
+    "displayName": "ToFlexibleOption",
+    "props": {}
+  },
+  "ToFullOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Utility type to turn an {@link Option}, {@link ValueOption} or\n{@link BaseOption} into a {@link FullOption}.",
+    "displayName": "ToFullOption",
+    "props": {}
+  },
+  "ToRuleGroupType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Converts a {@link RuleGroupTypeIC} extension to the corresponding\n{@link RuleGroupType} type, preserving any additional properties.\nIf the type already extends {@link RuleGroupType} (non-IC), it is returned as-is.",
+    "displayName": "ToRuleGroupType",
+    "props": {}
+  },
+  "ToRuleGroupTypeIC": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Converts a {@link RuleGroupType} extension to the corresponding\n{@link RuleGroupTypeIC} type, preserving any additional properties.\nIf the type already extends {@link RuleGroupTypeIC}, it is returned as-is.",
+    "displayName": "ToRuleGroupTypeIC",
+    "props": {}
+  },
+  "TransformQueryOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options object for {@link index !transformQuery transformQuery}.",
+    "displayName": "TransformQueryOptions",
+    "props": {}
+  },
+  "UngroupOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link ungroup}.",
+    "displayName": "UngroupOptions",
+    "props": {}
+  },
+  "UnsupportedRuleFeature": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Feature of a rule that a format can't express.",
+    "displayName": "UnsupportedRuleFeature",
+    "props": {}
+  },
+  "UpdateOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link update}.",
+    "displayName": "UpdateOptions",
+    "props": {}
+  },
+  "UpdateValueMap": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A map of {@link UpdateableProperties} to their new values, for updating\nmultiple properties of a rule or group in a single operation.",
+    "displayName": "UpdateValueMap",
+    "props": {}
+  },
+  "UpdateableProperties": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "All updateable properties of rules and groups (everything except\n`id`, `path`, and `rules`).",
+    "displayName": "UpdateableProperties",
+    "props": {}
+  },
+  "ValidationMap": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Map of rule/group `id` to its respective {@link ValidationResult}.",
+    "displayName": "ValidationMap",
+    "props": {}
+  },
+  "ValidationResult": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Object with a `valid` boolean value and optional `reasons`.",
+    "displayName": "ValidationResult",
+    "props": {}
+  },
+  "ValueEditorType": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Type of {@link react-querybuilder !ValueEditor ValueEditor} that will be displayed.",
+    "displayName": "ValueEditorType",
+    "props": {}
+  },
+  "ValueOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Like {@link Option} but requiring `value` instead of `name`.",
+    "displayName": "ValueOption",
+    "props": {}
+  },
+  "ValueProcessorByRule": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Function that produces a processed value for a given {@link RuleType}.",
+    "displayName": "ValueProcessorByRule",
+    "props": {}
+  },
+  "ValueProcessorLegacy": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Function that produces a processed value for a given `field`, `operator`, `value`,\nand `valueSource`.",
+    "displayName": "ValueProcessorLegacy",
+    "props": {}
+  },
+  "ValueProcessorOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options object for {@link ValueProcessorByRule} functions.",
+    "displayName": "ValueProcessorOptions",
+    "props": {}
+  },
+  "ValueSource": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A source for the `value` property of a rule.",
+    "displayName": "ValueSource",
+    "props": {}
+  },
+  "ValueSources": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "A valid array of potential value sources.",
+    "displayName": "ValueSources",
+    "props": {}
+  },
+  "WalkOptions": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Options for {@link QueryManager.walk} and its derivatives.",
+    "displayName": "WalkOptions",
+    "props": {}
+  },
+  "WithRequired": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Utility type to make one or more properties required.",
+    "displayName": "WithRequired",
+    "props": {}
+  },
+  "WithUnknownIndex": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Adds an `unknown` index property to an interface.",
+    "displayName": "WithUnknownIndex",
+    "props": {}
+  },
   "clsx": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
     "description": "",
     "displayName": "clsx",
+    "props": {}
+  },
+  "controlKeys": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "The name of every query builder control, alphabetized.",
+    "displayName": "controlKeys",
+    "props": {}
+  },
+  "convertQuery": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Converts a {@link RuleGroupType} to {@link RuleGroupTypeIC}. For a more explicit\noperation, use {@link convertToIC}.\nConverts a {@link RuleGroupTypeIC} to {@link RuleGroupType}. For a more explicit\noperation, use {@link convertFromIC}.",
+    "displayName": "convertQuery",
+    "props": {}
+  },
+  "defaultCoalesceMs": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default time window (in milliseconds) within which consecutive changes to the same\nproperty of the same rule are coalesced into a single undo step.",
+    "displayName": "defaultCoalesceMs",
+    "props": {}
+  },
+  "defaultJoinChar": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default character used to `.join` and `.split` arrays.",
+    "displayName": "defaultJoinChar",
+    "props": {}
+  },
+  "defaultMaxHistory": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default maximum number of undo steps retained by query history.",
+    "displayName": "defaultMaxHistory",
+    "props": {}
+  },
+  "defaultPlaceholderFieldGroupLabel": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `label` for placeholder option group in the `fields` array.",
+    "displayName": "defaultPlaceholderFieldGroupLabel",
+    "props": {}
+  },
+  "defaultPlaceholderFieldLabel": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `label` for placeholder option in the `fields` array.",
+    "displayName": "defaultPlaceholderFieldLabel",
+    "props": {}
+  },
+  "defaultPlaceholderFieldName": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `name` for placeholder option in the `fields` array.",
+    "displayName": "defaultPlaceholderFieldName",
+    "props": {}
+  },
+  "defaultPlaceholderOperatorGroupLabel": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `label` for placeholder option group in the `operators` array.",
+    "displayName": "defaultPlaceholderOperatorGroupLabel",
+    "props": {}
+  },
+  "defaultPlaceholderOperatorLabel": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `label` for placeholder option in the `operators` array.",
+    "displayName": "defaultPlaceholderOperatorLabel",
+    "props": {}
+  },
+  "defaultPlaceholderOperatorName": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `name` for placeholder option in the `operators` array.",
+    "displayName": "defaultPlaceholderOperatorName",
+    "props": {}
+  },
+  "defaultPlaceholderValueGroupLabel": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `label` for placeholder option group in the `values` array.",
+    "displayName": "defaultPlaceholderValueGroupLabel",
+    "props": {}
+  },
+  "defaultPlaceholderValueLabel": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `label` for placeholder option in the `values` array.",
+    "displayName": "defaultPlaceholderValueLabel",
+    "props": {}
+  },
+  "defaultPlaceholderValueName": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Default `name` for placeholder option in the `values` array.",
+    "displayName": "defaultPlaceholderValueName",
+    "props": {}
+  },
+  "formatQuery": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Generates a formatted (indented two spaces) JSON string from a query object.\nGenerates a result based on the provided rule group processor.\nGenerates a {@link index !ParameterizedSQL ParameterizedSQL} object from a query object.\nGenerates a {@link index !ParameterizedNamedSQL ParameterizedNamedSQL} object from a query object.\nGenerates a {@link index !RQBJsonLogic JsonLogic} object from a query object.\nGenerates an ElasticSearch query object from an RQB query object.\n\nNOTE: Support for the ElasticSearch format is experimental.\nYou may have better results exporting \"sql\" format then using\n[ElasticSearch SQL](https://www.elastic.co/guide/en/elasticsearch/reference/current/xpack-sql.html).\nGenerates a [Qdrant](https://qdrant.tech/documentation/concepts/filtering/) `Filter`\nobject from an RQB query object. Returns `{}` when empty/invalid (omit the `filter`\nparam in that case).\n\nNOTE: Support for the Qdrant format is experimental.\nGenerates a [Pinecone](https://docs.pinecone.io/guides/search/filter-by-metadata) metadata filter object from an RQB query object.\nReturns `{}` when empty/invalid (omit the `filter` param in that case).\n\nNOTE: Support for the Pinecone format is experimental.\nGenerates a [Chroma](https://docs.trychroma.com/docs/querying-collections/metadata-filtering) `where` filter object from an RQB query\nobject. Returns `{}` when empty/invalid (omit the `where` param in that case).\n\nNOTE: Support for the Chroma format is experimental.\nGenerates a [Weaviate](https://docs.weaviate.io/weaviate/api/graphql/filters) `where` filter object from an RQB query\nobject. Returns `{}` when empty/invalid (omit the `where` argument in that case).\n\nNOTE: Support for the Weaviate format is experimental.\nGenerates a [Milvus](https://milvus.io/docs/boolean.md) boolean filter expression from an RQB query\nobject. Returns `\"\"` when empty/invalid (omit the `filter` param in that case).\n\nNOTE: Support for the Milvus format is experimental.\nGenerates a MongoDB query object from an RQB query object.\n\nThis is equivalent to the \"mongodb\" format, but returns a JSON object\ninstead of a string.\nGenerates a JSON.stringify'd MongoDB query object from an RQB query object.\n\nThis is equivalent to the \"mongodb_query\" format, but returns a string\ninstead of a JSON object.\nGenerates a Prisma ORM query object from an RQB query object.\nGenerates a Drizzle ORM query function from an RQB query object. The function can\nbe assigned to the `where` property in the Drizzle relational queries API.\nGenerates a TanStack DB WhereCallback from an RQB query object. The callback can\nbe passed directly to TanStack DB's `.where()` method.\nbe assigned to the `where` property in the Sequelize query functions.\nGenerates a JSONata query string from an RQB query object.\n\nNOTE: Either `parseNumbers: \"strict-limited\"` or `parseNumbers: true`\nare recommended for this format.\nGenerates an LDAP query string from an RQB query object.\nGenerates a {@link DiagnosticsResult} from a query object, containing an annotated\nquery tree, a flat diagnostics array, aggregate stats, and a per-field summary.\nGenerates a query string in the requested format.",
+    "displayName": "formatQuery",
+    "props": {}
+  },
+  "getFirstOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Gets the first option from an {@link OptionList }.",
+    "displayName": "getFirstOption",
+    "props": {}
+  },
+  "getOption": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Gets the option from an {@link OptionList } with the given `name`. Handles\n{@link Option} arrays as well as {@link OptionGroup} arrays.",
+    "displayName": "getOption",
+    "props": {}
+  },
+  "structuralSignature": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Signature returned when a change alters the _shape_ of the query—rules or groups added,\nremoved, moved, or reordered—rather than the properties of a single node. Structural changes\nnever coalesce with each other, so each one produces its own history entry.",
+    "displayName": "structuralSignature",
+    "props": {}
+  },
+  "subqueryElementAliasBase": {
+    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
+    "description": "Base alias assigned to the element binding of a subquery generated for a rule's\n{@link MatchMode `match` mode} (e.g. `unnest(field) as elem_alias`).",
+    "displayName": "subqueryElementAliasBase",
     "props": {}
   },
   "toFullOption": {
@@ -2356,7 +3515,7 @@
   },
   "toFullOptionList": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Converts an {@link OptionList} or {@link FlexibleOptionList} into a {@link FullOptionList}.\nLists of full options are left unchanged.",
+    "description": "Converts an {@link OptionList } or {@link FlexibleOptionList} into a {@link FullOptionList}.\nLists of full options are left unchanged.",
     "displayName": "toFullOptionList",
     "props": {}
   },
@@ -2366,1355 +3525,16 @@
     "displayName": "toFullOptionMap",
     "props": {}
   },
-  "getOption": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Gets the option from an {@link OptionList} with the given `name`. Handles\n{@link Option} arrays as well as {@link OptionGroup} arrays.",
-    "displayName": "getOption",
-    "props": {}
-  },
-  "getFirstOption": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Gets the first option from an {@link OptionList}.",
-    "displayName": "getFirstOption",
-    "props": {}
-  },
   "transformQuery": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
     "description": "Recursively process a query heirarchy using this versatile utility function.\n\n[Documentation](https://react-querybuilder.js.org/docs/utils/misc#transformquery)\nRecursively process a query heirarchy with independent combinators using this\nversatile utility function.\n\n[Documentation](https://react-querybuilder.js.org/docs/utils/misc#transformquery)",
     "displayName": "transformQuery",
     "props": {}
   },
-  "controlKeys": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The name of every query builder control, alphabetized.",
-    "displayName": "controlKeys",
-    "props": {}
-  },
-  "controlPropKeys": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The full set of prop names each default control receives. Ports can use this to declare\nevery prop explicitly instead of relying on fall-through/attribute inheritance.\n\nEach array is the complete, alphabetized key set of the control's props interface in\n`react-querybuilder`. The lists are written out in full rather than composed from shared\nbases because `--isolatedDeclarations` cannot infer array types built with spreads. A\ncompile-time gate in `react-querybuilder` (`types/controlPropKeys.test.ts`) fails the build\nif any list drifts from its interface in either direction.",
-    "displayName": "controlPropKeys",
-    "props": {}
-  },
-  "controlKind": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Which bulk override, if any, applies to each control: `\"action\"` for controls that a supplied\n`actionElement` replaces, `\"selector\"` for controls that a supplied `valueSelector` replaces,\nand `null` for controls that neither replaces.\n\n`actionElement` and `valueSelector` are themselves `null`—they are the _source_ of a bulk\noverride, not a target of one.\n\nReplaces name-suffix sniffing (`key.endsWith('Action')`), which would silently misclassify a\nfuture control named e.g. `pathSelector`, and which disagrees between implementations about\nwhether `shiftActions`/`undoRedoActions` (plural) match. They do not: neither receives the\n`actionElement` bulk override.",
-    "displayName": "controlKind",
-    "props": {}
-  },
-  "defaultPlaceholderFieldName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `name` for placeholder option in the `fields` array.",
-    "displayName": "defaultPlaceholderFieldName",
-    "props": {}
-  },
-  "defaultPlaceholderFieldLabel": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `label` for placeholder option in the `fields` array.",
-    "displayName": "defaultPlaceholderFieldLabel",
-    "props": {}
-  },
-  "defaultPlaceholderFieldGroupLabel": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `label` for placeholder option group in the `fields` array.",
-    "displayName": "defaultPlaceholderFieldGroupLabel",
-    "props": {}
-  },
-  "defaultPlaceholderOperatorName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `name` for placeholder option in the `operators` array.",
-    "displayName": "defaultPlaceholderOperatorName",
-    "props": {}
-  },
-  "defaultPlaceholderOperatorLabel": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `label` for placeholder option in the `operators` array.",
-    "displayName": "defaultPlaceholderOperatorLabel",
-    "props": {}
-  },
-  "defaultPlaceholderOperatorGroupLabel": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `label` for placeholder option group in the `operators` array.",
-    "displayName": "defaultPlaceholderOperatorGroupLabel",
-    "props": {}
-  },
-  "defaultPlaceholderValueName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `name` for placeholder option in the `values` array.",
-    "displayName": "defaultPlaceholderValueName",
-    "props": {}
-  },
-  "defaultPlaceholderValueLabel": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `label` for placeholder option in the `values` array.",
-    "displayName": "defaultPlaceholderValueLabel",
-    "props": {}
-  },
-  "defaultPlaceholderValueGroupLabel": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `label` for placeholder option group in the `values` array.",
-    "displayName": "defaultPlaceholderValueGroupLabel",
-    "props": {}
-  },
-  "defaultTranslations": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default configuration of translatable strings.",
-    "displayName": "defaultTranslations",
-    "props": {}
-  },
-  "defaultJoinChar": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default character used to `.join` and `.split` arrays.",
-    "displayName": "defaultJoinChar",
-    "props": {}
-  },
-  "defaultOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default operator list.",
-    "displayName": "defaultOperators",
-    "props": {}
-  },
-  "defaultOperatorNegationMap": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Map of default operators to their respective opposite/negating operators.",
-    "displayName": "defaultOperatorNegationMap",
-    "props": {}
-  },
-  "relationalOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Relational/comparison operators (`=`, `!=`, `<`, `>`, `<=`, `>=`).",
-    "displayName": "relationalOperators",
-    "props": {}
-  },
-  "substringOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Substring/text-matching operators (`contains`, `beginsWith`, `endsWith`, and negations).",
-    "displayName": "substringOperators",
-    "props": {}
-  },
-  "nullOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Null-check operators (`null`, `notNull`).",
-    "displayName": "nullOperators",
-    "props": {}
-  },
-  "inOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "List-membership operators (`in`, `notIn`).",
-    "displayName": "inOperators",
-    "props": {}
-  },
-  "betweenOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Range operators (`between`, `notBetween`).",
-    "displayName": "betweenOperators",
-    "props": {}
-  },
-  "defaultCombinators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default combinator list.",
-    "displayName": "defaultCombinators",
-    "props": {}
-  },
-  "defaultCombinatorsExtended": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default combinator list, with `XOR` added.",
-    "displayName": "defaultCombinatorsExtended",
-    "props": {}
-  },
-  "defaultMatchModes": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default match modes.",
-    "displayName": "defaultMatchModes",
-    "props": {}
-  },
-  "standardClassnames": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Standard classnames applied to each component.",
-    "displayName": "standardClassnames",
-    "props": {}
-  },
-  "defaultControlClassnames": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default classnames for each component.",
-    "displayName": "defaultControlClassnames",
-    "props": {}
-  },
-  "groupInvalidReasons": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default reason codes for a group being invalid.",
-    "displayName": "groupInvalidReasons",
-    "props": {}
-  },
-  "TestID": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Component identifiers for testing.",
-    "displayName": "TestID",
-    "props": {}
-  },
-  "rootPath": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The {@link Path} of the root group.",
-    "displayName": "rootPath",
-    "props": {}
-  },
-  "queryBuilderFlagDefaults": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default values for all `boolean`\n{@link react-querybuilder !QueryBuilder QueryBuilder} options.",
-    "displayName": "queryBuilderFlagDefaults",
-    "props": {}
-  },
-  "defaultMaxHistory": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default maximum number of undo steps retained by query history.",
-    "displayName": "defaultMaxHistory",
-    "props": {}
-  },
-  "defaultCoalesceMs": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default time window (in milliseconds) within which consecutive changes to the same\nproperty of the same rule are coalesced into a single undo step.",
-    "displayName": "defaultCoalesceMs",
-    "props": {}
-  },
-  "getGuardAbortReason": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Whether a mutation targeting `pathOrID` is blocked by the given guards, and why.\nReturns `null` when the mutation may proceed.\n\nExported so that callers which run their own logic before mutating—such as a UI layer that\ninvokes a confirmation callback—can apply the same rules without duplicating them.",
-    "displayName": "getGuardAbortReason",
-    "props": {}
-  },
-  "exceedsMaxLevels": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Whether adding a group beneath `parentPath` would exceed `maxLevels`.",
-    "displayName": "exceedsMaxLevels",
-    "props": {}
-  },
-  "addInPlace": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Adds a rule or group to a query in place.",
-    "displayName": "addInPlace",
-    "props": {}
-  },
-  "updateInPlace": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Updates one or more properties of a rule or group within a query in place.\nSee {@link update} for the supported argument forms and ordering semantics.",
-    "displayName": "updateInPlace",
-    "props": {}
-  },
-  "removeInPlace": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Removes a rule or group from a query in place.",
-    "displayName": "removeInPlace",
-    "props": {}
-  },
-  "ungroupInPlace": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Replaces a group with its own rules in its parent group, in place.",
-    "displayName": "ungroupInPlace",
-    "props": {}
-  },
-  "moveInPlace": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Moves a rule or group from one path to another in place.\nIn the options parameter, pass `{ clone: true }` to copy instead of move.",
-    "displayName": "moveInPlace",
-    "props": {}
-  },
-  "insert": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Inserts a rule or group into a query without mutating the original query.",
-    "displayName": "insert",
-    "props": {}
-  },
-  "insertInPlace": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Inserts a rule or group into a query in place.",
-    "displayName": "insertInPlace",
-    "props": {}
-  },
-  "groupInPlace": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Creates a new group at a target path with its `rules` array containing the current\nobjects at the target path and the source path in place.\nIn the options parameter, pass `{ clone: true }` to copy the source rule/group instead of move.",
-    "displayName": "groupInPlace",
-    "props": {}
-  },
-  "strictAbortReasons": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Abort reasons that {@link QueryManager}'s `strict` mode treats as errors. The remaining\nreasons—`\"same-location\"` and `\"no-change\"`—describe valid operations that had nothing to do,\nso they are reported to `onInvalidTarget` but never throw.\n\nDeclared apart from `QueryManager` so the `@react-querybuilder/core/derivations` entry point can\nexport it without putting the manager in its module graph.",
-    "displayName": "strictAbortReasons",
-    "props": {}
-  },
-  "splitBy": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Splits a string by a given character (see {@link defaultJoinChar}). Escaped characters\n(characters preceded by a backslash) will not apply to the split, and the backslash will\nbe removed in the array element. Inverse of {@link joinWith}.",
-    "displayName": "splitBy",
-    "props": {}
-  },
-  "joinWith": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Joins an array of strings using the given character (see {@link defaultJoinChar}). When\nthe given character appears in an array element, a backslash will be added just before it\nto distinguish it from the join character. Effectively the inverse of {@link splitBy}.\n\nTIP: The join character can actually be a string of any length. Only the first character\nwill be searched for in the array elements and preceded by a backslash.",
-    "displayName": "joinWith",
-    "props": {}
-  },
-  "trimIfString": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Trims the value if it is a string. Otherwise returns the value as is.",
-    "displayName": "trimIfString",
-    "props": {}
-  },
-  "toArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Splits a string by comma then trims each element. Arrays are returned as is except\nany string elements are trimmed.",
-    "displayName": "toArray",
-    "props": {}
-  },
-  "nullFreeArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an array is free of `null`/`undefined`.",
-    "displayName": "nullFreeArray",
-    "props": {}
-  },
-  "shouldCoalesce": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines whether a change should be absorbed into the current history entry instead of\npushing a new one. This is the exact rule {@link QueryManager} applies when recording history,\nexposed so non-React implementations can manage their own history stacks without\nreimplementing (and drifting from) the semantics.\n\nA change coalesces only when all three hold:\n- the change is not structural (rules/groups added, removed, moved, or reordered)\n- its signature matches the previously recorded signature\n- it occurred within `coalesceMs` of the previous recording\n\nNote that {@link unchangedSignature} is not handled here. A change with no observable\ndifference is never recorded at all, which is a separate decision made before this check.",
-    "displayName": "shouldCoalesce",
-    "props": {}
-  },
-  "convertFromIC": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Converts a {@link RuleGroupTypeIC} to {@link RuleGroupType}.\n\nThis function is idempotent: {@link RuleGroupType} queries will be\nreturned as-is.",
-    "displayName": "convertFromIC",
-    "props": {}
-  },
-  "convertToIC": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Converts a {@link RuleGroupType} to {@link RuleGroupTypeIC}.\n\nThis function is idempotent: {@link RuleGroupTypeIC} queries will be\nreturned as-is.",
-    "displayName": "convertToIC",
-    "props": {}
-  },
-  "deriveRuleClassNames": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Classnames for each element rendered by a rule. This is the framework-agnostic core of the\n`classNames` object returned by the `useRule` hook.",
-    "displayName": "deriveRuleClassNames",
-    "props": {}
-  },
-  "deriveRuleClassName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The classname for a single element of a rule, composed from the same table as\n{@link deriveRuleClassNames}. Useful where only one is needed, such as the items of a\nmulti-value editor.",
-    "displayName": "deriveRuleClassName",
-    "props": {}
-  },
-  "deriveRuleGroupClassNames": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Classnames for each element rendered by a rule group, including its conditionally-classed\n`header`. This is the framework-agnostic core of the `classNames` object returned by the\n`useRuleGroup` hook.",
-    "displayName": "deriveRuleGroupClassNames",
-    "props": {}
-  },
-  "deriveRuleOuterClassName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The outer (wrapper) classname for a rule, including every conditional state class.",
-    "displayName": "deriveRuleOuterClassName",
-    "props": {}
-  },
-  "deriveRuleGroupOuterClassName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The outer (wrapper) classname for a rule group, including every conditional state class.\n\nA group reflects fewer drag-and-drop states than a rule—`dndOver`, `dndCopy`,\n`dndDropNotAllowed`, and `hasSubQuery` do not apply—so this is not interchangeable with\n{@link deriveRuleOuterClassName}.",
-    "displayName": "deriveRuleGroupOuterClassName",
-    "props": {}
-  },
-  "deriveQueryBuilderClassNames": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The outer (wrapper) classname for the query builder itself, including the conditional\n`disabled`, `valid`, and `invalid` state classes.",
-    "displayName": "deriveQueryBuilderClassNames",
-    "props": {}
-  },
-  "defaultValidator": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "This is an example validation function you can pass to {@link react-querybuilder !QueryBuilder QueryBuilder} in the\n`validator` prop. It assumes that you want to validate groups, and has a no-op\nfor validating rules which you can replace with your own implementation.",
-    "displayName": "defaultValidator",
-    "props": {}
-  },
-  "getFieldData": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves the field configuration for a rule's `field`, falling back to a minimal option object\nwhen the field isn't present in the field map.",
-    "displayName": "getFieldData",
-    "props": {}
-  },
-  "getRuleInputType": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The input type for a rule. A field's own `inputType` takes precedence over `getInputType`.",
-    "displayName": "getRuleInputType",
-    "props": {}
-  },
-  "hideValueControlsForOperator": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Whether the value editor(s) should be hidden for an operator, based on its `arity`.",
-    "displayName": "hideValueControlsForOperator",
-    "props": {}
-  },
-  "getRuleValueSourceOptions": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Value source options for a rule. A `valueSource` present on the rule but absent from the\nconfigured list is appended, so the current selection is always representable.",
-    "displayName": "getRuleValueSourceOptions",
-    "props": {}
-  },
-  "getParametersAsList": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Normalizes the result of `getParameters` to a non-empty list or `null`.",
-    "displayName": "getParametersAsList",
-    "props": {}
-  },
-  "getRuleValueEditorType": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The value editor type for a rule. `valueSource: \"field\"` always uses a select list, and\n`valueSource: \"parameter\"` uses a (multi)select when parameters are available.",
-    "displayName": "getRuleValueEditorType",
-    "props": {}
-  },
-  "getRuleValues": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The option list presented by a rule's value editor, resolved from its `valueSource`.",
-    "displayName": "getRuleValues",
-    "props": {}
-  },
-  "getRuleValidationResult": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The validation result for a rule: the entry from a query-level {@link ValidationMap} if present,\notherwise the field's own `validator` result, otherwise `null`.",
-    "displayName": "getRuleValidationResult",
-    "props": {}
-  },
-  "deriveRuleContext": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves everything about a single rule that depends on the field/operator configuration:\nits field data, operators, value editor type, value list, value sources, match modes, and\nvalidation result.\n\nThis is the framework-agnostic core of the `useRule` hook, shared with\n{@link QueryManager.getRuleContext} so that non-React implementations derive identical results.\nIt performs no memoization; callers are responsible for caching as appropriate.",
-    "displayName": "deriveRuleContext",
-    "props": {}
-  },
-  "getRuleGroupCombinator": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The effective combinator for a group: its own `combinator` when it has one, otherwise the\nfirst configured combinator (which is the case for groups with independent combinators).\n\nThis intentionally covers only the current property-based API. The `RuleGroup` component\nadditionally falls back to its deprecated `combinator` prop; that fallback stays in the hook.",
-    "displayName": "getRuleGroupCombinator",
-    "props": {}
-  },
-  "deriveRuleGroupContext": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves everything about a rule group that depends on the combinator configuration, plus its\nvalidation result.\n\nNote that unlike {@link deriveRuleContext}, there is no field-level validator fallback—a\ngroup's validation result comes only from the query-level {@link ValidationMap}.",
-    "displayName": "deriveRuleGroupContext",
-    "props": {}
-  },
-  "isBetweenOperator": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Whether an operator's value is a list of two bounds.",
-    "displayName": "isBetweenOperator",
-    "props": {}
-  },
-  "getValueEditorReset": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines whether a rule's `value` needs to be collapsed to a single element because it no\nlonger represents a list, and what it should become.\n\nThis happens when the value is an array (or a comma-containing string in a `number` input,\nwhich `<input type=\"number\">` can't display) while the operator is not one of the multi-value\noperators and the editor is not a multiselect—typically right after the operator changes from\n`\"in\"` or `\"between\"` to something else.\n\nThe React `useValueEditor` hook applies the result in an effect; other implementations may\napply it wherever is idiomatic.",
-    "displayName": "getValueEditorReset",
-    "props": {}
-  },
-  "getMultiValueUpdate": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Produces the next value for a series of value editors when the editor at `index` changes.\n\nFor `between`/`notBetween`, editing the first bound guarantees an array of at least two\nelements, seeding the second from the first available option. The result is a comma-joined\nstring unless `listsAsArrays` is `true`.",
-    "displayName": "getMultiValueUpdate",
-    "props": {}
-  },
-  "coerceBigIntValue": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Coerces a value to a `bigint`, falling back to the parsed number when it can't be represented\nas one (an empty string or a decimal, for example).",
-    "displayName": "coerceBigIntValue",
-    "props": {}
-  },
-  "coerceInputType": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The `type` attribute an `<input>` should use for a rule. `bigint` values and the `in`/`notIn`\noperators (whose value is a comma-separated list) both require a text input.",
-    "displayName": "coerceInputType",
-    "props": {}
-  },
-  "getValueSelectorUpdate": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Produces the next value for a value selector. Multiselect values are normalized to an array\nfirst, then comma-joined unless `listsAsArrays` is `true`. Single-select values pass through.",
-    "displayName": "getValueSelectorUpdate",
-    "props": {}
-  },
-  "normalizeValueSelectorValue": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Normalizes a value selector's current value for display. Multiselect values become an array of\nstrings so they match option names, which are always strings (e.g. `[42]` becomes `[\"42\"]`).",
-    "displayName": "normalizeValueSelectorValue",
-    "props": {}
-  },
-  "filterFieldsByComparator": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "For a given {@link FullField}, returns the `fields` list filtered for\nother fields that match by `comparator`. Only fields *other than the\none in question* will ever be included, even if `comparator` is `null`\nor `undefined`. If `comparator` is a string, fields with the same value\nfor that property will be included. If `comparator` is a function, each\nfield will be passed to the function along with the `operator` and fields\nfor which the function returns `true` will be included.",
-    "displayName": "filterFieldsByComparator",
-    "props": {}
-  },
-  "defaultRuleProcessorCEL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"cel\" format.",
-    "displayName": "defaultRuleProcessorCEL",
-    "props": {}
-  },
-  "defaultRuleProcessorMongoDB": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"mongodb\" format.\n\nNote that the \"mongodb\" format is deprecated in favor of the \"mongodb_query\" format.",
-    "displayName": "defaultRuleProcessorMongoDB",
-    "props": {}
-  },
-  "defaultRuleProcessorSpEL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"spel\" format.",
-    "displayName": "defaultRuleProcessorSpEL",
-    "props": {}
-  },
-  "defaultValueProcessorByRule": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default value processor used by {@link formatQuery} for \"sql\" format.",
-    "displayName": "defaultValueProcessorByRule",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorCEL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"cel\" format.",
-    "displayName": "defaultRuleGroupProcessorCEL",
-    "props": {}
-  },
-  "cypherCombinatorMap": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Maps a {@link DefaultCombinatorName} to a Cypher combinator keyword.",
-    "displayName": "cypherCombinatorMap",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorCypher": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"cypher\" and \"gql\" formats.",
-    "displayName": "defaultRuleGroupProcessorCypher",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorDrizzle": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule group processor used by {@link formatQuery} for the \"drizzle\" format. The returned\nfunction can be assigned to the `where` property in the Drizzle relational queries API.",
-    "displayName": "defaultRuleGroupProcessorDrizzle",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorElasticSearch": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"elasticsearch\" format.",
-    "displayName": "defaultRuleGroupProcessorElasticSearch",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorGremlin": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"gremlin\" format.\n\nAt the top level, filter rules produce chained `.has()` steps (implicit AND).\nNested groups use `.and()` / `.or()` / `.not()` compound traversals with\n`__` anonymous traversal prefixes. Since `not()` accepts exactly one\ntraversal, negated groups with multiple predicates wrap them in a single\n`__.and()`/`__.or()` sub-traversal.",
-    "displayName": "defaultRuleGroupProcessorGremlin",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorJSONata": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"jsonata\" format.",
-    "displayName": "defaultRuleGroupProcessorJSONata",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorJsonLogic": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"jsonlogic\" format.",
-    "displayName": "defaultRuleGroupProcessorJsonLogic",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorLDAP": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"ldap\" format.",
-    "displayName": "defaultRuleGroupProcessorLDAP",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorMongoDB": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"mongodb\" format.\n\nNote that the \"mongodb\" format is deprecated in favor of the \"mongodb_query\" format.",
-    "displayName": "defaultRuleGroupProcessorMongoDB",
-    "props": {}
-  },
-  "mongoDbFallback": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default fallback object used by {@link formatQuery} for \"mongodb_query\" format.",
-    "displayName": "mongoDbFallback",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorMongoDBQuery": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"mongodb_query\" format.",
-    "displayName": "defaultRuleGroupProcessorMongoDBQuery",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorNL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"natural_language\" format.",
-    "displayName": "defaultRuleGroupProcessorNL",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorParameterized": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"parameterized\" and\n\"parameterized_named\" formats.",
-    "displayName": "defaultRuleGroupProcessorParameterized",
-    "props": {}
-  },
-  "prismaFallback": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default fallback object used by {@link formatQuery} for \"prisma\" format.",
-    "displayName": "prismaFallback",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorPrisma": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"prisma\" format.",
-    "displayName": "defaultRuleGroupProcessorPrisma",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorSequelize": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"sequelize\" format.",
-    "displayName": "defaultRuleGroupProcessorSequelize",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorSPARQL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"sparql\" format.\n\nSPARQL uses the same combinators as CEL (`&&` / `||`) and `!()` for negation.",
-    "displayName": "defaultRuleGroupProcessorSPARQL",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorSpEL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"spel\" format.",
-    "displayName": "defaultRuleGroupProcessorSpEL",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorSQL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"sql\" format.",
-    "displayName": "defaultRuleGroupProcessorSQL",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorTanStackDB": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule group processor used by {@link formatQuery} for the \"tanstack_db\" format.\nReturns a `WhereCallback` suitable for TanStack DB's `.where()` method.",
-    "displayName": "defaultRuleGroupProcessorTanStackDB",
-    "props": {}
-  },
-  "defaultRuleGroupProcessorDiagnostics": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Rule group processor used by {@link formatQuery} for \"diagnostics\" format.\n\nProduces a {@link DiagnosticsResult} containing an annotated copy of the query\ntree (`query`) with `valid`, `reasons`, `path`, and `level` properties on every\nrule and group; a flat `diagnostics` array; aggregate `stats`; and a per-field\n`fieldSummary`.",
-    "displayName": "defaultRuleGroupProcessorDiagnostics",
-    "props": {}
-  },
-  "defaultRuleProcessorCypher": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"cypher\" and \"gql\" formats.",
-    "displayName": "defaultRuleProcessorCypher",
-    "props": {}
-  },
-  "defaultRuleProcessorDrizzle": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for the \"drizzle\" format.",
-    "displayName": "defaultRuleProcessorDrizzle",
-    "props": {}
-  },
-  "defaultRuleProcessorElasticSearch": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"elasticsearch\" format.",
-    "displayName": "defaultRuleProcessorElasticSearch",
-    "props": {}
-  },
-  "defaultRuleProcessorGremlin": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"gremlin\" format.\n\nEach rule becomes a `.has()` step (or `.hasNot()`/`.has()` for null checks).",
-    "displayName": "defaultRuleProcessorGremlin",
-    "props": {}
-  },
-  "defaultRuleProcessorJSONata": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"jsonata\" format.",
-    "displayName": "defaultRuleProcessorJSONata",
-    "props": {}
-  },
-  "defaultRuleProcessorJsonLogic": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"jsonlogic\" format.",
-    "displayName": "defaultRuleProcessorJsonLogic",
-    "props": {}
-  },
-  "defaultRuleProcessorLDAP": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"ldap\" format.",
-    "displayName": "defaultRuleProcessorLDAP",
-    "props": {}
-  },
-  "defaultRuleProcessorMongoDBQuery": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"mongodb_query\" format.",
-    "displayName": "defaultRuleProcessorMongoDBQuery",
-    "props": {}
-  },
-  "defaultExportOperatorMap": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default operator map used by {@link formatQuery} for \"natural_language\" format.",
-    "displayName": "defaultExportOperatorMap",
-    "props": {}
-  },
-  "defaultOperatorProcessorNL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default operator processor used by {@link formatQuery} for \"natural_language\" format.",
-    "displayName": "defaultOperatorProcessorNL",
-    "props": {}
-  },
-  "defaultRuleProcessorNL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"natural_language\" format.",
-    "displayName": "defaultRuleProcessorNL",
-    "props": {}
-  },
-  "defaultRuleProcessorParameterized": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"parameterized\" and\n\"parameterized_named\" formats.",
-    "displayName": "defaultRuleProcessorParameterized",
-    "props": {}
-  },
-  "defaultRuleProcessorPrisma": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"prisma\" format.",
-    "displayName": "defaultRuleProcessorPrisma",
-    "props": {}
-  },
-  "defaultRuleProcessorSequelize": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for the \"sequelize\" format.",
-    "displayName": "defaultRuleProcessorSequelize",
-    "props": {}
-  },
-  "sparqlVar": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Auto-prefix a SPARQL variable name with `?` unless it's already prefixed, a URI, or a prefixed name.",
-    "displayName": "sparqlVar",
-    "props": {}
-  },
-  "defaultRuleProcessorSPARQL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"sparql\" format.",
-    "displayName": "defaultRuleProcessorSPARQL",
-    "props": {}
-  },
-  "defaultOperatorProcessorSQL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default operator processor used by {@link formatQuery} for \"sql\" and \"parameterized*\" formats.",
-    "displayName": "defaultOperatorProcessorSQL",
-    "props": {}
-  },
-  "defaultRuleProcessorSQL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for \"sql\" format.",
-    "displayName": "defaultRuleProcessorSQL",
-    "props": {}
-  },
-  "defaultRuleProcessorTanStackDB": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default rule processor used by {@link formatQuery} for the \"tanstack_db\" format.",
-    "displayName": "defaultRuleProcessorTanStackDB",
-    "props": {}
-  },
-  "defaultValueProcessorNL": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default value processor used by {@link formatQuery} for \"natural_language\" format.",
-    "displayName": "defaultValueProcessorNL",
-    "props": {}
-  },
-  "sqlDialectPresets": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "A collection of option presets for {@link formatQuery}, specifically for SQL-based formats.",
-    "displayName": "sqlDialectPresets",
-    "props": {}
-  },
-  "formatQueryOptionPresets": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "A collection of option presets for {@link formatQuery}.",
-    "displayName": "formatQueryOptionPresets",
-    "props": {}
-  },
-  "mapSQLOperator": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Maps a {@link DefaultOperatorName} to a SQL operator.",
-    "displayName": "mapSQLOperator",
-    "props": {}
-  },
-  "getSQLConcat": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns a preset-aware SQL string-concatenation function. Emits `CONCAT(a, b, ...)` when\n`concatOperator` is `\"CONCAT\"` (case-insensitive), otherwise joins with the infix operator\n(e.g. `a || b`, `a + b`).",
-    "displayName": "getSQLConcat",
-    "props": {}
-  },
-  "getLikeWildcards": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns the `[prefix, suffix]` `LIKE` wildcards for a string-match operator (e.g. `contains`\n→ `['%', '%']`, `beginsWith` → `['', '%']`, `endsWith` → `['%', '']`). Unknown operators\nyield `['', '']`.",
-    "displayName": "getLikeWildcards",
-    "props": {}
-  },
-  "wrapLikeFragment": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Wraps an already-serialized SQL fragment (a quoted field name or an expression) with the\n`LIKE` wildcards for the given (lowercase) string-match operator, concatenating the literal\n`%` markers via the preset-aware {@link getSQLConcat}. Returns the fragment untouched for\noperators without wildcards.",
-    "displayName": "wrapLikeFragment",
-    "props": {}
-  },
-  "mongoOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Maps a (lowercase) {@link DefaultOperatorName} to a MongoDB operator.",
-    "displayName": "mongoOperators",
-    "props": {}
-  },
-  "prismaOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Maps a (lowercase) {@link DefaultOperatorName} to a Prisma ORM operator.",
-    "displayName": "prismaOperators",
-    "props": {}
-  },
-  "celCombinatorMap": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Maps a {@link DefaultCombinatorName} to a CEL combinator.",
-    "displayName": "celCombinatorMap",
-    "props": {}
-  },
-  "jsonLogicAdditionalOperators": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Register these operators with `jsonLogic` before applying the result\nof `formatQuery(query, 'jsonlogic')`.",
-    "displayName": "jsonLogicAdditionalOperators",
-    "props": {}
-  },
-  "numerifyValues": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns a new query object with all `string`-type `value` properties converted\nto `number` where appropriate.\n\nUsed by {@link formatQuery} for the `json*` formats when `parseNumbers` is `true`.",
-    "displayName": "numerifyValues",
-    "props": {}
-  },
-  "isValidValue": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines whether a value is _anything_ except an empty `string` or `NaN`.",
-    "displayName": "isValidValue",
-    "props": {}
-  },
-  "shouldRenderAsNumber": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines whether {@link formatQuery} should render the given value as a number.\nAs long as `parseNumbers` is `true`, `number` and `bigint` values will return `true` and\n`string` values will return `true` if they test positive against {@link numericRegex}.",
-    "displayName": "shouldRenderAsNumber",
-    "props": {}
-  },
-  "isValueProcessorLegacy": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Used by {@link formatQuery} to determine whether the given value processor is a\n\"legacy\" value processor by counting the number of arguments. Legacy value\nprocessors take 3 arguments (not counting any arguments with default values), while\nrule-based value processors take no more than 2 arguments.",
-    "displayName": "isValueProcessorLegacy",
-    "props": {}
-  },
-  "getQuoteFieldNamesWithArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Converts the `quoteFieldNamesWith` option into an array of two strings.\nIf the option is a string, the array elements are both that string.",
-    "displayName": "getQuoteFieldNamesWithArray",
-    "props": {
-      "0": {
-        "defaultValue": null,
-        "description": "",
-        "name": "0",
-        "required": true,
-        "type": {
-          "name": "string"
-        }
-      },
-      "1": {
-        "defaultValue": null,
-        "description": "",
-        "name": "1",
-        "required": true,
-        "type": {
-          "name": "string"
-        }
-      }
-    }
-  },
-  "getQuotedFieldName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Given a field name and relevant {@link ValueProcessorOptions}, returns the field name\nwrapped in the configured quote character(s).",
-    "displayName": "getQuotedFieldName",
-    "props": {}
-  },
-  "normalizeConstituentWordOrder": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Given a [Constituent word order](https://en.wikipedia.org/wiki/Word_order#Constituent_word_orders)\nlike \"svo\" or \"sov\", returns a permutation of `[\"S\", \"V\", \"O\"]` based on the first occurrence of\neach letter in the input string (case insensitive). This widens the valid input from abbreviations\nlike \"svo\" to more expressive strings like \"subject-verb-object\" or \"sub ver obj\". Any missing\nletters are appended in the default order \"SVO\" (e.g., \"object\" would yield `[\"O\", \"S\", \"V\"]`).",
-    "displayName": "normalizeConstituentWordOrder",
-    "props": {}
-  },
-  "withParamPrefix": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Prefixes a named-parameter value with the given `paramPrefix` unless the value already\nbegins with it. Used by {@link formatQuery} to render rules whose `valueSource` is\n`\"parameter\"` (e.g. `\"p1\"` with prefix `\":\"` → `\":p1\"`; `\":p1\"` → `\":p1\"`).",
-    "displayName": "withParamPrefix",
-    "props": {}
-  },
-  "stripParamPrefix": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Strips a leading `paramPrefix` from a named-parameter value if present. Inverse of\n{@link withParamPrefix}; used to normalize parameter names for validation/lookup.",
-    "displayName": "stripParamPrefix",
-    "props": {}
-  },
-  "defaultNLTranslations": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default translations used by {@link formatQuery} for \"natural_language\" format.",
-    "displayName": "defaultNLTranslations",
-    "props": {}
-  },
-  "getNLTranslataion": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Used by {@link formatQuery} to get a translation based on certain conditions\nfor the \"natural_language\" format.",
-    "displayName": "getNLTranslataion",
-    "props": {}
-  },
-  "processMatchMode": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Transforms\n- `match: { mode: \"atLeast\", threshold: 1 }` to `match: { mode: \"some\" }`\n- `match: { mode: \"atMost\", threshold: 0 }` to `match: { mode: \"none\" }`.\n\nReturns:\n- Processed `{ mode, threshold }` object for valid subqueries\n- `null` if match mode is not applicable for the rule\n- `false` if match mode is valid, but either\n  1. `threshold` is required and invalid, or\n  2. `value` is not a valid rule group.",
-    "displayName": "processMatchMode",
-    "props": {}
-  },
-  "subqueryElementAliasBase": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Base alias assigned to the element binding of a subquery generated for a rule's\n{@link MatchMode`match` mode} (e.g. `unnest(field) as elem_alias`).",
-    "displayName": "subqueryElementAliasBase",
-    "props": {}
-  },
-  "getSubqueryElementAlias": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns the element alias for a subquery at the given nesting depth. Depth 0 (the common,\nnon-nested case) uses {@link subqueryElementAliasBase} unchanged; deeper levels are suffixed\nwith the depth, so a subquery nested within a subquery cannot shadow its parent's binding.\n\nDeterministic by depth rather than randomized, so output remains stable and snapshot-friendly.",
-    "displayName": "getSubqueryElementAlias",
-    "props": {}
-  },
-  "bigIntJsonStringifyReplacer": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "\"Replacer\" method for JSON.stringify's second argument. Converts `bigint` values to\nobjects with a `$bigint` property having a value of a string representation of\nthe actual `bigint`-type value.\n\nInverse of {@link bigIntJsonParseReviver}.",
-    "displayName": "bigIntJsonStringifyReplacer",
-    "props": {}
-  },
-  "bigIntJsonParseReviver": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "\"Reviver\" method for JSON.parse's second argument. Converts objects having a single\n`$bigint: string` property to an actual `bigint` value.\n\nInverse of {@link bigIntJsonStringifyReplacer}.",
-    "displayName": "bigIntJsonParseReviver",
-    "props": {}
-  },
-  "defaultValueProcessor": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default value processor used by {@link formatQuery} for \"sql\" format.",
-    "displayName": "defaultValueProcessor",
-    "props": {}
-  },
-  "generateAccessibleDescription": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "The default `accessibleDescriptionGenerator`. Produces the `aria-label` for a rule group:\n`\"Query builder\"` for the root group, `\"Rule group at path 0-1\"` for any other.",
-    "displayName": "generateAccessibleDescription",
-    "props": {}
-  },
-  "generateID": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Default `id` generator. Generates a valid v4 UUID. Uses `crypto.randomUUID()`\nwhen available, otherwise uses an alternate method based on `getRandomValues`.\nThe returned string is guaranteed to match this regex:\n```\n/^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$/i\n```",
-    "displayName": "generateID",
-    "props": {}
-  },
-  "setAutoFreeze": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Globally enables or disables immer's auto-freeze, i.e. the deep freeze applied to every query\nreturned by {@link add}, {@link update}, {@link remove}, {@link move}, {@link insert}, and\n{@link group}.\n\nRe-exported from immer so that consumers mixing these tools with their own `produce` calls can\nswitch both at once. Prefer the per-call `freeze` option, or the {@link QueryManager} option of\nthe same name, when the change should not be process-wide. A per-call `freeze: false` wins\nregardless of this setting; a per-call `freeze: true` does not re-enable freezing once this has\nturned it off, since it selects immer's default instance.",
-    "displayName": "setAutoFreeze",
-    "props": {}
-  },
-  "getMatchModesUtil": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Utility function to get the match modes array for the given\nfield. If the field definition does not define a `matchModes`\nproperty, the `getMatchModes` prop is used. Returns\n`FullOption<MatchMode>[]` of all match modes by default.",
-    "displayName": "getMatchModesUtil",
-    "props": {}
-  },
-  "getParseNumberMethod": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "",
-    "displayName": "getParseNumberMethod",
-    "props": {}
-  },
-  "getValidationClassNames": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Gets the standard classname for valid or invalid components\nbased on the given validation result.",
-    "displayName": "getValidationClassNames",
-    "props": {}
-  },
-  "getValueSourcesUtil": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Utility function to get the value sources array for the given\nfield and operator. If the field definition does not define a\n`valueSources` property, the `getValueSources` prop is used.\nReturns `[FullOption<\"value\">]` by default.",
-    "displayName": "getValueSourcesUtil",
-    "props": {}
-  },
-  "isRuleType": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an object is a {@link RuleType} (only checks for a `field` property).",
-    "displayName": "isRuleType",
-    "props": {}
-  },
-  "isRuleGroup": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an object is a {@link RuleGroupType} or {@link RuleGroupTypeIC}.",
-    "displayName": "isRuleGroup",
-    "props": {}
-  },
-  "isRuleGroupType": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an object is a {@link RuleGroupType}.",
-    "displayName": "isRuleGroupType",
-    "props": {}
-  },
-  "isRuleGroupTypeIC": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an object is a {@link RuleGroupTypeIC}.",
-    "displayName": "isRuleGroupTypeIC",
-    "props": {}
-  },
-  "isValidationResult": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an object is useful as a validation result.",
-    "displayName": "isValidationResult",
-    "props": {}
-  },
-  "isRuleOrGroupValid": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if a rule or group is valid based on a validation result (if defined)\nor a validator function. Returns `true` if neither are defined and the `muted`\nproperty is not `true`.",
-    "displayName": "isRuleOrGroupValid",
-    "props": {}
-  },
-  "mergeAnyTranslations": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Merges any number of partial translations into a single definition.",
-    "displayName": "mergeAnyTranslations",
-    "props": {}
-  },
-  "mergeClassnames": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Merges a list of partial {@link Classnames} definitions into a single definition.",
-    "displayName": "mergeClassnames",
-    "props": {}
-  },
-  "lc": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Converts a value to lowercase if it's a string, otherwise returns the value as is.",
-    "displayName": "lc",
-    "props": {}
-  },
-  "numericRegex": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Regex matching numeric strings. Passes for positive/negative integers, decimals,\nand E notation, with optional surrounding whitespace.",
-    "displayName": "numericRegex",
-    "props": {}
-  },
-  "isPojo": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if a variable is a plain old JavaScript object, aka POJO.",
-    "displayName": "isPojo",
-    "props": {}
-  },
-  "nullOrUndefinedOrEmpty": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Simple helper to determine whether a value is null, undefined, or an empty string.",
-    "displayName": "nullOrUndefinedOrEmpty",
-    "props": {}
-  },
-  "objectKeys": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "A strongly-typed version of `Object.keys()`.\n\n[Original source](https://github.com/sindresorhus/ts-extras/blob/44f57392c5f027268330771996c4fdf9260b22d6/source/object-keys.ts)",
-    "displayName": "objectKeys",
-    "props": {}
-  },
-  "objectEntries": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "A strongly-typed version of `Object.entries()`.\n\n[Original source](https://github.com/sindresorhus/ts-extras/blob/44f57392c5f027268330771996c4fdf9260b22d6/source/object-entries.ts)",
-    "displayName": "objectEntries",
-    "props": {}
-  },
-  "isUnsafeKey": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns `true` if the key could cause prototype pollution when used\nas a property name in bracket-notation assignment.",
-    "displayName": "isUnsafeKey",
-    "props": {}
-  },
-  "resolveOperatorList": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves the operator list for a field, applying the same precedence as the `QueryBuilder`\ncomponent: the field's own `operators`, then the `getOperators` callback, then the\nquery-level operator list.",
-    "displayName": "resolveOperatorList",
-    "props": {}
-  },
-  "resolveDefaultOperator": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves the default operator for a field, applying the same precedence as the `QueryBuilder`\ncomponent: the field's own `defaultOperator`, then the `getDefaultOperator` option (a string or\na function), then the first available operator.",
-    "displayName": "resolveDefaultOperator",
-    "props": {}
-  },
-  "resolveValueEditorType": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves the value editor type for a field/operator pair, applying the same precedence as the\n`QueryBuilder` component: the field's own `valueEditorType` (a string or a function of the\noperator), then the `getValueEditorType` callback, then `\"text\"`.",
-    "displayName": "resolveValueEditorType",
-    "props": {}
-  },
-  "resolveValueList": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves the value option list for a field/operator pair, applying the same precedence as the\n`QueryBuilder` component: the field's own `values`, then the `getValues` callback, then an\nempty list.",
-    "displayName": "resolveValueList",
-    "props": {}
-  },
-  "uniqByName": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "",
-    "displayName": "uniqByName",
-    "props": {}
-  },
-  "uniqByIdentifier": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Generates a new array of objects with duplicates removed based\non the identifying property (`value` or `name`)",
-    "displayName": "uniqByIdentifier",
-    "props": {}
-  },
-  "isOptionGroupArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an {@link OptionList} is an {@link OptionGroup} array.",
-    "displayName": "isOptionGroupArray",
-    "props": {}
-  },
-  "isFlexibleOptionArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an array is a flat array of {@link FlexibleOption}.",
-    "displayName": "isFlexibleOptionArray",
-    "props": {}
-  },
-  "isFullOptionArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if an array is a flat array of {@link FullOption}.",
-    "displayName": "isFullOptionArray",
-    "props": {}
-  },
-  "isFlexibleOptionGroupArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if a {@link FlexibleOptionList} is a {@link FlexibleOptionGroup} array.",
-    "displayName": "isFlexibleOptionGroupArray",
-    "props": {}
-  },
-  "isFullOptionGroupArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if a {@link FlexibleOptionList} is a {@link OptionGroup} array of {@link FullOption}.",
-    "displayName": "isFullOptionGroupArray",
-    "props": {}
-  },
-  "toFlatOptionArray": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Flattens {@link FlexibleOptionGroup} arrays into {@link BaseOption} arrays.\nIf the array is already flat, it is returned as is.",
-    "displayName": "toFlatOptionArray",
-    "props": {}
-  },
-  "uniqOptGroups": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Generates a new {@link OptionGroup} array with duplicates\nremoved based on the identifying property (`value` or `name`).",
-    "displayName": "uniqOptGroups",
-    "props": {}
-  },
-  "uniqOptList": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Generates a new {@link Option} or {@link OptionGroup} array with duplicates\nremoved based on the identifier property (`value` or `name`).",
-    "displayName": "uniqOptList",
-    "props": {}
-  },
-  "prepareOptionList": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Normalizes any accepted option list shape—array, option groups, or a record—into a\n`FullOptionList`, applying `baseOption` properties and (when `autoSelectOption` is `false`)\na leading placeholder option. Also returns the flattened lookup map and the option that\nshould be selected by default.\n\nNote: `labelMap` overrides only apply to array/option group input (where string options are\nexpanded); record input derives labels from the record values themselves.\n\nThis is the same normalization `<QueryBuilder />` applies to `fields`, `operators`,\n`combinators`, and value lists, so a non-React implementation resolves options identically.",
-    "displayName": "prepareOptionList",
-    "props": {}
-  },
-  "findPath": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns the {@link RuleType} or {@link RuleGroupType}/{@link RuleGroupTypeIC}\nat the given path within a query.",
-    "displayName": "findPath",
-    "props": {}
-  },
-  "findID": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns the {@link RuleType} or {@link RuleGroupType}/{@link RuleGroupTypeIC}\nwith the given `id` within a query.",
-    "displayName": "findID",
-    "props": {}
-  },
-  "getPathOfID": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Returns the {@link Path} of the {@link RuleType} or {@link RuleGroupType}/{@link RuleGroupTypeIC}\nwith the given `id` within a query.",
-    "displayName": "getPathOfID",
-    "props": {}
-  },
-  "getParentPath": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Truncates the last element of an array and returns the result as a new array.",
-    "displayName": "getParentPath",
-    "props": {}
-  },
-  "pathsAreEqual": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if two paths (each `Path`) are equivalent.",
-    "displayName": "pathsAreEqual",
-    "props": {}
-  },
-  "isAncestor": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if the first path is an ancestor of the second path. The first path must\nbe shorter and exactly match the second path up through the length of the first path.",
-    "displayName": "isAncestor",
-    "props": {}
-  },
-  "getCommonAncestorPath": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Finds the deepest/longest path that two paths have in common.",
-    "displayName": "getCommonAncestorPath",
-    "props": {}
-  },
-  "pathIsDisabled": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if the rule or group at the specified path is either disabled itself\nor disabled by an ancestor group.",
-    "displayName": "pathIsDisabled",
-    "props": {}
-  },
-  "pathIsDisabledByPaths": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Determines if the rule or group at the specified path is disabled by `disabledPaths`—the array\nform of the `QueryBuilder` `disabled` prop, which disables nodes by position rather than by a\n`disabled` property on the node itself. A path is disabled if it appears in `disabledPaths` or\ndescends from a path that does.",
-    "displayName": "pathIsDisabledByPaths",
-    "props": {}
-  },
-  "derivePathInfo": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Builds the {@link PathInfo} for each child of a group at `path`. A child is disabled if its\nparent is disabled or if its own path appears in `disabledPaths`.",
-    "displayName": "derivePathInfo",
-    "props": {}
-  },
-  "QueryManagerError": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Thrown by {@link QueryManager} methods in `strict` mode when an operation cannot be carried\nout because its target could not be used.",
-    "displayName": "QueryManagerError",
-    "props": {}
-  },
-  "QueryManager": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Stateful wrapper around the {@link add}/{@link remove}/{@link update}/{@link move}/\n{@link insert}/{@link group} query tools, plus rule/group factories, {@link defaultValidator* validation}, and {@link formatQueryformatting}.\n\nThe query is held internally, so each method takes the same arguments as its `queryTools`\ncounterpart minus the leading `query` parameter, and returns the manager itself for chaining.\nMutations use the non-`InPlace` tools, so a query previously handed out by\n{@link QueryManager.getQuery} is never modified. Under `freeze: false` that remains true, but\nas a convention rather than a runtime-enforced guarantee.\n\n```ts\nconst q = new QueryManager(undefined, { fields });\nq.add(q.createRule()).add({ field: 'firstName', operator: '=', value: 'Steve' });\nq.format('sql');\n```\n\nLike the underlying query tools, methods are a no-op when the target path or `id` can't be\nresolved (including attempts to remove the root group). By default nothing is thrown; pass\n`strict: true` to raise a {@link QueryManagerError} instead, or `onInvalidTarget` to observe\naborted operations without changing control flow.",
-    "displayName": "QueryManager",
-    "props": {}
-  },
-  "valuesEqual": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Structural equality for {@link QueryManagerOptions} values. Arrays and plain objects are\ncompared by value; everything else — functions, class instances, `Map`s, `Date`s — by\nidentity.\n\nThat split is what makes an options object rebuilt on every render compare equal as long as\nits _data_ did not change, which is the entire point: a caller that passes object literals\n(`fields={[...]}`, `translations={{...}}`) hands a fresh identity to every reconfigure, so an\nidentity-only comparison would report a change every time.\n\nComparing functions by identity is deliberate rather than a limitation. Two functions cannot\nbe proven equivalent, so a caller that rebuilds `getDefaultValue` per render must either\nmemoize it or accept the reconfigure.",
-    "displayName": "valuesEqual",
-    "props": {}
-  },
-  "optionsEqual": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Whether two {@link QueryManagerOptions} objects describe the same configuration, per\n{@link valuesEqual}: data by value, functions by identity.\n\n{@link QueryManager.reconfigure} uses this to gate itself, so most callers never need it\ndirectly. It is exported for framework adapters that decide whether to _call_ `reconfigure`\nat all — skipping the call avoids building the merged options object in the first place.\n\nNested option objects (`history`, `translations`, …) are descended into rather than compared\nby identity, so `{ history: { maxHistory: 10 } }` rebuilt per render compares equal.",
-    "displayName": "optionsEqual",
-    "props": {}
-  },
-  "parseNumber": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Converts a string to a number. Uses native `parseFloat` if `parseNumbers` is \"native\",\notherwise uses [`numeric-quantity`](https://jakeboone02.github.io/numeric-quantity/).\nIf that returns `NaN`, the string is returned unchanged. Numeric values are returned\nas-is regardless of the `parseNumbers` option.",
-    "displayName": "parseNumber",
-    "props": {}
-  },
-  "preferProp": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "For given default, prop, and context values, return the first provided of prop,\ncontext, and default, in that order.",
-    "displayName": "preferProp",
-    "props": {}
-  },
-  "preferAnyProp": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "For given default, prop, and context values, return the first provided of prop,\ncontext, and default, in that order.",
-    "displayName": "preferAnyProp",
-    "props": {}
-  },
-  "preferFlagProps": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "For a given set of defaults, props, and context values, return the first provided of prop,\ncontext, and default—in that order—for each property in the defaults object.",
-    "displayName": "preferFlagProps",
-    "props": {}
-  },
-  "prepareRule": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Ensures that a rule is valid by adding an `id` property if it does not already exist.",
-    "displayName": "prepareRule",
-    "props": {}
-  },
-  "prepareRuleGroup": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Ensures that a rule group is valid by recursively adding an `id` property to the group itself\nand all its rules and subgroups where one does not already exist.",
-    "displayName": "prepareRuleGroup",
-    "props": {}
-  },
-  "prepareRuleOrGroup": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Ensures that a rule or group is valid. See {@link prepareRule} and {@link prepareRuleGroup}.",
-    "displayName": "prepareRuleOrGroup",
-    "props": {}
-  },
-  "resolveCandidateQuery": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Resolves the query a query builder should render from the available sources, in precedence\norder: the controlled `query`, then whatever is already in the store, then the uncontrolled\n`defaultQuery`, then a freshly created empty group.\n\nThe result is prepared with {@link prepareRuleGroup} unless it already has an `id`, which is\ntaken to mean it has been prepared before—most often because the caller is passing back the\nobject it received from `onQueryChange`.",
-    "displayName": "resolveCandidateQuery",
-    "props": {}
-  },
-  "createQueryActions": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Builds the query builder's seven mutation handlers as pure functions of the current query.\n\nThis is the framework-agnostic core of the action handlers in `useQueryBuilderSchema`. It owns\nthe policy that surrounds the query tools—disabled gating, the confirmation callback protocol,\n`maxLevels`, and debug logging—so an implementation only has to supply its own storage: read\nthe current query, call the action, and apply a non-`undefined` result.",
-    "displayName": "createQueryActions",
-    "props": {}
-  },
-  "regenerateID": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Generates a new `id` property for a rule.",
-    "displayName": "regenerateID",
-    "props": {}
-  },
-  "regenerateIDs": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Recursively generates new `id` properties for a rule group and all its rules and subgroups.",
-    "displayName": "regenerateIDs",
-    "props": {}
-  },
-  "createRule": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Creates a rule from the given configuration, applying the same precedence as the\n`QueryBuilder` component. The `value` is computed in a second pass, once `field`, `operator`,\nand `valueSource` are known, since the default value depends on all three.",
-    "displayName": "createRule",
-    "props": {}
-  },
-  "createRuleGroup": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Creates a group from the given configuration. Pass `true` for `independentCombinators` to omit\nthe `combinator` property.\n\nThe group's own `id` is generated _before_ any contained rule's, matching the order the\n`QueryBuilder` component has always used. This is observable when `idGenerator` is\ndeterministic, as it often is in tests.",
-    "displayName": "createRuleGroup",
-    "props": {}
-  },
-  "structuralSignature": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Signature returned when a change alters the _shape_ of the query—rules or groups added,\nremoved, moved, or reordered—rather than the properties of a single node. Structural changes\nnever coalesce with each other, so each one produces its own history entry.",
-    "displayName": "structuralSignature",
-    "props": {}
-  },
   "unchangedSignature": {
     "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
     "description": "Signature returned when two queries differ by reference only, with no observable difference\nin their properties.",
     "displayName": "unchangedSignature",
-    "props": {}
-  },
-  "signatureOf": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Describes _what changed_ between two versions of a query as a short string, so that\nconsecutive edits to the same property of the same rule (e.g. typing in a value editor) can\nbe recognized and coalesced into a single history entry.\n\nReturns {@link structuralSignature} for changes to the shape of the query, {@link unchangedSignature} when the\ntwo queries differ by reference only, and `\"<id>:<props>\"` otherwise.\n\nThe walk prunes on reference equality, so it costs O(depth) rather than O(size) for the\nsingle-node edits that make up the overwhelming majority of changes.\n\nNote that this relies on the structural sharing that Immer—and therefore every query\nproduced by RQB's own update functions—guarantees: nodes that did not change keep their\nidentity. A query that has been wholly rebuilt (deep-cloned, round-tripped through JSON,\nre-parsed from a string) shares no identity with its predecessor, so it is reported as\n{@link structuralSignature} and will not coalesce. That is a graceful degradation—every change simply\ngets its own history entry—but controlled components that clone the query on every change\nwill not benefit from coalescing.",
-    "displayName": "signatureOf",
-    "props": {}
-  },
-  "convertQuery": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Converts a {@link RuleGroupType} to {@link RuleGroupTypeIC}. For a more explicit\noperation, use {@link convertToIC}.\nConverts a {@link RuleGroupTypeIC} to {@link RuleGroupType}. For a more explicit\noperation, use {@link convertFromIC}.",
-    "displayName": "convertQuery",
-    "props": {}
-  },
-  "formatQuery": {
-    "filePath": "D:/sources/github/rtdui/packages/query-builder/src/QueryBuilder.tsx",
-    "description": "Generates a formatted (indented two spaces) JSON string from a query object.\nGenerates a result based on the provided rule group processor.\nGenerates a {@link index !ParameterizedSQL ParameterizedSQL} object from a query object.\nGenerates a {@link index !ParameterizedNamedSQL ParameterizedNamedSQL} object from a query object.\nGenerates a {@link index !RQBJsonLogic JsonLogic} object from a query object.\nGenerates an ElasticSearch query object from an RQB query object.\n\nNOTE: Support for the ElasticSearch format is experimental.\nYou may have better results exporting \"sql\" format then using\n[ElasticSearch SQL](https://www.elastic.co/guide/en/elasticsearch/reference/current/xpack-sql.html).\nGenerates a MongoDB query object from an RQB query object.\n\nThis is equivalent to the \"mongodb\" format, but returns a JSON object\ninstead of a string.\nGenerates a JSON.stringify'd MongoDB query object from an RQB query object.\n\nThis is equivalent to the \"mongodb_query\" format, but returns a string\ninstead of a JSON object.\nGenerates a Prisma ORM query object from an RQB query object.\nGenerates a Drizzle ORM query function from an RQB query object. The function can\nbe assigned to the `where` property in the Drizzle relational queries API.\nGenerates a TanStack DB WhereCallback from an RQB query object. The callback can\nbe passed directly to TanStack DB's `.where()` method.\nbe assigned to the `where` property in the Sequelize query functions.\nGenerates a JSONata query string from an RQB query object.\n\nNOTE: Either `parseNumbers: \"strict-limited\"` or `parseNumbers: true`\nare recommended for this format.\nGenerates an LDAP query string from an RQB query object.\nGenerates a {@link DiagnosticsResult} from a query object, containing an annotated\nquery tree, a flat diagnostics array, aggregate stats, and a per-field summary.\nGenerates a query string in the requested format.",
-    "displayName": "formatQuery",
     "props": {}
   },
   "ShikiHighlight": {
@@ -10251,22 +10071,6 @@
         "required": false,
         "type": {
           "name": "string | HTMLElement | undefined"
-        }
-      }
-    }
-  },
-  "Field": {
-    "filePath": "D:/sources/github/rtdui/packages/core/src/FieldLayout/Field.tsx",
-    "description": "",
-    "displayName": "Field",
-    "props": {
-      "spanFull": {
-        "defaultValue": null,
-        "description": "",
-        "name": "spanFull",
-        "required": false,
-        "type": {
-          "name": "boolean | undefined"
         }
       }
     }
