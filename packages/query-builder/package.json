@@ -1,6 +1,6 @@
 {
   "name": "@rtdui/query-builder",
-  "version": "6.1.2",
+  "version": "7.0.0",
   "description": "query builder",
   "types": "./lib/index.d.ts",
   "main": "./cjs/index.cjs",

@@ -40,7 +40,7 @@
     "typescript": "6.0.3",
     "@acusti/vite-plugin-react-compiler": "0.11.0"
   },
-  "version": "6.1.2",
+  "version": "7.0.0",
   "description": "rtdui Components Monorepo",
   "type": "module",
   "repository": "https://github.com/rtdui/rtdui.git",

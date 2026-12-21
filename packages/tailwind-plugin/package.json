@@ -1,6 +1,6 @@
 {
   "name": "@rtdui/tailwind-plugin",
-  "version": "6.1.2",
+  "version": "7.0.0",
   "description": "tailwind plugin for Rtdui components",
   "types": "./lib/index.d.ts",
   "main": "./cjs/index.cjs",
