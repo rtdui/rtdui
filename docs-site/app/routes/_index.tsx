@@ -75,7 +75,7 @@ export default function Index() {
                 {(ref, events) => (
                   <Button
                     ref={ref}
-                    ghost
+                    variant="ghost"
                     shape="square"
                     className="gap-0.5"
                     {...events}

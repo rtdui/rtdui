@@ -99,7 +99,7 @@ export function ColorInput(props: ColorInputProps) {
   const eyeDropper = (
     <Button
       size="xs"
-      ghost
+      variant="ghost"
       shape="square"
       className={clsx("colorinput-eyedropper", slots?.eyeDropper)}
       onClick={() =>

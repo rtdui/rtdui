@@ -8,12 +8,10 @@ export interface ButtonProps extends Omit<
   color?: ThemeSemanticColor;
   /** 尺寸大小 */
   size?: ThemeBaseSize;
-  /** 矩形或圆形, 用于单字符或图标 */
-  shape?: "square" | "circle";
-  /** 加宽 */
-  wide?: boolean;
-  /** full width, 优先级高于wide */
-  fullWidth?: boolean;
+  /** 按钮的形态矩形或圆形, 用于单字符或图标 */
+  shape?: "default" | "square" | "circle" | "wide" | "block";
+  /** 样式变体 */
+  variant?: "default" | "link" | "ghost" | "outline" | "dash" | "soft";
   /** 左侧图标元素 */
   startIcon?: React.ReactNode;
   /** 右侧图标元素 */
@@ -28,18 +26,8 @@ export interface ButtonProps extends Omit<
    * @deprecated
    */
   noAnimation?: boolean;
-  /** link样式, 优先级高于 glass, ghost, outline, dash, soft */
-  link?: boolean;
-  /** 无边框和背景的样式 */
-  ghost?: boolean;
-  /** 毛玻璃效果的样式,需要有背景才有效果, 优先级高于 outline, dash, soft */
+  // /** 毛玻璃效果的样式,需要有背景才有效果, 优先级高于 outline, dash, soft */
   glass?: boolean;
-  /** 边框样式 */
-  outline?: boolean;
-  /** 虚框样式 */
-  dash?: boolean;
-  /** soft样式 */
-  soft?: boolean;
   /**
    * 这个属性有三个用途:
    * 1. 为了用在Input多态组件的as中, 使得Input的value属性能作为Button的内容(value的优先级低于children).
@@ -57,14 +45,15 @@ export function Button(props: ButtonProps) {
     color = "default",
     size,
     shape,
-    ghost,
-    link,
+    variant,
+    // ghost,
+    // link,
     glass,
-    wide,
-    fullWidth,
-    soft,
-    dash,
-    outline,
+    // wide,
+    // fullWidth,
+    // soft,
+    // dash,
+    // outline,
     startIcon,
     endIcon,
     loading,
@@ -102,21 +91,21 @@ export function Button(props: ButtonProps) {
           /****** Modifiers ******/
           "btn-square": shape === "square",
           "btn-circle": shape === "circle",
-          "btn-wide": wide,
-          "btn-block": fullWidth,
+          "btn-wide": shape === "wide",
+          "btn-block": shape === "block",
 
           /****** Styles ******/
-          "btn-outline": outline,
-          "btn-dash": dash,
-          "btn-soft": soft,
-          "btn-ghost": ghost,
-          "btn-link": link,
+          "btn-outline": variant === "outline",
+          "btn-dash": variant === "dash",
+          "btn-soft": variant === "soft",
+          "btn-ghost": variant === "ghost",
+          "btn-link": variant === "link",
 
           /****** Behaviors ******/
           "btn-disabled": disabled,
 
           /****** Miscs ******/
-          glass: glass && !link,
+          glass: glass && variant !== "link",
         },
         className,
       )}

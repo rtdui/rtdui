@@ -13,7 +13,7 @@ import Demo from "../../components/Demo";
 import ButtonBasicDemo from "./ButtonBasicDemo";
 import ButtonIconDemo from "./ButtonIconDemo";
 import ButtonGlassDemo from "./ButtonGlassDemo";
-import ButtonSharpDemo from "./ButtonSharpDemo";
+import ButtonShapeDemo from "./ButtonShapeDemo";
 
 # 使用
 
@@ -27,13 +27,17 @@ import ButtonSharpDemo from "./ButtonSharpDemo";
 
 `Button`的`color`属性支持: "primary", "secondary", "accent", "info", "success", "warning", "error","neutral"; 不支持自定义颜色
 
-## fullWidth
+## 样式变体
 
-`Button`的`fullWidth`属性为true时, 会设置宽度为 100%
+`Button`的`variant`属性可以设置按钮的样式变体, 支持: "default", "link", "ghost", "outline", "dash", "soft"
 
-## Link样式
+## 形状变体
 
-`Button`的`link`属性为 true 时, 会渲染为link风格的样式. 此时`outline`和`ghost`属性将被忽略.
+宽高相等的
+`Button`的`shape`属性支持宽高比为1:1的两种形状: "square"(正方形)和"circle"(圆形), 对于显示单个字符或者显示图标的按钮非常有用.
+`Button`的`shape`属性还支持其他两种形状变体: "wide" 和 "block", "wide"让按钮更宽一些, 而"block"则让按钮百分百宽度.
+
+<Demo data={{ Component: ButtonShapeDemo }} />
 
 ## 头部/尾部图标
 
@@ -43,18 +47,10 @@ import ButtonSharpDemo from "./ButtonSharpDemo";
 
 <Demo data={{ Component: ButtonIconDemo }} />
 
-### glass 型
+### 毛玻璃效果
 
 `Button`的`glass`属性为 true 时, 会应用毛玻璃效果.
 
 > tips: 需要在图像背景下才能体现效果
 
 <Demo data={{ Component: ButtonGlassDemo }} />
-
-## 宽高相等的形状
-
-`Button`的`shape`属性支持: "square"(正方形)和"circle"(圆形), 两者都是宽高相等的形状, 对于显示单个字符或者显示图标的按钮非常有用.
-
-`color`,`size`,`ghost`属性都可以运用到这两个形状上
-
-<Demo data={{ Component: ButtonSharpDemo }} />

@@ -210,7 +210,7 @@ export function Pagination(props: PaginationProps) {
           key={index}
           size={size}
           shape={shape}
-          ghost={ghost}
+          variant="ghost"
           inert={d.disabled}
           // outline
           className={clsx("", {

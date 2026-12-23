@@ -5,20 +5,10 @@ import type { ButtonProps } from "../Button/Button";
 export interface ButtonCheckboxProps
   extends
     Omit<React.ComponentProps<"input">, "color" | "onChange" | "size">,
-    Pick<
-      ButtonProps,
-      | "color"
-      | "size"
-      | "shape"
-      | "ghost"
-      | "wide"
-      | "glass"
-      | "fullWidth"
-      | "outline"
-      | "dash"
-      | "soft"
-    > {
+    Pick<ButtonProps, "color" | "size" | "shape" | "glass"> {
   label?: string;
+  /** 样式变体 */
+  variant?: "ghost" | "outline" | "dash" | "soft";
   onChange?: (checked: boolean) => void;
 }
 
@@ -30,13 +20,8 @@ export function ButtonCheckbox(props: ButtonCheckboxProps) {
     color,
     size,
     shape,
-    ghost,
-    wide,
+    variant,
     glass,
-    fullWidth,
-    outline,
-    dash,
-    soft,
     disabled,
     className,
     children,
@@ -74,14 +59,14 @@ export function ButtonCheckbox(props: ButtonCheckboxProps) {
           /****** Modifiers ******/
           "btn-square": shape === "square",
           "btn-circle": shape === "circle",
-          "btn-wide": wide,
-          "btn-block": fullWidth,
+          "btn-wide": shape === "wide",
+          "btn-block": shape === "block",
 
           /****** Styles ******/
-          "btn-outline": outline,
-          "btn-dash": dash,
-          "btn-soft": soft,
-          "btn-ghost": ghost,
+          "btn-outline": variant === "outline",
+          "btn-dash": variant === "dash",
+          "btn-soft": variant === "soft",
+          "btn-ghost": variant === "ghost",
 
           /****** Behaviors ******/
           "btn-disabled": disabled,

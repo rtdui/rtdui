@@ -146,7 +146,7 @@ export default function Layout() {
                   <Button
                     ref={ref}
                     shape="square"
-                    ghost
+                    variant="ghost"
                     className="gap-px"
                     {...events}
                     onClick={(ev) => {
@@ -198,7 +198,7 @@ export default function Layout() {
                   <Button
                     ref={ref}
                     shape="square"
-                    ghost
+                    variant="ghost"
                     className="gap-0.5"
                     {...events}
                     onClick={(ev) => {
@@ -260,7 +260,7 @@ export default function Layout() {
               RTD UI
             </a>
             <Link to="/changelog" className="link">
-              v7.0.0
+              v7.1.0
             </Link>
           </div>
           <NavMenu

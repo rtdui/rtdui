@@ -5,6 +5,8 @@ export interface CardProps extends Omit<
   "title" | "content"
 > {
   glass?: boolean; // 毛玻璃效果, 需要有背景才有效果
+  /** 样式变体 */
+  variant?: "default" | "border" | "dash";
   imageSrc?: string;
   /** image positon
    * @default "top"
@@ -30,6 +32,7 @@ export function Card(props: CardProps) {
     title,
     content,
     action,
+    variant,
     imageSrc,
     imagePositon = "top",
     shadow,
@@ -53,6 +56,9 @@ export function Card(props: CardProps) {
         "card",
         {
           "card-side": imagePositon === "left" || imagePositon === "right",
+          "card-border": variant === "border",
+          "card-dash": variant === "dash",
+
           "image-full": imagePositon === "overlay",
 
           "shadow-xs": shadow === "xs",

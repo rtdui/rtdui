@@ -12,7 +12,13 @@ export function ColumnsVisibility(props: { table: Table<MyFeatures, any> }) {
     <Popover>
       <Popover.Target>
         {(ref, events) => (
-          <Button ref={ref} size="sm" ghost shape="circle" {...events}>
+          <Button
+            ref={ref}
+            size="sm"
+            variant="ghost"
+            shape="circle"
+            {...events}
+          >
             <IconEyeCheck />
           </Button>
         )}

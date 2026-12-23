@@ -17,7 +17,7 @@ const MenuItemActions = (props: any) => {
     <>
       <Tooltip tip="配置">
         <Button
-          ghost
+          variant="ghost"
           size="sm"
           shape="circle"
           onClick={(e) => {

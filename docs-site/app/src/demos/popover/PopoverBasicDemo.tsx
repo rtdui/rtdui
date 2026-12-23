@@ -20,7 +20,7 @@ export default function Demo() {
       <Popover>
         <Popover.Target>
           {(ref, events) => (
-            <Button ref={ref} ghost shape="circle" {...events}>
+            <Button ref={ref} variant="ghost" shape="circle" {...events}>
               <IconBell />
             </Button>
           )}

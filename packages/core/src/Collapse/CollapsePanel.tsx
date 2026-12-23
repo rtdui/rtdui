@@ -36,7 +36,7 @@ export function CollapsePanel(props: CollapsePanelProps) {
         )}
       >
         {title}
-        <Button size="xs" shape="circle" ghost onClick={toggle}>
+        <Button size="xs" shape="circle" variant="ghost" onClick={toggle}>
           {expanded ? (
             <IconChevronUp size={20} className="stroke-black/50" />
           ) : (

@@ -8,25 +8,25 @@ export default function Demo() {
         <Button color="primary" shape="square">
           X
         </Button>
-        <Button color="secondary" outline shape="square">
+        <Button color="secondary" variant="outline" shape="square">
           X
         </Button>
         <Button color="secondary" shape="circle">
           X
         </Button>
-        <Button color="secondary" outline shape="circle">
+        <Button color="secondary" variant="outline" shape="circle">
           X
         </Button>
         <Button color="accent" shape="square">
           <IconBell />
         </Button>
-        <Button color="accent" outline shape="square">
+        <Button color="accent" variant="outline" shape="square">
           <IconBell />
         </Button>
         <Button color="info" shape="circle">
           <IconBell />
         </Button>
-        <Button color="info" outline shape="circle">
+        <Button color="info" variant="outline" shape="circle">
           <IconBell />
         </Button>
       </div>
@@ -59,30 +59,30 @@ export default function Demo() {
         </Button>
       </div>
       <div className="flex items-center gap-4">
-        <Button shape="square" ghost size="lg">
+        <Button shape="square" variant="ghost" size="lg">
           <IconBell size={32} />
         </Button>
-        <Button shape="square" ghost size="md">
+        <Button shape="square" variant="ghost" size="md">
           <IconBell size={24} />
         </Button>
-        <Button shape="square" ghost size="sm">
+        <Button shape="square" variant="ghost" size="sm">
           <IconBell size={20} />
         </Button>
-        <Button shape="square" ghost size="xs">
+        <Button shape="square" variant="ghost" size="xs">
           <IconBell size={16} />
         </Button>
       </div>
       <div className="flex items-center gap-4">
-        <Button shape="circle" ghost size="lg">
+        <Button shape="circle" variant="ghost" size="lg">
           <IconBell size={32} />
         </Button>
-        <Button shape="circle" ghost size="md">
+        <Button shape="circle" variant="ghost" size="md">
           <IconBell size={24} />
         </Button>
-        <Button shape="circle" ghost size="sm">
+        <Button shape="circle" variant="ghost" size="sm">
           <IconBell size={20} />
         </Button>
-        <Button shape="circle" ghost size="xs">
+        <Button shape="circle" variant="ghost" size="xs">
           <IconBell size={16} />
         </Button>
       </div>
