@@ -1,6 +1,6 @@
 {
   "name": "@rtdui/spotlight",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "A search center of your application",
   "types": "./lib/index.d.ts",
   "main": "./cjs/index.cjs",

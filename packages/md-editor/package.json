@@ -1,6 +1,6 @@
 {
   "name": "@rtdui/md-editor",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "React Markdown editor and viewer",
   "types": "./lib/index.d.ts",
   "main": "./cjs/index.cjs",
