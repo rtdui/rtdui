@@ -60,6 +60,7 @@ export interface DataTableProps
       | "features"
       | "columns"
       | "state"
+      // 外部可以通过useSelector(atom)方式响应状态改变.
       | "onColumnFiltersChange"
       | "onColumnOrderChange"
       | "onColumnPinningChange"
@@ -248,6 +249,9 @@ export function DataTable(props: DataTableProps) {
     enableMultiRowSelection = false,
     enableSubRowSelection = false,
     enableCellSpanning = true, // 该选项不起作用,只有列定义中的起作用, 虽然下面的代码的会将此属性值赋值给defaultColumn作为缺省值, 但无法做的全局控制.
+    // 服务端分页
+    manualPagination,
+    rowCount, // 服务端分页必须, 所有页的总行数
     //#endregion
     ...other
   } = props;
@@ -733,6 +737,9 @@ export function DataTable(props: DataTableProps) {
     sortDescFirst,
     // 展开功能, 树行表格和数据分组功能依赖该功能.
     enableExpanding: enableTree || enableGrouping,
+    // 服务端分页
+    manualPagination,
+    rowCount,
     // 用于列定义中访问表的自定义元数据
     meta: {
       addRow,

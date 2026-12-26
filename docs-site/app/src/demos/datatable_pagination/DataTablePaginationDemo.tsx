@@ -48,7 +48,7 @@ export default function Demo() {
   const [data, setData] = useState<Person[]>([]);
 
   useEffect(() => {
-    setData(makePersonData(50));
+    setData(makePersonData(125));
   }, []);
 
   return (
