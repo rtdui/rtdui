@@ -1,6 +1,6 @@
 {
   "name": "@rtdui/qr-code",
-  "version": "7.2.0",
+  "version": "7.2.1",
   "description": "React QR Code component",
   "types": "./lib/index.d.ts",
   "main": "./cjs/index.cjs",
