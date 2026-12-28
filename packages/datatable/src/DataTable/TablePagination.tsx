@@ -9,7 +9,7 @@ export function TablePagination(props: { table: Table<MyFeatures, any> }) {
   // const [page, setPage] = useState(pageIndex + 1);
   const forceUpdate = useForceUpdate();
   return (
-    <div className="flex flex-col gap-1 my-4 md:flex-row md:items-center text-sm bg-base-100">
+    <div className="flex flex-col gap-1 mt-1 px-4 py-1 md:flex-row md:justify-end md:items-center text-sm bg-base-100">
       <div>共 {table.getRowCount()} 条</div>
       <div className="divider divider-horizontal mx-0" />
       <Pagination
@@ -17,10 +17,10 @@ export function TablePagination(props: { table: Table<MyFeatures, any> }) {
         ghost
         count={table.getPageCount()}
         page={pageIndex + 1}
-        // showFirstButton={false}
+        showFirstButton={false}
         showPrevButton={false}
         showNextButton={false}
-        // showLastButton={false}
+        showLastButton={false}
         onChange={(page) => {
           table.setPageIndex(page - 1);
           forceUpdate();
@@ -45,7 +45,7 @@ export function TablePagination(props: { table: Table<MyFeatures, any> }) {
                 forceUpdate();
               }}
             />
-            页 / 共 {table.getPageCount()} 页
+            页
           </div>
         </>
       )}
