@@ -1,6 +1,6 @@
 {
   "name": "@rtdui/notifications",
-  "version": "7.2.1",
+  "version": "7.2.2",
   "description": "React notifications base on Rtdui components",
   "types": "./lib/index.d.ts",
   "main": "./cjs/index.cjs",
