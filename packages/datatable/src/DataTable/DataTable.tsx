@@ -59,8 +59,8 @@ export interface DataTableProps
       | "key"
       | "features"
       | "columns"
-      | "state"
       // 外部可以通过useSelector(atom)方式响应状态改变.
+      | "state"
       | "onColumnFiltersChange"
       | "onColumnOrderChange"
       | "onColumnPinningChange"
@@ -249,7 +249,8 @@ export function DataTable(props: DataTableProps) {
     enableMultiRowSelection = false,
     enableSubRowSelection = false,
     enableCellSpanning = true, // 该选项不起作用,只有列定义中的起作用, 虽然下面的代码的会将此属性值赋值给defaultColumn作为缺省值, 但无法做的全局控制.
-    // 服务端分页
+    // 支持服务端排序和分页
+    manualSorting,
     manualPagination,
     rowCount, // 服务端分页必须, 所有页的总行数
     //#endregion
@@ -737,7 +738,8 @@ export function DataTable(props: DataTableProps) {
     sortDescFirst,
     // 展开功能, 树行表格和数据分组功能依赖该功能.
     enableExpanding: enableTree || enableGrouping,
-    // 服务端分页
+    // 支持服务端排序和分页
+    manualSorting,
     manualPagination,
     rowCount,
     // 用于列定义中访问表的自定义元数据
@@ -916,7 +918,8 @@ export function DataTable(props: DataTableProps) {
           <table
             ref={tableRef}
             className={clsx(
-              "data-table table rounded-none", // 移除daisyUI中table的默认圆角, 不要设置min-height, 这会最后的tr会占满剩余高度.
+              // relative + z-0 会创建新的堆叠上下文, 将表格内的定位元素封装在内部, 防止叠在body末尾的partal弹出元素之上.
+              "data-table table z-0 rounded-none", // 移除daisyUI中table的默认圆角, 不要设置min-height, 这会最后的tr会占满剩余高度.
               // "relative", // .table 默认就是
               {
                 "table-fixed": fixedLayout,

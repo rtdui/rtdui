@@ -92,8 +92,7 @@ Rtdui v5 最低支持的 TailwindCSS 版本是`v4.0.0`, 因为 Rtdui 组件中�
 
    ```css
    @import "tailwindcss";
-   /* 添加rtdui包路径作为额外的源, 相对于当前文件路径 */
-   @source "./node_modules/@rtdui/";
+
    @plugin "@tailwindcss/typography";
    @plugin "daisyui" {
      themes: all; /* 默认只包含light和dark主题 */
@@ -101,6 +100,10 @@ Rtdui v5 最低支持的 TailwindCSS 版本是`v4.0.0`, 因为 Rtdui 组件中�
      logs: false;
    }
    @plugin "@rtdui/tailwind-plugin";
+
+   /* 添加rtdui包路径作为额外的源, 相对于当前文件路径 */
+   @source "./node_modules/@rtdui/*/esm";
+
    @custom-variant dark {
      @media (prefers-color-scheme: dark) {
        & {

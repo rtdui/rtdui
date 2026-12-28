@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@source "../../packages";
-
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
   themes: all;
@@ -9,6 +7,8 @@
   exclude: diff;
 }
 @plugin "@rtdui/tailwind-plugin";
+
+@source "../../packages";
 
 @custom-variant dark {
   @media (prefers-color-scheme: dark) {

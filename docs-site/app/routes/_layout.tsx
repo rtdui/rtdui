@@ -260,7 +260,7 @@ export default function Layout() {
               RTD UI
             </a>
             <Link to="/changelog" className="link">
-              v7.2.0
+              v7.2.1
             </Link>
           </div>
           <NavMenu
